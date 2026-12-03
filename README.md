@@ -245,7 +245,7 @@ puedes gastar sin dejar a VILLEDA sin fondos para nómina, proveedores o impuest
   `X-Robots-Tag: noindex`. Al publicar una versión nueva sube `VF_VERSION` en `sw.js`.
 - **Hoja de ruta** (importador de estados de cuenta, backend con sincronización, IA, bancos, CFDI, app
   nativa): `docs/HOJA-DE-RUTA.md`. Investigación bancaria: `docs/CONEXION-BANCOS.md`. Servidor de IA:
-  `docs/IA-SERVIDOR.md`.
+  `docs/IA-SERVIDOR.md`. Seguridad, SEO, acceso público y legal (obligatorio): `docs/ANEXO-SEGURIDAD-SEO-LEGAL.md`.
 
 ## 13. Privacidad y aviso legal
 

@@ -3,7 +3,8 @@
 **Punto de partida (v1.0, octubre 2026):** PWA local sin dependencias; datos cifrados en el dispositivo;
 asistente local por reglas; sin servidor, sin bancos, sin sincronización. Contrato técnico en
 `ARQUITECTURA.md`; modelo en `MODELO-DATOS.md`; investigación bancaria en `CONEXION-BANCOS.md`; diseño del
-puente de IA en `IA-SERVIDOR.md`.
+puente de IA en `IA-SERVIDOR.md`; requisitos obligatorios de seguridad, SEO, acceso público y legal en
+`ANEXO-SEGURIDAD-SEO-LEGAL.md`.
 
 **Principios que ninguna fase puede romper:** separación empresa/personal; sin cifras inventadas; sólo
 lectura hacia bancos; nunca pedir contraseñas bancarias en la app; privacidad por defecto (lo que salga del
@@ -95,7 +96,9 @@ de respaldos manuales.
 
 **Entregables:** API mínima (`PUT/GET /boveda`, versiones, dispositivos, sesiones); cliente de
 sincronización en `VF.store` (cola, reintentos, modo sin conexión); pantalla de dispositivos; política de
-respaldo y procedimiento de restauración probado; aviso de privacidad (LFPDPPP) actualizado.
+respaldo y procedimiento de restauración probado; aviso de privacidad (LFPDPPP) actualizado. Debe cumplir
+la doble puerta de `ANEXO-SEGURIDAD-SEO-LEGAL.md` §1 (MFA + autorización en servidor/RLS, revocación de
+sesiones, bitácora, verificación extra en operaciones sensibles).
 
 **Esfuerzo:** L.
 
@@ -230,7 +233,9 @@ ecosistema Apple. **Recomendación:** no iniciar antes de que las fases 2 y 3 es
 - **Versionado:** subir `VF_VERSION` en `sw.js` y `VF.app.version` en cada publicación; migraciones de
   `estado.version` documentadas en `MODELO-DATOS.md` §16.
 - **Seguridad:** revisión de dependencias (hoy ninguna en la PWA); cabeceras de seguridad en el hosting;
-  nunca secretos en el cliente.
+  nunca secretos en el cliente; OWASP ASVS y checklist de lanzamiento de `ANEXO-SEGURIDAD-SEO-LEGAL.md` §8.
+- **Separación público/privado:** la app nunca se enlaza desde el sitio público ni entra al sitemap;
+  `noindex`/`robots.txt` no son seguridad (anexo §5).
 - **Privacidad y legal:** aviso de privacidad cuando exista servidor; registro de qué sale del dispositivo
   por fase; aviso permanente "prototipo, no es asesoría financiera ni contable".
 
@@ -241,7 +246,8 @@ ecosistema Apple. **Recomendación:** no iniciar antes de que las fases 2 y 3 es
 3. ¿Invertir en servidor y operación mensual para sincronizar dispositivos? (fase 2).
 4. ¿Crear aplicaciones en Mercado Pago Developers con token guardado en servidor? (fase 4).
 5. ¿Contratar PAC y custodiar CSD/e.firma en el servidor? (fase 5).
-6. ¿Subir estados de cuenta en PDF a un conversor externo (Finos u otro) o pegar texto a mano? (fase 1).
+6. ¿Migrar la ruta `/villeda-finanzas/` a `/app/finanzas` al existir la plataforma con doble puerta? (anexo §9).
+7. ¿Subir estados de cuenta en PDF a un conversor externo (Finos u otro) o pegar texto a mano? (fase 1).
 
 ## Pendientes de verificación (consolidado)
 
