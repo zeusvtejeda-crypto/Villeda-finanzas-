@@ -241,13 +241,12 @@ ecosistema Apple. **Recomendación:** no iniciar antes de que las fases 2 y 3 es
 
 ## Decisiones que debe tomar el dueño
 
-1. ¿Publicar la PWA en el sitio (ruta no indexada) o usarla sólo en la Mac? (habilita la instalación en iPhone/iPad).
+1. ¿Publicar la PWA en el sitio (ruta privada `/app/finanzas/`, decidido diciembre 2026) o usarla sólo en la Mac? (habilita la instalación en iPhone/iPad).
 2. ¿Aceptar que un resumen de totales viaje a un servidor de IA propio? (fase 3).
 3. ¿Invertir en servidor y operación mensual para sincronizar dispositivos? (fase 2).
 4. ¿Crear aplicaciones en Mercado Pago Developers con token guardado en servidor? (fase 4).
 5. ¿Contratar PAC y custodiar CSD/e.firma en el servidor? (fase 5).
-6. ¿Migrar la ruta `/villeda-finanzas/` a `/app/finanzas` al existir la plataforma con doble puerta? (anexo §9).
-7. ¿Subir estados de cuenta en PDF a un conversor externo (Finos u otro) o pegar texto a mano? (fase 1).
+6. ¿Subir estados de cuenta en PDF a un conversor externo (Finos u otro) o pegar texto a mano? (fase 1).
 
 ## Pendientes de verificación (consolidado)
 

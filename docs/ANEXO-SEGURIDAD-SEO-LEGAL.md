@@ -108,7 +108,7 @@ Sitemap: https://villeda.com/sitemap.xml
 
 ## 5. Protección de rutas privadas
 
-Protegidas: `/app`, `/app/finanzas`, `/app/ingresos`, `/app/egresos`, `/app/clientes`, `/app/crm`,
+Protegidas: `/app`, `/app/finanzas` (hoy: esta PWA, datos sólo en el dispositivo), `/app/ingresos`, `/app/egresos`, `/app/clientes`, `/app/crm`,
 `/app/ventas`, `/app/configuracion` y **todas sus APIs**.
 
 - Autenticación + autorización obligatorias en cada ruta y cada API (middleware en servidor, no sólo en el
@@ -183,7 +183,7 @@ fuera de él. Nada de este anexo abre ni expone la app financiera.
 | Revocar sesiones / bitácora | ➖ No aplica | Fase 2 |
 | Cabeceras (CSP, HSTS, `X-Robots-Tag`) | ⚠️ Depende del hosting | Al publicar (`_headers` de Cloudflare Pages o equivalente) |
 | Aviso de privacidad | ⚠️ Sólo nota en README §13 | Fase 2 (cuando haya servidor y datos de terceros) |
-| Ruta de publicación | Hoy `/villeda-finanzas/` | **Decisión del dueño:** migrar a `/app/finanzas` cuando exista la plataforma con doble puerta |
+| Ruta de publicación | ✅ `/app/finanzas/` (antes `/villeda-finanzas/`, redirección 301) | README §5 (migración) y §12 (robots, `_redirects`, `_headers`) |
 
 **Reglas para quien trabaje aquí:**
 - No enlazar la app desde el sitio público ni incluirla en `sitemap.xml`.

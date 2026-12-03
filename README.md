@@ -73,16 +73,26 @@ abrirse desde una dirección **https://**, no desde un archivo. Hay dos formas d
 
 ### Opción A (recomendada): publicarla en el sitio web, en una ruta no indexada
 
-La carpeta `villeda-finanzas` puede publicarse junto con el sitio de la empresa (GitHub Pages o Cloudflare
-Pages, que ya sirven el sitio por HTTPS), en la ruta `/villeda-finanzas/`. La dirección quedaría como
-`https://<dominio-del-sitio>/villeda-finanzas/` (por ejemplo `https://isoval.com.mx/villeda-finanzas/`;
-**por confirmar** con quien administra el sitio).
+La carpeta `villeda-finanzas` se publica junto con el sitio de la empresa (GitHub Pages o Cloudflare Pages,
+que ya sirven el sitio por HTTPS) en la ruta privada **`/app/finanzas/`**. La dirección queda como
+`https://<dominio-del-sitio>/app/finanzas/` (por ejemplo `https://villeda.com/app/finanzas/`; **por
+confirmar** el dominio con quien administra el sitio). Todo `/app` es la zona privada de la plataforma
+(ver `docs/ANEXO-SEGURIDAD-SEO-LEGAL.md`).
 
-Qué significa "no indexada": el archivo `robots.txt` del sitio ya pide a Google y demás buscadores que no
-rastreen esa ruta, y la página no aparece enlazada desde el sitio ni en el mapa del sitio. Aun así,
-**cualquiera que conozca la dirección puede abrir la pantalla de bloqueo**; lo que protege tus datos es que
-éstos nunca están en el servidor: viven cifrados sólo en tu dispositivo. En el servidor sólo hay el programa,
-sin información tuya.
+Qué significa "no indexada": el `robots.txt` del sitio pide a los buscadores no rastrear `/app/`, la página
+lleva `noindex` y no aparece enlazada desde el sitio ni en el mapa del sitio. Eso **no es seguridad**:
+cualquiera que conozca la dirección puede abrir la pantalla de bloqueo. Lo que protege tus datos es que
+nunca están en el servidor: viven cifrados sólo en tu dispositivo. En el servidor sólo hay el programa.
+
+**Si ya la usabas en `/villeda-finanzas/` (migración):**
+1. **Antes de nada, exporta un respaldo cifrado** en cada dispositivo (Ajustes → Respaldos, §7).
+2. Publica la carpeta en `/app/finanzas/` y deja una redirección 301 desde la ruta vieja (ver §12).
+3. **Mac (Safari/Chrome):** mismo dominio = mismos datos; abre la nueva dirección y desbloquea. Si se ve
+   vacía, importa el respaldo.
+4. **iPhone/iPad:** borra el icono viejo, instala de nuevo desde `/app/finanzas/` (§ "Agregar a la pantalla
+   de inicio") e **importa el respaldo**: cada app instalada guarda sus datos aparte, así que la nueva
+   empieza vacía.
+5. Cuando todos los dispositivos funcionen en la ruta nueva, puedes quitar la carpeta vieja del sitio.
 
 ### Opción B: servidor local en la misma red Wi-Fi (para probar)
 
@@ -239,10 +249,28 @@ puedes gastar sin dejar a VILLEDA sin fondos para nómina, proveedores o impuest
   Para `smoke.js` hace falta Playwright: `npm i -D playwright && npx playwright install chromium`. `VF_SMOKE=B,C`
   limita los escenarios de navegador (A móvil claro, B escritorio oscuro, C `file://`, D móvil oscuro / olvidé).
   Las capturas quedan en `tests/capturas/` (ignoradas por git).
-- **Publicación:** copiar la carpeta tal cual a la ruta `/villeda-finanzas/` del sitio. El `robots.txt` raíz
-  ya contiene `Disallow: /villeda-finanzas/` y el sitemap no la incluye; `index.html` lleva además
-  `<meta name="robots" content="noindex, nofollow">`. Si el hosting lo permite, añade la cabecera
-  `X-Robots-Tag: noindex`. Al publicar una versión nueva sube `VF_VERSION` en `sw.js`.
+- **Publicación:** copiar la carpeta tal cual a `/app/finanzas/` del sitio (las rutas internas son
+  relativas; no hay que cambiar código). En la **raíz del sitio** (no en esta carpeta):
+  ```
+  # robots.txt
+  User-agent: *
+  Allow: /
+  Disallow: /app/
+  Sitemap: https://<dominio>/sitemap.xml
+
+  # _redirects (Cloudflare Pages)
+  /villeda-finanzas/*  /app/finanzas/:splat  301
+
+  # _headers (Cloudflare Pages)
+  /app/*
+    X-Robots-Tag: noindex, nofollow
+    Referrer-Policy: no-referrer
+    X-Content-Type-Options: nosniff
+  ```
+  El sitemap no debe incluir nada bajo `/app/`. `index.html` lleva además
+  `<meta name="robots" content="noindex, nofollow">`. GitHub Pages no admite `_redirects` ni `_headers`
+  (**[por confirmar]** alternativa: página en la ruta vieja con `<meta http-equiv="refresh">`). Al publicar
+  una versión nueva sube `VF_VERSION` en `sw.js`.
 - **Hoja de ruta** (importador de estados de cuenta, backend con sincronización, IA, bancos, CFDI, app
   nativa): `docs/HOJA-DE-RUTA.md`. Investigación bancaria: `docs/CONEXION-BANCOS.md`. Servidor de IA:
   `docs/IA-SERVIDOR.md`. Seguridad, SEO, acceso público y legal (obligatorio): `docs/ANEXO-SEGURIDAD-SEO-LEGAL.md`.
