@@ -5,7 +5,7 @@
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var mxn = function (n) { return '$' + Math.round(n).toLocaleString('es-MX'); };
 
-  // ---- VILLEDA OS
+  // ---- VILLEDA SAI
   var os = $('[data-lab-os]');
   if (os) {
     var base = [], sem = 1;
