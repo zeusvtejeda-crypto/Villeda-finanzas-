@@ -180,7 +180,7 @@ export function paginasPublicas(ctx) {
     <div class="dispositivos" aria-hidden="true" data-paralaje>
       <div class="laptop"><div class="pantalla"><img src="/medios/os-escritorio.webp" alt="Panel de VILLEDA SAI en computadora: ingresos, gastos y utilidad" width="1200" height="750" fetchpriority="high"></div></div>
       <div class="telefono"><div class="pantalla"><img src="/medios/os-movil.webp" alt="VILLEDA SAI en celular" width="390" height="844"></div></div>
-      <p class="pie-mock">VILLEDA SAI · captura real, datos de demostración</p>
+      <p class="pie-mock">VILLEDA SAI · Sistema administrativo central · captura real, datos de demostración</p>
     </div>
   </div>
   <a class="indicador" href="#trabajo" aria-label="Ir a proyectos"><span></span></a>
@@ -252,7 +252,7 @@ ${cierre(ctx)}` }) });
   add({ ruta: '/lab', indexable: true, html: layout(ctx, { ruta: '/lab', titulo: `VILLEDA Lab — Demos interactivas | ${s.nombre}`, descripcion: 'Prueba demos de gestión empresarial, citas y atención con IA. Todo con datos ficticios.', migas: [['Lab', '/lab']], scripts: ['/estaticos/lab.js?v='+V],
     cuerpo: `${encabezado('VILLEDA Lab', 'Prueba los sistemas antes de contratarlos. Todo es una demostración con datos ficticios, aislada de cualquier sistema real.', 'Pruébalo')}
 <section class="seccion"><div class="contenedor lab">
-  <article class="lab-demo revelar" id="os"><header><p class="etiqueta">VILLEDA SAI</p><h2>Ingresos, egresos y ventas</h2><p class="nota">Datos ficticios. Cambia el periodo y agrega un movimiento.</p></header>
+  <article class="lab-demo revelar" id="os"><header><p class="etiqueta">VILLEDA SAI · Sistema administrativo central</p><h2>Ingresos, egresos y ventas</h2><p class="nota">Datos ficticios. Cambia el periodo y agrega un movimiento.</p></header>
     <div class="lab-os" data-lab-os>
       <div class="lab-tabs" role="group" aria-label="Periodo"><button type="button" class="filtro activo" data-os-rango="7">7 días</button><button type="button" class="filtro" data-os-rango="30">30 días</button></div>
       <ul class="lab-kpis"><li><span>Ingresos</span><strong data-os-ing>$0</strong></li><li><span>Egresos</span><strong data-os-egr>$0</strong></li><li><span>Utilidad</span><strong data-os-uti>$0</strong></li></ul>
