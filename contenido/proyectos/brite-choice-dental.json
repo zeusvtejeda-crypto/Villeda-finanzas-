@@ -1,0 +1,29 @@
+{
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "cliente": "brite-choice-dental",
+  "servicios": [
+    "sitios-web"
+  ],
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "tecnologias": [],
+  "contexto": "",
+  "slug": "brite-choice-dental",
+  "orden": 18,
+  "titulo": "Presencia digital para Brite Choice Dental",
+  "categoria": "Sitio web",
+  "etapa": "concepto",
+  "resumen": "Propuesta de sitio y marketing para una clínica dental, con precios en dólares.",
+  "reto": "Presentar una clínica dental con confianza y facilitar citas.",
+  "solucion": "Propuesta en PDF con un widget de muestra.",
+  "funcionalidades": [
+    "Propuesta comercial",
+    "Widget de muestra"
+  ]
+}

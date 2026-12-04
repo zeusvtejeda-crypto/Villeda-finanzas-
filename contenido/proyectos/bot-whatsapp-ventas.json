@@ -5,7 +5,7 @@
   "destacado": true,
   "orden": 6,
   "titulo": "Bot de WhatsApp y app de inventario",
-  "cliente": "",
+  "cliente": "bases-tipo-box",
   "servicios": [
     "asistentes-whatsapp",
     "sistemas-a-la-medida"

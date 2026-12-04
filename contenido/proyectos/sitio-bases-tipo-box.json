@@ -1,0 +1,30 @@
+{
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "cliente": "bases-tipo-box",
+  "servicios": [
+    "sitios-web"
+  ],
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "tecnologias": [],
+  "contexto": "",
+  "slug": "sitio-bases-tipo-box",
+  "orden": 16,
+  "titulo": "Sitio web de Bases Tipo Box optimizado para velocidad",
+  "categoria": "Sitio web",
+  "etapa": "publicado",
+  "resumen": "Optimización de rendimiento del sitio para celular, con meta de 98 en Lighthouse móvil.",
+  "reto": "Un sitio lento pierde visitas que llegan desde anuncios.",
+  "solucion": "Quitamos animaciones pesadas, redujimos la espera de carga y corregimos el título principal visible.",
+  "funcionalidades": [
+    "Carga más ligera en celular",
+    "Título principal visible desde el inicio",
+    "Contenido revisado"
+  ]
+}
