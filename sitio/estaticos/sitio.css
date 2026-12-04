@@ -300,12 +300,22 @@ a:hover>.mas .icono-in,a.proyecto:hover .mas .icono-in{transform:translateX(5px)
 .pub .franja-preview{background:#1B2A66}
 .pub .saltar{background:var(--acento);color:#fff}
 
-/* Intro (breve, sólo la primera vez por sesión, no bloquea) */
-.intro{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:14px;background:#08090C;pointer-events:none;animation:intro-sale 1.35s cubic-bezier(.7,0,.2,1) .15s forwards}
-.intro-v{display:grid;place-items:center;width:84px;height:84px;border-radius:24px;font-size:2.6rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#7F9BFF,#456CFF);box-shadow:0 0 80px rgba(69,108,255,.55);animation:intro-v 1s var(--trans) both}
-.intro-n{letter-spacing:.5em;font-size:.8rem;font-weight:600;color:var(--texto-2);animation:sube .9s .25s var(--trans) both}
-@keyframes intro-v{from{opacity:0;transform:scale(.6);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
-@keyframes intro-sale{0%,55%{opacity:1;clip-path:circle(150% at 50% 50%)}100%{opacity:0;clip-path:circle(0% at 50% 50%);visibility:hidden}}
+/* Intro: el logo de VILLEDA aparece al centro y la cámara entra por él hasta la página (se puede omitir) */
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;animation:intro-fin .01s 2.9s forwards}
+.intro-velo{position:absolute;inset:0;background:#08090C;
+  -webkit-mask-image:linear-gradient(#000,#000),url(/estaticos/logo-v.webp);mask-image:linear-gradient(#000,#000),url(/estaticos/logo-v.webp);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  -webkit-mask-size:100% 100%,min(52vmin,340px) auto;mask-size:100% 100%,min(52vmin,340px) auto;
+  animation:intro-zoom 1.7s cubic-bezier(.7,0,.25,1) 1.15s forwards}
+.intro-logo{position:relative;width:min(52vmin,340px);height:auto;filter:drop-shadow(0 0 40px rgba(246,190,70,.35));
+  animation:intro-aparece 1s var(--trans) both,intro-entra 1.7s cubic-bezier(.7,0,.25,1) 1.15s forwards}
+.intro-saltar{position:absolute;right:20px;bottom:20px;font:inherit;font-size:.82rem;color:var(--texto-2);background:rgba(255,255,255,.06);border:1px solid var(--borde);border-radius:999px;padding:8px 16px;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.intro-saltar:hover{color:var(--texto)}
+@keyframes intro-aparece{from{opacity:0;transform:scale(.82);filter:blur(16px) drop-shadow(0 0 40px rgba(246,190,70,.35))}}
+@keyframes intro-entra{to{transform:scale(34);opacity:0}}
+@keyframes intro-zoom{to{-webkit-mask-size:100% 100%,1800vmin auto;mask-size:100% 100%,1800vmin auto}}
+@keyframes intro-fin{to{visibility:hidden}}
 .intro.oculto{display:none}
 
 /* Navegación flotante Liquid Glass */
@@ -313,7 +323,7 @@ a:hover>.mas .icono-in,a.proyecto:hover .mas .icono-in{transform:translateX(5px)
 .pub .cabecera.con-sombra{border-color:rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05))}
 .pub .cabecera-in{height:60px;padding:0 10px 0 16px}
 .pub .marca{color:var(--texto)}
-.pub .marca-v{background:linear-gradient(135deg,#7F9BFF,#456CFF);color:#fff}
+.marca-logo{width:34px;height:auto;display:block;filter:drop-shadow(0 0 12px rgba(246,190,70,.3))}
 .pub .menu{position:relative;gap:6px}
 .pub .menu a{color:var(--texto-2);padding:9px 16px;border-radius:999px;position:relative;z-index:1}
 .pub .menu a:hover,.pub .menu a[aria-current="page"]{color:var(--texto)}

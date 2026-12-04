@@ -78,7 +78,7 @@ function layout(ctx, { ruta, titulo, descripcion, cuerpo, ld = [], migas = null,
 <meta name="twitter:title" content="${esc(titulo)}">
 <meta name="twitter:description" content="${esc(descripcion)}">
 <meta name="twitter:image" content="${esc(og)}">
-<link rel="icon" href="/estaticos/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/estaticos/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/estaticos/apple-touch-icon.png">
 <link rel="stylesheet" href="/estaticos/sitio.css?v=${V}">
 <script src="/estaticos/sitio.js?v=${V}" defer></script>
@@ -86,13 +86,13 @@ ${scripts.map((x) => `<script src="${x}" defer></script>`).join("\n")}
 ${[...ld, ...ldMigas].map(jsonld).join('\n')}
 </head>
 <body class="pub">
-${ruta === '/' ? '<div class="intro" data-intro aria-hidden="true"><span class="intro-v">V</span><span class="intro-n">VILLEDA</span></div>' : ''}
+${ruta === '/' ? '<div class="intro" data-intro><div class="intro-velo"></div><img class="intro-logo" src="/estaticos/logo-v.webp" alt="" width="640" height="530"><button type="button" class="intro-saltar" data-intro-saltar>Omitir intro</button></div>' : ''}
 <a class="saltar" href="#principal">Saltar al contenido</a>
 ${ctx.preview ? '<div class="franja-preview" role="status">Vista previa con borradores — no publicar</div>' : ''}
 <div class="progreso" data-progreso aria-hidden="true"></div>
 <header class="cabecera" data-cabecera>
   <div class="contenedor cabecera-in">
-    <a class="marca" href="/" aria-label="${esc(s.nombre)}, inicio"><span class="marca-v">V</span><span>${esc(s.nombre_corto)}</span></a>
+    <a class="marca" href="/" aria-label="${esc(s.nombre)}, inicio"><img class="marca-logo" src="/estaticos/logo-sm.webp" alt="" width="34" height="28"><span>${esc(s.nombre_corto)}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span><span></span><span class="sr">Menú</span></button>
     <nav id="menu" class="menu" aria-label="Principal"><span class="menu-ind" aria-hidden="true"></span>${navegacion(ctx, ruta)}<a class="btn btn-chico" href="/contacto" data-magnetico>Hablemos</a></nav>
   </div>
@@ -104,7 +104,7 @@ ${cuerpo}
 <footer class="pie">
   <div class="contenedor pie-in">
     <div>
-      <a class="marca" href="/"><span class="marca-v">V</span><span>${esc(s.nombre_corto)}</span></a>
+      <a class="marca" href="/"><img class="marca-logo" src="/estaticos/logo-sm.webp" alt="" width="34" height="28"><span>${esc(s.nombre_corto)}</span></a>
       <p class="pie-lema">${esc(s.lema)}</p>
       ${contactoLista(s)}
     </div>
@@ -368,11 +368,11 @@ function layoutApp(titulo, cuerpo, extraHead = '') {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <title>${esc(titulo)} — VILLEDA App</title>
-<link rel="icon" href="/estaticos/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/estaticos/favicon.png" type="image/png">
 <link rel="stylesheet" href="/estaticos/sitio.css?v=${V}">${extraHead}
 </head>
 <body class="app">
-<header class="cabecera"><div class="contenedor cabecera-in"><a class="marca" href="/app/"><span class="marca-v">V</span><span>VILLEDA App</span></a><nav class="menu menu-app" aria-label="App"><a href="/app/">Inicio</a><a href="/">Sitio público</a><a href="/cdn-cgi/access/logout">Cerrar sesión</a></nav></div></header>
+<header class="cabecera"><div class="contenedor cabecera-in"><a class="marca" href="/app/"><img class="marca-logo" src="/estaticos/logo-sm.webp" alt="" width="34" height="28"><span>VILLEDA App</span></a><nav class="menu menu-app" aria-label="App"><a href="/app/">Inicio</a><a href="/">Sitio público</a><a href="/cdn-cgi/access/logout">Cerrar sesión</a></nav></div></header>
 <main id="principal" class="contenedor app-main">${cuerpo}</main>
 </body>
 </html>
