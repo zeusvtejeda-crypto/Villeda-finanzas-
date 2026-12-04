@@ -3,7 +3,7 @@
 """
 Genera los iconos PNG de VILLEDA Finanzas con Pillow (sin fuentes externas).
 
-Diseño: monograma "VF" blanco trazado con líneas gruesas sobre azul #1D4ED8,
+Diseño: monograma "VF" negro trazado con líneas gruesas sobre degradado dorado #ECD394 → #C9A24E,
 esquinas suaves (radio ~22 %). El icono maskable usa fondo completo (sin
 transparencia) y mantiene el monograma dentro de la zona segura (80 % central).
 
@@ -15,8 +15,9 @@ import sys
 
 from PIL import Image, ImageDraw
 
-AZUL = (29, 78, 216, 255)          # #1D4ED8
-BLANCO = (255, 255, 255, 255)
+ORO_1 = (236, 211, 148)            # #ECD394
+ORO_2 = (201, 162, 78)             # #C9A24E
+BLANCO = (17, 17, 17, 255)         # trazo del monograma (negro sobre dorado)
 TRANSPARENTE = (0, 0, 0, 0)
 ESCALA = 4                         # supermuestreo para bordes suaves
 
@@ -44,17 +45,27 @@ def _monograma(dibujo, caja, grosor):
 def crear_icono(tamano, maskable=False, radio_pct=0.22):
     s = tamano * ESCALA
     img = Image.new('RGBA', (s, s), TRANSPARENTE)
-    d = ImageDraw.Draw(img)
+    # Degradado dorado diagonal (por bandas: rápido y suficiente tras el suavizado).
+    fondo = Image.new('RGBA', (s, s))
+    df = ImageDraw.Draw(fondo)
+    for k in range(0, 2 * s, ESCALA):
+        t = k / (2 * s)
+        color = tuple(int(ORO_1[i] + (ORO_2[i] - ORO_1[i]) * t) for i in range(3)) + (255,)
+        df.line([(k, 0), (0, k)], fill=color, width=ESCALA * 2)
+    mascara = Image.new('L', (s, s), 0)
+    dm = ImageDraw.Draw(mascara)
 
     if maskable:
-        d.rectangle([0, 0, s, s], fill=AZUL)
+        dm.rectangle([0, 0, s, s], fill=255)
         # Zona segura: círculo de 40 % de radio; el monograma ocupa ~52 % del lado.
         margen = s * 0.26
     else:
         radio = int(s * radio_pct)
-        d.rounded_rectangle([0, 0, s - 1, s - 1], radius=radio, fill=AZUL)
+        dm.rounded_rectangle([0, 0, s - 1, s - 1], radius=radio, fill=255)
         margen = s * 0.20
 
+    img.paste(fondo, (0, 0), mascara)
+    d = ImageDraw.Draw(img)
     caja = (margen, margen * 1.08, s - margen, s - margen * 1.08)
     grosor = max(ESCALA, int(s * 0.095))
     _monograma(d, caja, grosor)

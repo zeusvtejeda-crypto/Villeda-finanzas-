@@ -22,7 +22,7 @@ una app: pantalla de bloqueo con contraseña, panel, movimientos, facturas, pré
 reportes y un asistente que responde preguntas sobre tus cifras.
 
 Usa la misma lógica para la empresa y para lo personal, pero cada peso queda etiquetado como
-**Empresa** (azul) o **Personal** (verde) y nunca se mezclan en los cálculos (ver §11).
+**Empresa** (dorado) o **Personal** (verde) y nunca se mezclan en los cálculos (ver §11).
 
 ## 2. Qué hace
 
