@@ -1,0 +1,36 @@
+{
+  "slug": "catalogo-reserva-agave",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": true,
+  "orden": 19,
+  "titulo": "Catálogo digital para Reserva Agave",
+  "cliente": "reserva-agave",
+  "servicios": [
+    "catalogos-digitales"
+  ],
+  "categoria": "Sitio web",
+  "anio": 2026,
+  "url": "https://licoreria-premium-mocha.vercel.app/",
+  "imagen": "",
+  "resumen": "Catálogo de tequilas premium con promociones y pedido armado por el cliente, confirmado por WhatsApp.",
+  "reto": "Vender tequilas premium en Tepic sin cobro en línea, cuidando la disponibilidad real.",
+  "solucion": "Un catálogo de una sola página donde el cliente arma su pedido y lo confirma por WhatsApp, con consulta de disponibilidad y envío cotizado por ubicación.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "Next.js",
+    "Vercel",
+    "WhatsApp"
+  ],
+  "funcionalidades": [
+    "Catálogo con promociones y combos",
+    "Agregar productos al pedido",
+    "Consultar disponibilidad",
+    "Pedido por WhatsApp",
+    "Aviso de venta solo a mayores de 18"
+  ],
+  "contexto": ""
+}
