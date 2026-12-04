@@ -491,3 +491,4 @@ a:hover>.mas .icono-in,a.proyecto:hover .mas .icono-in{transform:translateX(5px)
 .hero-in,.dispositivos{will-change:transform,opacity}
 @media (max-width:600px){.wa-flotante span{display:none}.wa-flotante{padding:14px}}
 @media (prefers-reduced-motion:reduce){.escenas{height:auto}.escenas-pin{position:static;height:auto;padding:60px 0}.escena{position:static;grid-area:auto;opacity:1;transform:none;filter:none;margin-bottom:24px}.escenas-lista{gap:10px}.escenas-pasos{display:none}}
+.portada{display:block;width:100%;max-height:540px;object-fit:contain;background:rgba(255,255,255,.03)}
