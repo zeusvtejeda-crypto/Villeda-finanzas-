@@ -7,17 +7,17 @@
 /* ---------- 1. Tokens ---------------------------------------------------- */
 :root {
   color-scheme: light;
-  --fondo: #F3F5F9;
+  --fondo: #FFFFFF;
   --superficie: #FFFFFF;
-  --superficie-2: #F7F9FC;
-  --texto: #0F172A;
-  --texto-2: #526071;
-  --texto-3: #7C8796;
-  --borde: #DDE3EC;
-  --borde-2: #C9D2DF;
-  --primario: #1D4ED8;
-  --primario-tinte: #E8EFFD;
-  --primario-texto: #1D4ED8;
+  --superficie-2: #FAF8F3;
+  --texto: #111111;
+  --texto-2: #475467;
+  --texto-3: #6B6458;
+  --borde: #ECE6D9;
+  --borde-2: #DCD2BE;
+  --primario: #7A5A1E;
+  --primario-tinte: #F7EFDC;
+  --primario-texto: #7A5A1E;
   --personal: #047857;
   --personal-tinte: #E2F5EE;
   --personal-texto: #047857;
@@ -27,24 +27,26 @@
   --negativo-tinte: #FBE7E7;
   --alerta: #B45309;
   --alerta-tinte: #FDF0DD;
-  --info-tinte: #E8EFFD;
+  --info-tinte: #F7EFDC;
   --acento: var(--primario);
   --acento-tinte: var(--primario-tinte);
+  --boton-fondo: linear-gradient(135deg, #ECD394, #C9A24E);
+  --boton-texto: #111111;
   --radio: 14px;
   --radio-chico: 10px;
   --sombra: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 20px -8px rgba(15, 23, 42, 0.14);
   --sombra-modal: 0 20px 60px -12px rgba(15, 23, 42, 0.35);
-  --foco: 0 0 0 3px rgba(29, 78, 216, 0.35);
+  --foco: 0 0 0 3px rgba(201, 162, 78, 0.45);
 
   /* Gráficas (paleta validada con la skill dataviz; claro) */
-  --viz-1: #2A78D6;
-  --viz-2: #EB6834;
+  --viz-1: #A7822F;
+  --viz-2: #3F4A5A;
   --viz-3: #1BAF7A;
   --viz-4: #EDA100;
   --viz-5: #E87BA4;
   --viz-6: #6250D6;
-  --viz-grid: #E1E0D9;
-  --viz-eje: #C3C2B7;
+  --viz-grid: #EFEAE0;
+  --viz-eje: #D8CFBD;
   --viz-texto: #52514E;
 
   --fuente: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
@@ -61,17 +63,17 @@
 @media (prefers-color-scheme: dark) {
   html:not([data-tema="claro"]) {
     color-scheme: dark;
-    --fondo: #0B1120;
-    --superficie: #151E2E;
-    --superficie-2: #1B2538;
-    --texto: #E6EAF2;
-    --texto-2: #A3AEC0;
-    --texto-3: #7E8A9C;
-    --borde: #273247;
-    --borde-2: #344158;
-    --primario: #3B82F6;
-    --primario-tinte: #1A2A4D;
-    --primario-texto: #8FB4FF;
+    --fondo: #0E0D0B;
+    --superficie: #1A1814;
+    --superficie-2: #211F1A;
+    --texto: #F2EFE8;
+    --texto-2: #B8B2A5;
+    --texto-3: #8F897C;
+    --borde: #2E2A22;
+    --borde-2: #3B362B;
+    --primario: #D4AF6A;
+    --primario-tinte: #2E2615;
+    --primario-texto: #E9CD8A;
     --personal: #10B981;
     --personal-tinte: #0F3328;
     --personal-texto: #5EE0B0;
@@ -81,34 +83,34 @@
     --negativo-tinte: #3F1A1A;
     --alerta: #FBBF24;
     --alerta-tinte: #3D2A0C;
-    --info-tinte: #1A2A4D;
+    --info-tinte: #2E2615;
     --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -10px rgba(0, 0, 0, 0.6);
     --sombra-modal: 0 24px 70px -12px rgba(0, 0, 0, 0.7);
-    --foco: 0 0 0 3px rgba(96, 165, 250, 0.5);
-    --viz-1: #3987E5;
-    --viz-2: #D95926;
+    --foco: 0 0 0 3px rgba(212, 175, 106, 0.5);
+    --viz-1: #D4AF6A;
+    --viz-2: #8F9BB0;
     --viz-3: #199E70;
     --viz-4: #C98500;
     --viz-5: #D55181;
     --viz-6: #9085E9;
-    --viz-grid: #2C3446;
-    --viz-eje: #3B4559;
-    --viz-texto: #A3AEC0;
+    --viz-grid: #2E2A22;
+    --viz-eje: #3B362B;
+    --viz-texto: #B8B2A5;
   }
 }
 html[data-tema="oscuro"] {
   color-scheme: dark;
-  --fondo: #0B1120;
-  --superficie: #151E2E;
-  --superficie-2: #1B2538;
-  --texto: #E6EAF2;
-  --texto-2: #A3AEC0;
-  --texto-3: #7E8A9C;
-  --borde: #273247;
-  --borde-2: #344158;
-  --primario: #3B82F6;
-  --primario-tinte: #1A2A4D;
-  --primario-texto: #8FB4FF;
+  --fondo: #0E0D0B;
+  --superficie: #1A1814;
+  --superficie-2: #211F1A;
+  --texto: #F2EFE8;
+  --texto-2: #B8B2A5;
+  --texto-3: #8F897C;
+  --borde: #2E2A22;
+  --borde-2: #3B362B;
+  --primario: #D4AF6A;
+  --primario-tinte: #2E2615;
+  --primario-texto: #E9CD8A;
   --personal: #10B981;
   --personal-tinte: #0F3328;
   --personal-texto: #5EE0B0;
@@ -118,25 +120,27 @@ html[data-tema="oscuro"] {
   --negativo-tinte: #3F1A1A;
   --alerta: #FBBF24;
   --alerta-tinte: #3D2A0C;
-  --info-tinte: #1A2A4D;
+  --info-tinte: #2E2615;
   --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -10px rgba(0, 0, 0, 0.6);
   --sombra-modal: 0 24px 70px -12px rgba(0, 0, 0, 0.7);
-  --foco: 0 0 0 3px rgba(96, 165, 250, 0.5);
-  --viz-1: #3987E5;
-  --viz-2: #D95926;
+  --foco: 0 0 0 3px rgba(212, 175, 106, 0.5);
+  --viz-1: #D4AF6A;
+  --viz-2: #8F9BB0;
   --viz-3: #199E70;
   --viz-4: #C98500;
   --viz-5: #D55181;
   --viz-6: #9085E9;
-  --viz-grid: #2C3446;
-  --viz-eje: #3B4559;
-  --viz-texto: #A3AEC0;
+  --viz-grid: #2E2A22;
+  --viz-eje: #3B362B;
+  --viz-texto: #B8B2A5;
 }
 
 /* Acento por ámbito activo (lo fija VF.ui.ambitoActivo en <html data-ambito>) */
 html[data-ambito="personal"] {
   --acento: var(--personal);
   --acento-tinte: var(--personal-tinte);
+  --boton-fondo: var(--personal);
+  --boton-texto: #fff;
 }
 
 /* ---------- 2. Base ------------------------------------------------------ */
@@ -196,8 +200,8 @@ img, svg { max-width: 100%; }
   justify-content: center;
   padding: calc(20px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(29, 78, 216, 0.16), transparent 60%),
-    radial-gradient(900px 500px at 110% 110%, rgba(4, 120, 87, 0.14), transparent 60%),
+    radial-gradient(1200px 600px at 10% -10%, rgba(236, 211, 148, 0.45), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, rgba(201, 162, 78, 0.18), transparent 60%),
     var(--fondo);
 }
 .bloqueo-tarjeta {
@@ -210,7 +214,7 @@ img, svg { max-width: 100%; }
   padding: 28px 22px 18px;
 }
 .bloqueo-marca { text-align: center; margin-bottom: 18px; }
-.bloqueo-marca .logo { display: inline-block; margin-bottom: 10px; filter: drop-shadow(0 6px 14px rgba(29, 78, 216, 0.35)); }
+.bloqueo-marca .logo { display: inline-block; margin-bottom: 10px; filter: drop-shadow(0 6px 14px rgba(201, 162, 78, 0.45)); }
 .bloqueo-titulo { font-size: 1.5rem; letter-spacing: 0.02em; margin-bottom: 6px; }
 .bloqueo-titulo span { font-weight: 500; color: var(--texto-2); }
 .bloqueo-sub { color: var(--texto-2); font-size: 0.92rem; margin: 0 auto; max-width: 34ch; }
@@ -365,9 +369,9 @@ img, svg { max-width: 100%; }
 .btn:active { transform: scale(0.985); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 .btn svg { width: 20px; height: 20px; flex: none; }
-.btn-primario { background: var(--acento); color: #fff; }
-html[data-tema="oscuro"] .btn-primario { color: #0B1120; }
-@media (prefers-color-scheme: dark) { html:not([data-tema="claro"]) .btn-primario { color: #0B1120; } }
+.btn-primario { background: var(--boton-fondo); color: var(--boton-texto); }
+html[data-tema="oscuro"] .btn-primario { color: #111111; }
+@media (prefers-color-scheme: dark) { html:not([data-tema="claro"]) .btn-primario { color: #111111; } }
 .btn-primario:hover { filter: brightness(1.06); }
 .btn-secundario { background: var(--superficie); border-color: var(--borde-2); }
 .btn-peligro { background: var(--negativo); color: #fff; }
@@ -385,10 +389,10 @@ html[data-tema="oscuro"] .btn-primario { color: #0B1120; }
 .btn-icono { padding: 10px; width: 44px; height: 44px; border-radius: 12px; background: transparent; color: var(--texto-2); }
 .btn-icono:hover { background: var(--superficie-2); color: var(--texto); }
 /* Icono con tono primario (p. ej. "Enviar" del asistente): conserva el fondo de acento */
-.btn-icono.btn-primario { background: var(--acento); color: #fff; }
-.btn-icono.btn-primario:hover { background: var(--acento); color: #fff; filter: brightness(1.06); }
-html[data-tema="oscuro"] .btn-icono.btn-primario { color: #0B1120; }
-@media (prefers-color-scheme: dark) { html:not([data-tema="claro"]) .btn-icono.btn-primario { color: #0B1120; } }
+.btn-icono.btn-primario { background: var(--boton-fondo); color: var(--boton-texto); }
+.btn-icono.btn-primario:hover { background: var(--boton-fondo); color: var(--boton-texto); filter: brightness(1.06); }
+html[data-tema="oscuro"] .btn-icono.btn-primario { color: #111111; }
+@media (prefers-color-scheme: dark) { html:not([data-tema="claro"]) .btn-icono.btn-primario { color: #111111; } }
 .btn-bloque { width: 100%; }
 
 /* Badges */

@@ -1,0 +1,22 @@
+{
+  "slug": "proyecto-ejemplo",
+  "estado": "borrador",
+  "autorizacion_publicacion": false,
+  "destacado": true,
+  "orden": 1,
+  "titulo": "Proyecto de ejemplo",
+  "cliente": "cliente-ejemplo",
+  "servicios": [
+    "sitios-web"
+  ],
+  "categoria": "Sitio web",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Ficha de ejemplo para mostrar cómo se ve un proyecto en el portafolio.",
+  "reto": "[Qué problema tenía el cliente]",
+  "solucion": "[Qué se construyó]",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": ""
+}

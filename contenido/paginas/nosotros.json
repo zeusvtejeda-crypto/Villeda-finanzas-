@@ -1,0 +1,13 @@
+{
+  "estado": "borrador",
+  "titulo_seo": "Nosotros — VILLEDA INC",
+  "descripcion_seo": "Conoce a VILLEDA INC, el equipo detrás de cada proyecto.",
+  "titulo": "Nosotros",
+  "subtitulo": "[Escribe aquí en una frase quiénes son]",
+  "cuerpo": "[Historia de VILLEDA INC: cuándo empezó, qué la hace distinta y cómo trabaja. Este texto no se publica hasta que cambies el estado a «publicado».]",
+  "valores": [
+    { "titulo": "Trato directo", "texto": "[Por confirmar]" },
+    { "titulo": "Calidad", "texto": "[Por confirmar]" },
+    { "titulo": "Resultados medibles", "texto": "[Por confirmar]" }
+  ]
+}

@@ -358,13 +358,13 @@ con advertencia), importar respaldo, borrar datos de ejemplo, borrar todo, servi
 
 ## 5. Diseño visual
 
-- Tokens en `:root`: `--fondo`, `--superficie`, `--superficie-2`, `--texto`, `--texto-2`, `--borde`, `--primario` (#1D4ED8 empresa azul),
+- Tokens en `:root`: `--fondo`, `--superficie`, `--superficie-2`, `--texto`, `--texto-2`, `--borde`, `--primario` (#7A5A1E empresa dorado; botones con degradado dorado `--boton-fondo`, desde v1.1.0),
   `--personal` (#047857 verde), `--positivo`, `--negativo` (#B91C1C), `--alerta` (#B45309), `--radio` 14px, `--sombra`.
   Modo oscuro con `@media (prefers-color-scheme: dark)` y `html[data-tema="oscuro"]`; claro forzado con `html[data-tema="claro"]`.
 - Tipografía del sistema: `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif`;
   cifras con `font-variant-numeric: tabular-nums`.
 - Mobile-first. Área táctil mínima 44×44 px. `env(safe-area-inset-*)` en barra inferior y header. Sin scroll horizontal.
-- Ámbito siempre visible: el header cambia un acento de color (azul/verde) según el ámbito activo y muestra el badge.
+- Ámbito siempre visible: el header cambia un acento de color (dorado/verde) según el ámbito activo y muestra el badge.
 - Accesibilidad: contraste AA, `aria-label` en iconos, `role="status"` en toasts, `aria-live` en respuestas del asistente,
   foco visible, formularios con `<label for>`.
 - Iconos: SVG inline simples (trazo 1.75, 24px) definidos en ui.js como `VF.ui.icono(nombre)`.
@@ -450,7 +450,7 @@ icono(nombre, etiqueta?)        // SVG inline 24px trazo 1.75; con `etiqueta` �
                                 // ajustes mas bloquear desbloquear cerrar agregar buscar editar eliminar exportar importar descargar guardar
                                 // alerta info exito error flecha flecha-izq ojo ojo-cerrado calendario transferencia ingreso gasto imprimir
                                 // copiar enviar luna sol tema cuenta meta revisar filtro refrescar ayuda archivo vacio chat pago
-ambitoActivo(ambito)            // 'empresa' | 'personal' | 'combinado' | null → fija <html data-ambito> (acento azul/verde) y el badge
+ambitoActivo(ambito)            // 'empresa' | 'personal' | 'combinado' | null → fija <html data-ambito> (acento dorado/verde) y el badge
                                 // de la cabecera (#badge-ambito). El router lo llama al entrar a cada ruta (empresa/facturas/cobros/
                                 // proveedores → empresa; personal → personal; resto → null). Los módulos con selector de ámbito
                                 // (panel, presupuestos, reportes, préstamos) deben llamarlo al cambiar de segmento.

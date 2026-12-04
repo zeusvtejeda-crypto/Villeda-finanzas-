@@ -1,0 +1,13 @@
+{
+  "slug": "cliente-ejemplo",
+  "estado": "borrador",
+  "autorizacion_publicacion": false,
+  "nombre": "Cliente de ejemplo",
+  "sector": "[Giro]",
+  "ciudad": "[Ciudad]",
+  "sitio_web": "",
+  "logo": "",
+  "descripcion": "Ficha de ejemplo. Reemplázala por un cliente real sólo cuando tengas su autorización por escrito para publicar su nombre y marca.",
+  "testimonio": "",
+  "testimonio_autor": ""
+}

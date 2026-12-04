@@ -440,7 +440,7 @@ async function escenarioEscritorio() {
   const page = await ayuda.abrir('escritorio', { colorScheme: 'dark' });
   comprobar(await visible(page, '#form-crear'), 'contexto nuevo → pantalla "Crear contraseña"');
   const fondoBloqueo = await page.evaluate(function () { return getComputedStyle(document.body).backgroundColor; });
-  comprobar(/rgb\(11, 17, 32\)/.test(fondoBloqueo), 'modo oscuro automático aplicado al fondo (' + fondoBloqueo + ')');
+  comprobar(/rgb\(14, 13, 11\)/.test(fondoBloqueo), 'modo oscuro automático aplicado al fondo (' + fondoBloqueo + ')');
   await ayuda.captura(page, 'smoke-bloqueo-crear-escritorio-oscuro');
 
   await ayuda.crearBoveda(page, CONTRASENA, true);
@@ -684,7 +684,7 @@ async function escenarioEscritorio() {
   const fondoClaro = await page.evaluate(function () {
     return getComputedStyle(document.body).backgroundColor + ' | --fondo=' + getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim() + ' | data-tema=' + document.documentElement.getAttribute('data-tema') + ' | hojas=' + document.styleSheets.length + ' | dark=' + matchMedia('(prefers-color-scheme: dark)').matches;
   });
-  comprobar(/^rgb\(243, 245, 249\)/.test(fondoClaro), 'tema claro forzado sobre preferencia oscura (' + fondoClaro + ')');
+  comprobar(/^rgb\(255, 255, 255\)/.test(fondoClaro), 'tema claro forzado sobre preferencia oscura (' + fondoClaro + ')');
   await ayuda.quitarToasts(page);
   await ayuda.captura(page, 'smoke-ajustes-escritorio-claro');
   await page.click('#btn-tema');

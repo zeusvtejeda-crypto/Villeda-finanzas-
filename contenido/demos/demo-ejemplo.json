@@ -1,0 +1,9 @@
+{
+  "slug": "demo-ejemplo",
+  "estado": "borrador",
+  "orden": 1,
+  "titulo": "Demo de ejemplo",
+  "descripcion": "Demostración con datos simulados, aislada de cualquier sistema de producción.",
+  "url": "",
+  "imagen": ""
+}

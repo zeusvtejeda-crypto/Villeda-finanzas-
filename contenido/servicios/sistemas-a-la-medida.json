@@ -1,0 +1,16 @@
+{
+  "slug": "sistemas-a-la-medida",
+  "estado": "borrador",
+  "orden": 5,
+  "titulo": "Sistemas a la medida",
+  "resumen": "CRM, control de ventas, finanzas y paneles para operar tu negocio en un solo lugar.",
+  "icono": "sistema",
+  "descripcion": "CRM, control de ventas, finanzas y paneles para operar tu negocio en un solo lugar. [Amplía la descripción: qué incluye, para quién es y en cuánto tiempo se entrega.]",
+  "incluye": [
+    "[Por confirmar]"
+  ],
+  "precio_desde": null,
+  "mostrar_precio": false,
+  "titulo_seo": "",
+  "descripcion_seo": ""
+}

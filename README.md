@@ -1,5 +1,9 @@
 # VILLEDA Finanzas
 
+> **Este repositorio ahora contiene toda la plataforma VILLEDA**: sitio público (`/`), administrador de
+> contenido (`/admin`) y sistema privado (`/app`), donde esta app vive en `/app/finanzas/` sin cambios.
+> Arquitectura, estado real, despliegue y respaldo: **`docs/PLATAFORMA.md`**. Lo de abajo describe la app de finanzas.
+
 Panel financiero privado para **VILLEDA Inc** y para las finanzas personales de su dueño, en un solo lugar
 pero **siempre por separado**. Funciona en Mac, iPhone y iPad; guarda todo cifrado en el propio
 dispositivo y no depende de internet ni de ningún servicio externo.
@@ -18,7 +22,7 @@ una app: pantalla de bloqueo con contraseña, panel, movimientos, facturas, pré
 reportes y un asistente que responde preguntas sobre tus cifras.
 
 Usa la misma lógica para la empresa y para lo personal, pero cada peso queda etiquetado como
-**Empresa** (azul) o **Personal** (verde) y nunca se mezclan en los cálculos (ver §11).
+**Empresa** (dorado) o **Personal** (verde) y nunca se mezclan en los cálculos (ver §11).
 
 ## 2. Qué hace
 
@@ -73,16 +77,20 @@ abrirse desde una dirección **https://**, no desde un archivo. Hay dos formas d
 
 ### Opción A (recomendada): publicarla en el sitio web, en una ruta no indexada
 
-La carpeta `villeda-finanzas` puede publicarse junto con el sitio de la empresa (GitHub Pages o Cloudflare
-Pages, que ya sirven el sitio por HTTPS), en la ruta `/villeda-finanzas/`. La dirección quedaría como
-`https://<dominio-del-sitio>/villeda-finanzas/` (por ejemplo `https://isoval.com.mx/villeda-finanzas/`;
-**por confirmar** con quien administra el sitio).
+La carpeta `villeda-finanzas` se publica junto con el sitio de la empresa (GitHub Pages o Cloudflare Pages,
+que ya sirven el sitio por HTTPS) en la ruta privada **`/app/finanzas/`**. La dirección queda como
+`https://<dominio-del-sitio>/app/finanzas/` (por ejemplo `https://villeda.com.mx/app/finanzas/`; **por
+confirmar** el dominio con quien administra el sitio). Todo `/app` es la zona privada de la plataforma
+(ver `docs/ANEXO-SEGURIDAD-SEO-LEGAL.md`).
 
-Qué significa "no indexada": el archivo `robots.txt` del sitio ya pide a Google y demás buscadores que no
-rastreen esa ruta, y la página no aparece enlazada desde el sitio ni en el mapa del sitio. Aun así,
-**cualquiera que conozca la dirección puede abrir la pantalla de bloqueo**; lo que protege tus datos es que
-éstos nunca están en el servidor: viven cifrados sólo en tu dispositivo. En el servidor sólo hay el programa,
-sin información tuya.
+Qué significa "no indexada": el `robots.txt` del sitio pide a los buscadores no rastrear `/app/`, la página
+lleva `noindex` y no aparece enlazada desde el sitio ni en el mapa del sitio. Eso **no es seguridad**:
+cualquiera que conozca la dirección puede abrir la pantalla de bloqueo. Lo que protege tus datos es que
+nunca están en el servidor: viven cifrados sólo en tu dispositivo. En el servidor sólo hay el programa.
+
+**Si ya la usas** (hoy está en `https://zeusvtejeda-crypto.github.io/Villeda-finanzas-/`): tus datos no se
+mueven solos al dominio nuevo. Exporta un respaldo cifrado en cada dispositivo e impórtalo en la dirección
+nueva; pasos completos en `docs/PLATAFORMA.md` §6.
 
 ### Opción B: servidor local en la misma red Wi-Fi (para probar)
 
@@ -239,13 +247,13 @@ puedes gastar sin dejar a VILLEDA sin fondos para nómina, proveedores o impuest
   Para `smoke.js` hace falta Playwright: `npm i -D playwright && npx playwright install chromium`. `VF_SMOKE=B,C`
   limita los escenarios de navegador (A móvil claro, B escritorio oscuro, C `file://`, D móvil oscuro / olvidé).
   Las capturas quedan en `tests/capturas/` (ignoradas por git).
-- **Publicación:** copiar la carpeta tal cual a la ruta `/villeda-finanzas/` del sitio. El `robots.txt` raíz
-  ya contiene `Disallow: /villeda-finanzas/` y el sitemap no la incluye; `index.html` lleva además
-  `<meta name="robots" content="noindex, nofollow">`. Si el hosting lo permite, añade la cabecera
-  `X-Robots-Tag: noindex`. Al publicar una versión nueva sube `VF_VERSION` en `sw.js`.
+- **Publicación:** `node sitio/build.mjs` genera `dist/` con el sitio público y copia esta app a
+  `dist/app/finanzas/` (rutas internas relativas: no se cambia código). `robots.txt`, `sitemap.xml`,
+  `_headers` y la protección de `/app` (Cloudflare Access + middleware) los genera/aplica la plataforma; ver
+  `docs/PLATAFORMA.md`. Al publicar una versión nueva de la app sube `VF_VERSION` en `sw.js`.
 - **Hoja de ruta** (importador de estados de cuenta, backend con sincronización, IA, bancos, CFDI, app
   nativa): `docs/HOJA-DE-RUTA.md`. Investigación bancaria: `docs/CONEXION-BANCOS.md`. Servidor de IA:
-  `docs/IA-SERVIDOR.md`.
+  `docs/IA-SERVIDOR.md`. Seguridad, SEO, acceso público y legal (obligatorio): `docs/ANEXO-SEGURIDAD-SEO-LEGAL.md`.
 
 ## 13. Privacidad y aviso legal
 

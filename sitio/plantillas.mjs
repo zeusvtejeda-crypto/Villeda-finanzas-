@@ -1,0 +1,340 @@
+/**
+ * Plantillas HTML del sitio público de VILLEDA y de la zona privada /app.
+ * Todo texto que viene del contenido editable pasa por esc() (protección XSS: el CMS no puede inyectar HTML).
+ */
+
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/** Párrafos a partir de texto plano (saltos de línea dobles). */
+const parrafos = (t) => String(t || '').split(/\n{2,}/).filter(Boolean).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+/** ¿Hay textos marcados como pendientes, p. ej. "[por confirmar]"? */
+export const tienePendientes = (v) => (typeof v === 'string' ? /\[[^\]]{3,}\]/.test(v)
+  : v && typeof v === 'object' ? Object.values(v).some(tienePendientes) : false);
+const real = (s) => s && !tienePendientes(s);
+const jsonld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+const mxn = (n) => new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(n);
+const urlSegura = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+const imgSrc = (u) => (/^(https?:\/\/|\/)/i.test(u || '') ? u : '');
+
+// ---------------------------------------------------------------- iconos (SVG en línea, sin dependencias)
+const ICONOS = {
+  globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+  catalogo: '<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+  voz: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  sistema: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 5-5"/>',
+  candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+const icono = (n, cls = 'icono') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[n] || ICONOS.sistema}</svg>`;
+
+// ---------------------------------------------------------------- layout
+function navegacion(ctx, actual) {
+  const items = [['/servicios', 'Servicios'], ['/portafolio', 'Portafolio'], ['/clientes', 'Clientes'], ['/resultados', 'Resultados'], ['/demo', 'Demos']];
+  items.push(['/nosotros', 'Nosotros']);
+  return items.map(([h, t]) => `<a href="${h}"${actual === h || actual.startsWith(h + '/') ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+}
+
+function layout(ctx, { ruta, titulo, descripcion, cuerpo, ld = [], migas = null, noindex = false, imagen = '/estaticos/og.png', tipo = 'website' }) {
+  const s = ctx.sitio;
+  const canonical = s.url + (ruta === '/' ? '/' : ruta);
+  const og = /^https?:/.test(imagen) ? imagen : s.url + imagen;
+  const ldMigas = migas ? [{
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [['Inicio', '/'], ...migas].map(([n, r], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: s.url + (r === '/' ? '/' : r) })),
+  }] : [];
+  const migasHtml = migas ? `<nav class="migas contenedor" aria-label="Ruta de navegación"><a href="/">Inicio</a>${migas.map(([n, r], i) => i === migas.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${r}">${esc(n)}</a>`).join('')}</nav>` : '';
+  const robots = ctx.preview || noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+  return `<!DOCTYPE html>
+<html lang="${esc(s.idioma)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(descripcion)}">
+<meta name="robots" content="${robots}">
+<link rel="canonical" href="${esc(canonical)}">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="${tipo}">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="${esc(s.nombre)}">
+<meta property="og:title" content="${esc(titulo)}">
+<meta property="og:description" content="${esc(descripcion)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(og)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(titulo)}">
+<meta name="twitter:description" content="${esc(descripcion)}">
+<meta name="twitter:image" content="${esc(og)}">
+<link rel="icon" href="/estaticos/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/estaticos/apple-touch-icon.png">
+<link rel="stylesheet" href="/estaticos/sitio.css">
+<script src="/estaticos/sitio.js" defer></script>
+${[...ld, ...ldMigas].map(jsonld).join('\n')}
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+${ctx.preview ? '<div class="franja-preview" role="status">Vista previa con borradores — no publicar</div>' : ''}
+<header class="cabecera" data-cabecera>
+  <div class="contenedor cabecera-in">
+    <a class="marca" href="/" aria-label="${esc(s.nombre)}, inicio"><span class="marca-v">V</span><span>${esc(s.nombre_corto)}</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span><span></span><span class="sr">Menú</span></button>
+    <nav id="menu" class="menu" aria-label="Principal">${navegacion(ctx, ruta)}<a class="btn btn-chico" href="/contacto">Contacto</a></nav>
+  </div>
+</header>
+${migasHtml}
+<main id="principal">
+${cuerpo}
+</main>
+<footer class="pie">
+  <div class="contenedor pie-in">
+    <div>
+      <a class="marca" href="/"><span class="marca-v">V</span><span>${esc(s.nombre_corto)}</span></a>
+      <p class="pie-lema">${esc(s.lema)}</p>
+      ${contactoLista(s)}
+    </div>
+    <nav aria-label="Secciones"><h2>Sitio</h2><a href="/nosotros">Nosotros</a><a href="/servicios">Servicios</a><a href="/portafolio">Portafolio</a><a href="/clientes">Clientes</a><a href="/resultados">Resultados</a><a href="/demo">Demos</a><a href="/contacto">Contacto</a></nav>
+    <nav aria-label="Legal"><h2>Legal</h2><a href="/aviso-de-privacidad">Aviso de privacidad</a><a href="/terminos">Términos y condiciones</a><a href="/cookies">Política de cookies</a><a href="/aviso-de-privacidad#derechos-arco">Derechos ARCO</a></nav>
+  </div>
+  <div class="contenedor pie-legal"><small>© ${ctx.anio} ${esc(s.nombre)}. Marcas y logotipos de clientes se muestran con su autorización.</small></div>
+</footer>
+</body>
+</html>
+`;
+}
+
+function contactoLista(s) {
+  const c = s.contacto || {};
+  const li = [];
+  if (real(c.email)) li.push(`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`);
+  if (real(c.telefono)) li.push(`<a href="tel:${esc(c.telefono.replace(/\s/g, ''))}">${esc(c.telefono)}</a>`);
+  if (real(c.whatsapp)) li.push(`<a href="https://wa.me/${esc(c.whatsapp.replace(/\D/g, ''))}" rel="noopener">WhatsApp</a>`);
+  return li.length ? `<p class="pie-contacto">${li.join(' · ')}</p>` : '';
+}
+
+const borrador = (ctx, item) => ctx.preview && (item.estado !== 'publicado' || item.autorizacion_publicacion === false) ? '<span class="chip-borrador">Borrador</span>' : '';
+const encabezado = (titulo, subtitulo, etiqueta = '') => `<section class="encabezado"><div class="contenedor revelar">${etiqueta ? `<p class="etiqueta">${esc(etiqueta)}</p>` : ''}<h1>${esc(titulo)}</h1>${subtitulo ? `<p class="sub">${esc(subtitulo)}</p>` : ''}</div></section>`;
+const vacio = (texto) => `<div class="vacio revelar"><p>${esc(texto)}</p><a class="btn" href="/contacto">Hablemos de tu proyecto</a></div>`;
+const cierre = (ctx) => `<section class="cierre"><div class="contenedor revelar"><h2>${esc(ctx.inicio.cierre_titulo)}</h2><p>${esc(ctx.inicio.cierre_texto)}</p><a class="btn btn-grande" href="/contacto">${esc(ctx.inicio.cta_principal)} ${icono('flecha', 'icono-in')}</a></div></section>`;
+
+function organizacion(s) {
+  const sameAs = Object.values(s.redes || {}).filter((u) => urlSegura(u));
+  const o = { '@context': 'https://schema.org', '@type': 'Organization', '@id': s.url + '/#organizacion', name: s.nombre, url: s.url + '/', logo: s.url + '/estaticos/logo-512.png', description: s.descripcion };
+  if (sameAs.length) o.sameAs = sameAs;
+  if (real(s.contacto?.email)) o.email = s.contacto.email;
+  if (real(s.contacto?.telefono)) o.telephone = s.contacto.telefono;
+  if (real(s.ciudad)) o.address = { '@type': 'PostalAddress', addressLocality: s.ciudad, ...(real(s.estado_region) ? { addressRegion: s.estado_region } : {}), addressCountry: s.pais };
+  return o;
+}
+
+// ---------------------------------------------------------------- tarjetas
+const tarjetaServicio = (ctx, sv) => `<a class="tarjeta revelar" href="/servicios/${sv.slug}">${borrador(ctx, sv)}${icono(sv.icono)}<h3>${esc(sv.titulo)}</h3><p>${esc(sv.resumen)}</p>${sv.mostrar_precio && sv.precio_desde ? `<p class="precio">Desde ${mxn(sv.precio_desde)}</p>` : ''}<span class="mas">Ver servicio ${icono('flecha', 'icono-in')}</span></a>`;
+const tarjetaProyecto = (ctx, p) => `<a class="proyecto revelar" href="/portafolio/${p.slug}">${borrador(ctx, p)}<div class="proyecto-img">${imgSrc(p.imagen) ? `<img src="${esc(p.imagen)}" alt="${esc(p.titulo)}" loading="lazy" width="800" height="500">` : `<span>${esc(p.categoria || 'Proyecto')}</span>`}</div><div class="proyecto-txt"><p class="etiqueta">${esc(p.categoria)}${p.anio ? ' · ' + esc(p.anio) : ''}</p><h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p></div></a>`;
+
+// ---------------------------------------------------------------- páginas públicas
+export function paginasPublicas(ctx) {
+  const { sitio: s, inicio: ini, servicios, proyectos, clientes, demos } = ctx;
+  const P = [];
+  const add = (pg) => P.push(pg);
+  const svPorSlug = Object.fromEntries(servicios.map((x) => [x.slug, x]));
+  const clPorSlug = Object.fromEntries(clientes.map((x) => [x.slug, x]));
+  const destacados = proyectos.filter((p) => p.destacado).slice(0, 6);
+  const casos = proyectos.filter((p) => (p.resultados || []).length);
+
+  // Inicio
+  add({ ruta: '/', indexable: true, fuente: ini, html: layout(ctx, {
+    ruta: '/', titulo: ini.titulo_seo, descripcion: ini.descripcion_seo,
+    ld: [organizacion(s), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': s.url + '/#sitio', name: s.nombre, url: s.url + '/', inLanguage: s.idioma, publisher: { '@id': s.url + '/#organizacion' } }],
+    cuerpo: `
+<section class="hero">
+  <div class="hero-fondo" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="orbe o3"></span><span class="rejilla"></span></div>
+  <div class="contenedor hero-in">
+    <p class="etiqueta revelar">${esc(ini.hero_etiqueta)}</p>
+    <h1 class="revelar">${esc(ini.hero_titulo)}</h1>
+    <p class="sub revelar">${esc(ini.hero_subtitulo)}</p>
+    <div class="acciones revelar"><a class="btn btn-grande" href="/contacto">${esc(ini.cta_principal)} ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/portafolio">${esc(ini.cta_secundario)}</a></div>
+  </div>
+</section>
+${servicios.length ? `<section class="seccion"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Servicios</p><h2>Lo que hacemos</h2></div><div class="rejilla-tarjetas">${servicios.map((x) => tarjetaServicio(ctx, x)).join('')}</div></div></section>` : ''}
+${destacados.length ? `<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Portafolio</p><h2>Proyectos destacados</h2><a class="ver-todo" href="/portafolio">Ver todo ${icono('flecha', 'icono-in')}</a></div><div class="rejilla-proyectos">${destacados.map((p) => tarjetaProyecto(ctx, p)).join('')}</div></div></section>` : ''}
+<section class="seccion"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Método</p><h2>${esc(ini.metodo_titulo)}</h2></div><ol class="pasos">${(ini.metodo || []).map((m, i) => `<li class="paso revelar"><span class="paso-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p></li>`).join('')}</ol></div></section>
+${clientes.length ? `<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Clientes</p><h2>Negocios que confían en nosotros</h2></div><ul class="logos">${clientes.map((cl) => `<li class="revelar"><a href="/clientes/${cl.slug}">${imgSrc(cl.logo) ? `<img src="${esc(cl.logo)}" alt="${esc(cl.nombre)}" loading="lazy" height="48">` : esc(cl.nombre)}</a></li>`).join('')}</ul></div></section>` : ''}
+${cierre(ctx)}` }) });
+
+  // Nosotros
+  {
+    const n = ctx.nosotros;
+    add({ ruta: '/nosotros', indexable: !n.minimo, fuente: n.minimo ? null : n, html: layout(ctx, { ruta: '/nosotros', titulo: n.titulo_seo, descripcion: n.descripcion_seo, migas: [['Nosotros', '/nosotros']], noindex: !!n.minimo,
+      ld: [organizacion(s)],
+      cuerpo: `${encabezado(n.titulo, n.subtitulo, 'Nosotros')}<section class="seccion"><div class="contenedor texto revelar">${borrador(ctx, n)}${parrafos(n.cuerpo)}</div><div class="contenedor"><ul class="rejilla-tarjetas">${(n.valores || []).map((v) => `<li class="tarjeta revelar"><h3>${esc(v.titulo)}</h3><p>${esc(v.texto)}</p></li>`).join('')}</ul></div></section>${cierre(ctx)}` }) });
+  }
+
+  // Servicios
+  add({ ruta: '/servicios', indexable: servicios.length > 0, html: layout(ctx, { ruta: '/servicios', titulo: `Servicios — ${s.nombre}`, descripcion: `Servicios de ${s.nombre}: ${servicios.map((x) => x.titulo).join(', ') || 'desarrollo web, sistemas y asistentes con IA'}.`, migas: [['Servicios', '/servicios']], noindex: !servicios.length,
+    cuerpo: `${encabezado('Servicios', 'Soluciones digitales a la medida de tu negocio.', 'Qué hacemos')}<section class="seccion"><div class="contenedor">${servicios.length ? `<div class="rejilla-tarjetas">${servicios.map((x) => tarjetaServicio(ctx, x)).join('')}</div>` : vacio('Estamos actualizando nuestro catálogo de servicios.')}</div></section>${cierre(ctx)}` }) });
+  for (const sv of servicios) {
+    const relacionados = proyectos.filter((p) => (p.servicios || []).includes(sv.slug));
+    const ld = { '@context': 'https://schema.org', '@type': 'Service', name: sv.titulo, description: sv.resumen, serviceType: sv.titulo, provider: { '@id': s.url + '/#organizacion' }, areaServed: { '@type': 'Country', name: 'México' }, url: `${s.url}/servicios/${sv.slug}` };
+    if (sv.mostrar_precio && sv.precio_desde) ld.offers = { '@type': 'Offer', priceCurrency: 'MXN', priceSpecification: { '@type': 'PriceSpecification', minPrice: sv.precio_desde, priceCurrency: 'MXN' } };
+    add({ ruta: `/servicios/${sv.slug}`, indexable: true, fuente: sv, html: layout(ctx, { ruta: `/servicios/${sv.slug}`, titulo: sv.titulo_seo || `${sv.titulo} — ${s.nombre}`, descripcion: sv.descripcion_seo || sv.resumen, migas: [['Servicios', '/servicios'], [sv.titulo, `/servicios/${sv.slug}`]], ld: [ld],
+      cuerpo: `${encabezado(sv.titulo, sv.resumen, 'Servicio')}<section class="seccion"><div class="contenedor dos-col"><div class="texto revelar">${borrador(ctx, sv)}${parrafos(sv.descripcion)}</div><aside class="caja revelar">${icono(sv.icono, 'icono icono-grande')}<h2>Incluye</h2><ul class="lista-check">${(sv.incluye || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>${sv.mostrar_precio && sv.precio_desde ? `<p class="precio">Desde ${mxn(sv.precio_desde)}</p><p class="nota">Precio informativo; la cotización final depende del alcance.</p>` : ''}<a class="btn" href="/contacto?servicio=${sv.slug}">Cotizar este servicio</a></aside></div></section>${relacionados.length ? `<section class="seccion seccion-alt"><div class="contenedor"><h2 class="revelar">Proyectos relacionados</h2><div class="rejilla-proyectos">${relacionados.map((p) => tarjetaProyecto(ctx, p)).join('')}</div></div></section>` : ''}${cierre(ctx)}` }) });
+  }
+
+  // Portafolio
+  add({ ruta: '/portafolio', indexable: proyectos.length > 0, html: layout(ctx, { ruta: '/portafolio', titulo: `Portafolio — ${s.nombre}`, descripcion: `Proyectos realizados por ${s.nombre}: sitios web, catálogos, sistemas y asistentes con IA.`, migas: [['Portafolio', '/portafolio']], noindex: !proyectos.length,
+    cuerpo: `${encabezado('Portafolio', 'Proyectos publicados con autorización de nuestros clientes.', 'Trabajo')}<section class="seccion"><div class="contenedor">${proyectos.length ? `<div class="rejilla-proyectos">${proyectos.map((p) => tarjetaProyecto(ctx, p)).join('')}</div>` : vacio('Muy pronto publicaremos aquí nuestros proyectos.')}</div></section>${cierre(ctx)}` }) });
+  for (const p of proyectos) {
+    const cl = clPorSlug[p.cliente];
+    const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.titulo, description: p.resumen, creator: { '@id': s.url + '/#organizacion' }, url: `${s.url}/portafolio/${p.slug}` };
+    if (p.anio) ld.dateCreated = String(p.anio);
+    if (imgSrc(p.imagen)) ld.image = /^https?:/.test(p.imagen) ? p.imagen : s.url + p.imagen;
+    add({ ruta: `/portafolio/${p.slug}`, indexable: true, fuente: p, html: layout(ctx, { ruta: `/portafolio/${p.slug}`, titulo: p.titulo_seo || `${p.titulo} — Portafolio ${s.nombre_corto}`, descripcion: p.descripcion_seo || p.resumen, migas: [['Portafolio', '/portafolio'], [p.titulo, `/portafolio/${p.slug}`]], ld: [ld], tipo: 'article', imagen: imgSrc(p.imagen) || undefined,
+      cuerpo: `${encabezado(p.titulo, p.resumen, [p.categoria, p.anio].filter(Boolean).join(' · '))}<section class="seccion"><div class="contenedor">${borrador(ctx, p)}${imgSrc(p.imagen) ? `<img class="portada revelar" src="${esc(p.imagen)}" alt="${esc(p.titulo)}" width="1200" height="700">` : ''}<div class="dos-col"><div class="texto revelar"><h2>El reto</h2>${parrafos(p.reto)}<h2>La solución</h2>${parrafos(p.solucion)}</div><aside class="caja revelar">${cl ? `<p class="etiqueta">Cliente</p><p><a href="/clientes/${cl.slug}">${esc(cl.nombre)}</a></p>` : ''}${(p.servicios || []).filter((x) => svPorSlug[x]).length ? `<p class="etiqueta">Servicios</p><ul>${p.servicios.filter((x) => svPorSlug[x]).map((x) => `<li><a href="/servicios/${x}">${esc(svPorSlug[x].titulo)}</a></li>`).join('')}</ul>` : ''}${urlSegura(p.url) ? `<a class="btn" href="${esc(p.url)}" rel="noopener" target="_blank">Ver proyecto en vivo</a>` : ''}</aside></div>${(p.resultados || []).length ? `<h2 class="revelar">Resultados</h2><ul class="metricas">${p.resultados.map((r) => `<li class="revelar"><strong>${esc(r.valor)}</strong><span>${esc(r.indicador)}</span></li>`).join('')}</ul>` : ''}</div></section>${cierre(ctx)}` }) });
+  }
+
+  // Clientes
+  add({ ruta: '/clientes', indexable: clientes.length > 0, html: layout(ctx, { ruta: '/clientes', titulo: `Clientes — ${s.nombre}`, descripcion: `Negocios que trabajan con ${s.nombre}.`, migas: [['Clientes', '/clientes']], noindex: !clientes.length,
+    cuerpo: `${encabezado('Clientes', 'Sólo mostramos clientes que autorizaron publicar su nombre y marca.', 'Quiénes confían en nosotros')}<section class="seccion"><div class="contenedor">${clientes.length ? `<div class="rejilla-tarjetas">${clientes.map((cl) => `<a class="tarjeta revelar" href="/clientes/${cl.slug}">${borrador(ctx, cl)}${imgSrc(cl.logo) ? `<img class="logo-cliente" src="${esc(cl.logo)}" alt="${esc(cl.nombre)}" loading="lazy" height="56">` : ''}<h3>${esc(cl.nombre)}</h3><p>${esc([cl.sector, cl.ciudad].filter(real).join(' · '))}</p></a>`).join('')}</div>` : vacio('Muy pronto presentaremos aquí a nuestros clientes.')}</div></section>${cierre(ctx)}` }) });
+  for (const cl of clientes) {
+    const suyos = proyectos.filter((p) => p.cliente === cl.slug);
+    add({ ruta: `/clientes/${cl.slug}`, indexable: true, fuente: cl, html: layout(ctx, { ruta: `/clientes/${cl.slug}`, titulo: `${cl.nombre} — Clientes ${s.nombre_corto}`, descripcion: cl.descripcion || `Proyectos de ${s.nombre} para ${cl.nombre}.`, migas: [['Clientes', '/clientes'], [cl.nombre, `/clientes/${cl.slug}`]],
+      cuerpo: `${encabezado(cl.nombre, [cl.sector, cl.ciudad].filter(real).join(' · '), 'Cliente')}<section class="seccion"><div class="contenedor">${borrador(ctx, cl)}<div class="texto revelar">${parrafos(cl.descripcion)}${cl.testimonio ? `<blockquote class="testimonio"><p>“${esc(cl.testimonio)}”</p>${cl.testimonio_autor ? `<cite>${esc(cl.testimonio_autor)}</cite>` : ''}</blockquote>` : ''}${urlSegura(cl.sitio_web) ? `<p><a href="${esc(cl.sitio_web)}" rel="noopener" target="_blank">Visitar sitio de ${esc(cl.nombre)}</a></p>` : ''}</div>${suyos.length ? `<h2 class="revelar">Proyectos</h2><div class="rejilla-proyectos">${suyos.map((p) => tarjetaProyecto(ctx, p)).join('')}</div>` : ''}</div></section>${cierre(ctx)}` }) });
+  }
+
+  // Resultados (casos de éxito)
+  add({ ruta: '/resultados', indexable: casos.length > 0, html: layout(ctx, { ruta: '/resultados', titulo: `Casos de éxito — ${s.nombre}`, descripcion: `Resultados medibles de proyectos de ${s.nombre}.`, migas: [['Resultados', '/resultados']], noindex: !casos.length,
+    cuerpo: `${encabezado('Resultados', 'Casos de éxito con cifras reales, publicadas con autorización.', 'Casos de éxito')}<section class="seccion"><div class="contenedor">${casos.length ? casos.map((p) => `<article class="caso revelar">${borrador(ctx, p)}<div><p class="etiqueta">${esc(p.categoria)}</p><h2><a href="/portafolio/${p.slug}">${esc(p.titulo)}</a></h2><p>${esc(p.resumen)}</p></div><ul class="metricas">${p.resultados.map((r) => `<li><strong>${esc(r.valor)}</strong><span>${esc(r.indicador)}</span></li>`).join('')}</ul></article>`).join('') : vacio('Estamos documentando los resultados de nuestros proyectos.')}</div></section>${cierre(ctx)}` }) });
+
+  // Demos
+  add({ ruta: '/demo', indexable: demos.length > 0, html: layout(ctx, { ruta: '/demo', titulo: `Demostraciones — ${s.nombre}`, descripcion: `Prueba demostraciones de ${s.nombre} con datos simulados.`, migas: [['Demos', '/demo']], noindex: !demos.length,
+    cuerpo: `${encabezado('Demostraciones', 'Prueba nuestras soluciones. Todas usan datos simulados y están separadas de cualquier sistema real.', 'Pruébalo')}<section class="seccion"><div class="contenedor">${demos.length ? `<div class="rejilla-tarjetas">${demos.map((d) => `<article class="tarjeta revelar">${borrador(ctx, d)}<h3>${esc(d.titulo)}</h3><p>${esc(d.descripcion)}</p><p class="nota">Datos simulados.</p>${urlSegura(d.url) ? `<a class="btn btn-chico" href="${esc(d.url)}" rel="noopener" target="_blank">Abrir demo</a>` : ''}</article>`).join('')}</div>` : vacio('Muy pronto podrás probar aquí nuestras demostraciones.')}</div></section>${cierre(ctx)}` }) });
+
+  // Contacto + gracias
+  add({ ruta: '/contacto', indexable: true, html: layout(ctx, { ruta: '/contacto', titulo: `Contacto — ${s.nombre}`, descripcion: `Cotiza tu proyecto con ${s.nombre}. Te respondemos con una propuesta clara.`, migas: [['Contacto', '/contacto']],
+    ld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: `Contacto — ${s.nombre}`, url: s.url + '/contacto', about: { '@id': s.url + '/#organizacion' } }],
+    cuerpo: `${encabezado('Contacto', 'Cuéntanos qué necesitas. Respondemos a la brevedad.', 'Hablemos')}<section class="seccion"><div class="contenedor dos-col">${formularioContacto(ctx)}<aside class="caja revelar"><h2>Contacto directo</h2>${contactoLista(s) || '<p class="nota">Usa el formulario y te contactamos.</p>'}<p class="nota">Tus datos se usan sólo para responder tu solicitud. Consulta el <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p></aside></div></section>` }) });
+  add({ ruta: '/contacto/gracias', indexable: false, html: layout(ctx, { ruta: '/contacto/gracias', titulo: `Gracias — ${s.nombre}`, descripcion: 'Recibimos tu mensaje.', noindex: true,
+    cuerpo: `${encabezado('¡Gracias!', 'Recibimos tu mensaje y te contactaremos pronto.')}<section class="seccion"><div class="contenedor"><a class="btn" href="/">Volver al inicio</a></div></section>` }) });
+
+  // Legales
+  for (const lg of legales(ctx)) add({ ruta: lg.ruta, indexable: true, html: layout(ctx, { ruta: lg.ruta, titulo: `${lg.titulo} — ${s.nombre}`, descripcion: lg.descripcion, migas: [[lg.titulo, lg.ruta]],
+    cuerpo: `${encabezado(lg.titulo, `Última actualización: ${s.legal.fecha_actualizacion}`)}<section class="seccion"><div class="contenedor texto legal">${!s.legal.revisado_por_abogado && ctx.preview ? '<p class="aviso-revision">Pendiente de revisión jurídica.</p>' : ''}${lg.html}</div></section>` }) });
+
+  return P;
+}
+
+function formularioContacto(ctx) {
+  const opciones = ctx.servicios.map((x) => `<option value="${x.slug}">${esc(x.titulo)}</option>`).join('');
+  return `<form class="formulario revelar" method="post" action="/api/contacto" data-form-contacto novalidate>
+  <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required maxlength="120"></div>
+  <div class="campo"><label for="f-email">Correo electrónico</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+  <div class="campo"><label for="f-tel">Teléfono <span class="opc">(opcional)</span></label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" maxlength="30"></div>
+  ${opciones ? `<div class="campo"><label for="f-servicio">Servicio de interés</label><select id="f-servicio" name="servicio"><option value="">Selecciona una opción</option>${opciones}<option value="otro">Otro</option></select></div>` : ''}
+  <div class="campo"><label for="f-msg">¿En qué te ayudamos?</label><textarea id="f-msg" name="mensaje" rows="5" required maxlength="3000"></textarea></div>
+  <div class="campo trampa" aria-hidden="true"><label for="f-web">No llenar</label><input id="f-web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
+  <label class="check"><input type="checkbox" name="consentimiento" value="si" required> <span>He leído el <a href="/aviso-de-privacidad" target="_blank">aviso de privacidad</a> y acepto que mis datos se usen para atender esta solicitud.</span></label>
+  <label class="check"><input type="checkbox" name="comercial" value="si"> <span>Acepto recibir información comercial de ${esc(ctx.sitio.nombre)} (opcional).</span></label>
+  <button class="btn btn-grande" type="submit">Enviar mensaje</button>
+  <p class="form-estado" role="status" aria-live="polite" data-form-estado></p>
+</form>`;
+}
+
+// ---------------------------------------------------------------- textos legales (base; requieren revisión jurídica)
+function legales(ctx) {
+  const s = ctx.sitio, L = s.legal;
+  const resp = esc(L.responsable), dom = esc(L.domicilio), mail = esc(L.email_privacidad);
+  return [
+    { ruta: '/aviso-de-privacidad', titulo: 'Aviso de privacidad', descripcion: `Aviso de privacidad integral de ${s.nombre}: qué datos personales tratamos, para qué y cómo ejercer tus derechos ARCO.`, html: `
+<h2>1. Responsable</h2><p>${resp}${L.rfc ? ` (RFC ${esc(L.rfc)})` : ''}, con domicilio en ${dom}, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y su normativa aplicable.</p>
+<h2>2. Datos personales que tratamos</h2><p>Datos de identificación y contacto que nos proporcionas en el formulario o por otros medios: nombre, correo electrónico, teléfono (opcional) y el contenido de tu mensaje. <strong>No solicitamos datos personales sensibles</strong> ni datos financieros a través de este sitio.</p>
+<h2>3. Finalidades</h2><p><strong>Necesarias:</strong> atender tu solicitud, elaborar cotizaciones, dar seguimiento a la relación comercial y cumplir obligaciones legales.</p><p><strong>Adicionales (opcionales):</strong> enviarte información comercial y promociones. Puedes negarte desde el formulario (casilla no marcada) o en cualquier momento escribiendo a ${mail}; negarte no afecta las finalidades necesarias.</p>
+<h2>4. Transferencias y encargados</h2><p>No vendemos ni cedemos tus datos. Pueden ser tratados por proveedores que nos prestan servicios de alojamiento y comunicaciones, en calidad de encargados y bajo obligaciones de confidencialidad, así como comunicarse a autoridades cuando una ley lo exija.</p>
+<h2 id="derechos-arco">5. Derechos ARCO y revocación del consentimiento</h2><p>Puedes solicitar el <strong>acceso, rectificación, cancelación u oposición</strong> al tratamiento de tus datos, así como revocar tu consentimiento o limitar su uso, enviando un correo a <strong>${mail}</strong> con: tu nombre, un medio para responderte, el documento que acredite tu identidad (o la de tu representante), la descripción clara del derecho que deseas ejercer y cualquier elemento que facilite localizar tus datos. Responderemos en los plazos que establece la ley.</p>
+<h2>6. Conservación</h2><p>Conservamos tus datos sólo el tiempo necesario para las finalidades descritas y las obligaciones legales aplicables; después se eliminan o bloquean.</p>
+<h2>7. Cookies y tecnologías similares</h2><p>Este sitio no usa cookies de publicidad ni de rastreo. Consulta la <a href="/cookies">política de cookies</a>.</p>
+<h2>8. Cambios a este aviso</h2><p>Cualquier cambio se publicará en esta misma página, indicando la fecha de actualización.</p>` },
+    { ruta: '/terminos', titulo: 'Términos y condiciones', descripcion: `Términos y condiciones de uso del sitio de ${s.nombre}.`, html: `
+<h2>1. Uso del sitio</h2><p>Al usar este sitio aceptas estos términos. El contenido es informativo y puede cambiar sin previo aviso.</p>
+<h2>2. Propiedad intelectual</h2><p>Los textos, diseños y código de este sitio pertenecen a ${esc(s.nombre)} o a sus titulares. Las marcas, logotipos, fotografías y testimonios de clientes se muestran con su autorización y pertenecen a sus respectivos titulares.</p>
+<h2>3. Cotizaciones y precios</h2><p>Los precios mostrados como «desde» son informativos. Ningún servicio se considera contratado hasta que exista una propuesta aceptada por escrito con alcance, precio, impuestos aplicables y plazos.</p>
+<h2>4. Demostraciones</h2><p>Las demostraciones usan datos simulados y no están conectadas a sistemas de producción.</p>
+<h2>5. Enlaces externos</h2><p>Los sitios de terceros enlazados se rigen por sus propias políticas.</p>
+<h2>6. Legislación aplicable</h2><p>Estos términos se rigen por las leyes de los Estados Unidos Mexicanos.</p>
+<h2>7. Contacto</h2><p>Dudas sobre estos términos: ${mail}.</p>` },
+    { ruta: '/cookies', titulo: 'Política de cookies', descripcion: `Cómo usa ${s.nombre} las cookies y tecnologías similares.`, html: `
+<h2>Qué usamos</h2><p>El sitio público <strong>no instala cookies de publicidad, analítica ni rastreo</strong>. Por eso no mostramos un banner de consentimiento.</p>
+<h2>Áreas privadas</h2><p>Las secciones privadas (<code>/app</code> y <code>/admin</code>) usan cookies técnicas estrictamente necesarias para mantener la sesión segura de usuarios autorizados.</p>
+<h2>Cambios</h2><p>Si en el futuro incorporamos analítica o publicidad, lo haremos sólo con tu consentimiento previo y actualizaremos esta política.</p>` },
+  ];
+}
+
+// ---------------------------------------------------------------- otros archivos públicos
+export function pagina404(ctx) {
+  return layout(ctx, { ruta: '/404', titulo: `Página no encontrada — ${ctx.sitio.nombre}`, descripcion: 'La página que buscas no existe.', noindex: true,
+    cuerpo: `${encabezado('Página no encontrada', 'Puede que el enlace haya cambiado.')}<section class="seccion"><div class="contenedor acciones"><a class="btn" href="/">Ir al inicio</a><a class="btn btn-fantasma" href="/portafolio">Ver portafolio</a></div></section>` });
+}
+
+export function robots(s, preview) {
+  if (preview) return 'User-agent: *\nDisallow: /\n';
+  return `# ${s.nombre} — sitio público indexable; zonas privadas fuera de buscadores.
+# Ojo: robots.txt NO es seguridad. /app y /admin exigen inicio de sesión (Cloudflare Access + servidor).
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /contacto/gracias
+
+Sitemap: ${s.url}/sitemap.xml
+`;
+}
+
+export function sitemapXml(s, rutas) {
+  const hoy = new Date().toISOString().slice(0, 10);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${rutas.map((r) => `  <url><loc>${s.url}${r === '/' ? '/' : r}</loc><lastmod>${hoy}</lastmod></url>`).join('\n')}
+</urlset>
+`;
+}
+
+// ---------------------------------------------------------------- zona privada /app (hub y módulos en construcción)
+const MODULOS = [
+  { ruta: 'finanzas/', titulo: 'Finanzas', texto: 'Ingresos, egresos, facturas, préstamos, presupuestos y reportes (empresa y personal).', listo: true },
+  { ruta: 'crm/', titulo: 'CRM', texto: 'Prospectos que llegan del formulario de contacto. Primera versión: bandeja de solicitudes.', listo: true },
+  { ruta: 'ventas/', titulo: 'Ventas', texto: 'Embudo de oportunidades y cierres.' },
+  { ruta: 'proyectos/', titulo: 'Proyectos', texto: 'Seguimiento de proyectos por cliente.' },
+  { ruta: 'cotizaciones/', titulo: 'Cotizaciones', texto: 'Propuestas con alcance, precio e impuestos.' },
+  { ruta: 'estadisticas/', titulo: 'Estadísticas', texto: 'Indicadores del negocio en un tablero.' },
+  { ruta: 'configuracion/', titulo: 'Configuración', texto: 'Usuarios, roles y seguridad.' },
+];
+
+function layoutApp(titulo, cuerpo, extraHead = '') {
+  return `<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>${esc(titulo)} — VILLEDA App</title>
+<link rel="icon" href="/estaticos/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estaticos/sitio.css">${extraHead}
+</head>
+<body class="app">
+<header class="cabecera"><div class="contenedor cabecera-in"><a class="marca" href="/app/"><span class="marca-v">V</span><span>VILLEDA App</span></a><nav class="menu menu-app" aria-label="App"><a href="/app/">Inicio</a><a href="/">Sitio público</a><a href="/cdn-cgi/access/logout">Cerrar sesión</a></nav></div></header>
+<main id="principal" class="contenedor app-main">${cuerpo}</main>
+</body>
+</html>
+`;
+}
+
+export function paginasApp() {
+  const hub = layoutApp('Inicio', `<h1>Sistema empresarial</h1><p class="sub">Zona privada. Acceso con inicio de sesión + segundo factor (Cloudflare Access) y verificación de permisos en el servidor.</p>
+<div class="rejilla-tarjetas">${MODULOS.map((m) => `<a class="tarjeta${m.listo ? '' : ' tarjeta-pendiente'}" href="/app/${m.ruta}"><h2>${esc(m.titulo)}</h2><p>${esc(m.texto)}</p><span class="chip-${m.listo ? 'listo' : 'pendiente'}">${m.listo ? 'Disponible' : 'En construcción'}</span></a>`).join('')}</div>`);
+  const out = [{ archivo: 'app/index.html', html: hub }];
+  for (const m of MODULOS.filter((x) => !x.listo)) {
+    out.push({ archivo: `app/${m.ruta}index.html`, html: layoutApp(m.titulo, `<h1>${esc(m.titulo)}</h1><p class="sub">${esc(m.texto)}</p><p class="nota">Módulo en construcción. Se habilitará con base de datos protegida por organización (RLS) — ver docs/PLATAFORMA.md.</p><a class="btn" href="/app/">Volver</a>`) });
+  }
+  out.push({ archivo: 'app/crm/index.html', html: layoutApp('CRM', `<h1>CRM · Solicitudes de contacto</h1><p class="sub">Mensajes enviados desde villeda.com.mx/contacto. Se leen del servidor sólo con sesión autorizada.</p><div data-crm><p class="nota">Cargando…</p></div>`, '\n<script src="/estaticos/crm.js" defer></script>') });
+  return out;
+}

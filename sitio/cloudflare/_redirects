@@ -1,0 +1,2 @@
+# Redirecciones públicas de Cloudflare Pages (formato: origen destino código).
+# Las de /app viven en servidor/acceso.mjs (ALIAS_APP) porque /app pasa por Functions.

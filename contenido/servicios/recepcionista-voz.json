@@ -1,0 +1,16 @@
+{
+  "slug": "recepcionista-voz",
+  "estado": "borrador",
+  "orden": 4,
+  "titulo": "Recepcionista de voz con IA",
+  "resumen": "Atiende llamadas, responde preguntas frecuentes y agenda citas por teléfono.",
+  "icono": "voz",
+  "descripcion": "Atiende llamadas, responde preguntas frecuentes y agenda citas por teléfono. [Amplía la descripción: qué incluye, para quién es y en cuánto tiempo se entrega.]",
+  "incluye": [
+    "[Por confirmar]"
+  ],
+  "precio_desde": null,
+  "mostrar_precio": false,
+  "titulo_seo": "",
+  "descripcion_seo": ""
+}

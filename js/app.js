@@ -42,9 +42,9 @@ window.VF = window.VF || {};
     var metas = document.querySelectorAll('meta[name="theme-color"]');
     Array.prototype.forEach.call(metas, function (m) {
       if (t === 'auto') {
-        m.setAttribute('content', m.getAttribute('media') && m.getAttribute('media').indexOf('dark') >= 0 ? '#0B1120' : '#1D4ED8');
+        m.setAttribute('content', m.getAttribute('media') && m.getAttribute('media').indexOf('dark') >= 0 ? '#0E0D0B' : '#FFFFFF');
       } else {
-        m.setAttribute('content', oscuroEfectivo ? '#0B1120' : '#1D4ED8');
+        m.setAttribute('content', oscuroEfectivo ? '#0E0D0B' : '#FFFFFF');
       }
     });
     var btn = $('#btn-tema');
@@ -397,5 +397,5 @@ window.VF = window.VF || {};
    * VF.app.mostrarBloqueo(modo?) — muestra la pantalla de bloqueo. modo: 'crear' | 'desbloquear' | omitido
    * (elige 'crear' si no existe bóveda). Útil para módulos que borran la bóveda desde dentro de la app.
    */
-  VF.app = { version: '1.0.1', bloquear: bloquearAhora, aplicarTema: aplicarTema, mostrarBloqueo: mostrarBloqueo };
+  VF.app = { version: '1.1.0', bloquear: bloquearAhora, aplicarTema: aplicarTema, mostrarBloqueo: mostrarBloqueo };
 })(window.VF);
