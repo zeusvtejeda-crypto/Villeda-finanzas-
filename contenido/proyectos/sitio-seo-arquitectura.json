@@ -12,7 +12,7 @@
   "categoria": "Sitio web",
   "anio": 2026,
   "url": "https://isoval.com.mx/",
-  "imagen": "/medios/isoval.webp",
+  "imagen": "/medios/isoval-escritorio.webp",
   "resumen": "Sitio de arquitectura y construcción en Tepic, publicado en Cloudflare, con SEO técnico y botón directo a WhatsApp.",
   "reto": "Presencia profesional en Google para un despacho que vende proyectos de alto valor.",
   "solucion": "Sitio rápido en hosting global, auditoría de SEO técnico y una propuesta de anuncios con objetivo de mensajes.",
@@ -29,5 +29,6 @@
     "Auditoría de SEO técnico",
     "Propuesta de campaña local"
   ],
-  "contexto": ""
+  "contexto": "",
+  "imagen_movil": "/medios/isoval-movil.webp"
 }

@@ -8,7 +8,7 @@
   ],
   "anio": 2026,
   "url": "https://basestipobox.com/",
-  "imagen": "/medios/basestipobox.webp",
+  "imagen": "/medios/basestipobox-escritorio.webp",
   "resultados": [],
   "titulo_seo": "",
   "descripcion_seo": "",
@@ -26,5 +26,6 @@
     "Carga más ligera en celular",
     "Título principal visible desde el inicio",
     "Contenido revisado"
-  ]
+  ],
+  "imagen_movil": "/medios/basestipobox-movil.webp"
 }

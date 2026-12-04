@@ -20,7 +20,7 @@
   "orden": 6,
   "titulo": "Barbería NEW GOMEZ con reservación en línea",
   "url": "https://tubarberia-demo.pages.dev/",
-  "imagen": "/medios/new-gomez.webp",
+  "imagen": "",
   "resumen": "Sitio de barbería con equipo, servicios y reservación de cita en línea en pasos.",
   "reto": "Que el cliente reserve su corte sin escribir ni esperar respuesta.",
   "solucion": "Reservación guiada por servicio, barbero, fecha y hora, con confirmación por WhatsApp.",

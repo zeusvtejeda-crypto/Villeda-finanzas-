@@ -12,7 +12,7 @@
   "categoria": "Sitio web",
   "anio": 2026,
   "url": "https://licoreria-premium-mocha.vercel.app/",
-  "imagen": "/medios/reserva-agave.webp",
+  "imagen": "/medios/reserva-agave-escritorio.webp",
   "resumen": "Catálogo de tequilas premium con promociones y pedido armado por el cliente, confirmado por WhatsApp.",
   "reto": "Vender tequilas premium en Tepic sin cobro en línea, cuidando la disponibilidad real.",
   "solucion": "Un catálogo de una sola página donde el cliente arma su pedido y lo confirma por WhatsApp, con consulta de disponibilidad y envío cotizado por ubicación.",
@@ -32,5 +32,6 @@
     "Pedido por WhatsApp",
     "Aviso de venta solo a mayores de 18"
   ],
-  "contexto": ""
+  "contexto": "",
+  "imagen_movil": "/medios/reserva-agave-movil.webp"
 }

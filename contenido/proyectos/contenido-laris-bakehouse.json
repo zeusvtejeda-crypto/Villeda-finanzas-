@@ -8,7 +8,7 @@
   ],
   "anio": 2026,
   "url": "https://larisbakehouse.com/",
-  "imagen": "/medios/laris-bakehouse.webp",
+  "imagen": "/medios/laris-bakehouse-escritorio.webp",
   "resultados": [],
   "titulo_seo": "",
   "descripcion_seo": "",
@@ -27,5 +27,6 @@
     "Cuaderno",
     "Ubicación y horario",
     "Pedido por WhatsApp"
-  ]
+  ],
+  "imagen_movil": "/medios/laris-bakehouse-movil.webp"
 }

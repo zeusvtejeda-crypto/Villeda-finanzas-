@@ -12,7 +12,7 @@
   "categoria": "Sistema empresarial",
   "anio": 2026,
   "url": "https://villeda-business-os.vercel.app/",
-  "imagen": "/medios/villeda-business-os.webp",
+  "imagen": "/medios/os-escritorio.webp",
   "resumen": "Centro de operaciones con agenda, ventas, clientes, gastos, reportes y el asistente VILLEDA AI. Demo con datos ficticios.",
   "reto": "Operar un negocio con hojas sueltas, mensajes y apps que no se hablan entre sí.",
   "solucion": "Una aplicación web única con base de datos, accesos por usuario y VILLEDA AI, un asistente que consulta la información del negocio y ayuda a tomar decisiones.",
@@ -32,5 +32,6 @@
     "Metas mensuales",
     "VILLEDA AI"
   ],
-  "contexto": "Herramienta propia de VILLEDA para operar su negocio y la base de lo que ofrecemos a clientes."
+  "contexto": "Herramienta propia de VILLEDA para operar su negocio y la base de lo que ofrecemos a clientes.",
+  "imagen_movil": "/medios/os-movil.webp"
 }

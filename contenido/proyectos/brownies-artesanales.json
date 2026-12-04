@@ -20,7 +20,7 @@
   "orden": 2,
   "titulo": "Sitio de brownies artesanales",
   "url": "https://brownies.vymmd4kwgn.workers.dev/",
-  "imagen": "/medios/brownies.webp",
+  "imagen": "/medios/brownies-escritorio.webp",
   "resumen": "Sitio cinematográfico para vender cajas de brownies en caja de madera, con pedidos por WhatsApp.",
   "reto": "Vender un producto de regalo con una presentación que se sienta premium.",
   "solucion": "Sitio por escenas con intro, catálogo de cajas de 6 y 12 piezas, regalos personalizados y pedido por WhatsApp.",
@@ -29,5 +29,6 @@
     "Catálogo de cajas",
     "Regalos personalizados y pedidos empresariales",
     "Pedido por WhatsApp"
-  ]
+  ],
+  "imagen_movil": "/medios/brownies-movil.webp"
 }
