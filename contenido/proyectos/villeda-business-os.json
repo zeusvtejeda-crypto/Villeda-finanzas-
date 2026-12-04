@@ -1,8 +1,8 @@
 {
   "slug": "villeda-business-os",
-  "estado": "borrador",
+  "estado": "publicado",
   "autorizacion_publicacion": true,
-  "destacado": false,
+  "destacado": true,
   "orden": 1,
   "titulo": "VILLEDA Business OS",
   "cliente": "",
@@ -11,24 +11,26 @@
   ],
   "categoria": "Sistema empresarial",
   "anio": 2026,
-  "url": "",
-  "imagen": "",
-  "resumen": "Nuestro sistema empresarial con base de datos propia y un asistente de IA que responde sobre el negocio.",
+  "url": "https://villeda-business-os.vercel.app/",
+  "imagen": "/medios/villeda-business-os.webp",
+  "resumen": "Centro de operaciones con agenda, ventas, clientes, gastos, reportes y el asistente VILLEDA AI. Demo con datos ficticios.",
   "reto": "Operar un negocio con hojas sueltas, mensajes y apps que no se hablan entre sí.",
   "solucion": "Una aplicación web única con base de datos, accesos por usuario y VILLEDA AI, un asistente que consulta la información del negocio y ayuda a tomar decisiones.",
   "resultados": [],
   "titulo_seo": "",
   "descripcion_seo": "",
-  "etapa": "publicado",
+  "etapa": "demo",
   "tecnologias": [
     "Vercel",
     "Neon (Postgres)",
     "Gemini"
   ],
   "funcionalidades": [
-    "Registro de ingresos, egresos, clientes y ventas",
-    "Accesos por usuario",
-    "VILLEDA AI: asistente que consulta la información del negocio"
+    "Agenda de citas",
+    "Ventas y clientes",
+    "Gastos y reportes",
+    "Metas mensuales",
+    "VILLEDA AI"
   ],
   "contexto": "Herramienta propia de VILLEDA para operar su negocio y la base de lo que ofrecemos a clientes."
 }

@@ -1,28 +1,31 @@
 {
-  "estado": "borrador",
+  "estado": "publicado",
   "autorizacion_publicacion": true,
-  "destacado": false,
+  "destacado": true,
   "cliente": "laris-bakehouse",
-  "servicios": [],
+  "servicios": [
+    "sitios-web"
+  ],
   "anio": 2026,
-  "url": "",
-  "imagen": "",
+  "url": "https://larisbakehouse.com/",
+  "imagen": "/medios/laris-bakehouse.webp",
   "resultados": [],
   "titulo_seo": "",
   "descripcion_seo": "",
   "tecnologias": [],
   "contexto": "",
   "slug": "contenido-laris-bakehouse",
-  "orden": 17,
-  "titulo": "Contenido comercial para Lari's Bakehouse",
-  "categoria": "Marketing digital",
+  "orden": 3,
+  "titulo": "Sitio de Lari's Bakehouse",
+  "categoria": "Sitio web",
   "etapa": "publicado",
-  "resumen": "Calendario de contenido y publicación directa en Instagram con seguimiento de métricas.",
-  "reto": "Mantener una presencia constante y medir qué funciona.",
-  "solucion": "Calendario editorial, publicación en la cuenta del cliente y reportes de Insights en reuniones.",
+  "resumen": "Sitio de una casa de horneados en el Centro de Tepic, con carta, cuaderno de pan y postre y pedido por WhatsApp.",
+  "reto": "Mostrar pan, postre y café con una imagen cálida y facilitar el pedido.",
+  "solucion": "Sitio visual dividido en dos mitades, con carta, ubicación y botón directo a WhatsApp.",
   "funcionalidades": [
-    "Calendario editorial",
-    "Publicación en Instagram",
-    "Reporte de resultados"
+    "Carta",
+    "Cuaderno",
+    "Ubicación y horario",
+    "Pedido por WhatsApp"
   ]
 }
