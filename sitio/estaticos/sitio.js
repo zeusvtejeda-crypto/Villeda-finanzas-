@@ -230,3 +230,36 @@
     });
   }
 })();
+
+/* v4: escenas pegajosas con scroll y salida suave del hero. */
+(function () {
+  'use strict';
+  var d = document;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var es = d.querySelector('[data-escenas]');
+  var hero = d.querySelector('.hero-in'), disp = d.querySelector('[data-paralaje]');
+  var items = es ? es.querySelectorAll('.escena') : [], pasos = es ? es.querySelectorAll('.escenas-pasos span') : [];
+  var logo = es && es.querySelector('.escenas-logo'), num = es && es.querySelector('[data-esc-n]');
+  var ocupado = false;
+  function tick() {
+    ocupado = false;
+    var y = window.scrollY, h = window.innerHeight;
+    if (hero && y < h * 1.2) {
+      var t = Math.min(1, y / (h * 0.8));
+      hero.style.opacity = String(1 - t * 0.9); hero.style.transform = 'translateY(' + (t * -40).toFixed(1) + 'px)';
+      if (disp) disp.style.translate = '0 ' + (t * 60).toFixed(1) + 'px';
+    }
+    if (es) {
+      var r = es.getBoundingClientRect(), total = es.offsetHeight - h;
+      var p = Math.max(0, Math.min(0.999, -r.top / total));
+      var k = Math.floor(p * items.length);
+      items.forEach(function (e, i) { e.classList.toggle('activa', i === k); });
+      pasos.forEach(function (e, i) { e.classList.toggle('on', i === k); });
+      if (num) num.textContent = '0' + (k + 1);
+      if (logo) { logo.style.setProperty('--esc-z', (0.9 + p * 0.5).toFixed(3)); logo.style.setProperty('--esc-r', (p * 12 - 6).toFixed(1) + 'deg'); }
+    }
+  }
+  window.addEventListener('scroll', function () { if (!ocupado) { ocupado = true; requestAnimationFrame(tick); } }, { passive: true });
+  window.addEventListener('resize', tick);
+  tick();
+})();
