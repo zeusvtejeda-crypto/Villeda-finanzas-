@@ -1,0 +1,36 @@
+{
+  "slug": "semestre-organizador",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "orden": 12,
+  "titulo": "Semestre, organizador académico",
+  "cliente": "",
+  "servicios": [
+    "sistemas-a-la-medida"
+  ],
+  "categoria": "App",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "App web con cuentas individuales, códigos de activación y asistente de IA opcional.",
+  "reto": "Organizar materias, tareas y entregas de un semestre en un solo lugar.",
+  "solucion": "Una app con React, Vite y Supabase, políticas de seguridad por usuario y materias reales precargadas.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "React",
+    "Vite",
+    "Tailwind",
+    "Supabase"
+  ],
+  "funcionalidades": [
+    "Cuentas individuales",
+    "Códigos de activación",
+    "Seguridad por usuario",
+    "Asistente de IA opcional"
+  ],
+  "contexto": ""
+}

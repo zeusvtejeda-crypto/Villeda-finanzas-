@@ -1,0 +1,36 @@
+{
+  "slug": "bot-whatsapp-ventas",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": true,
+  "orden": 6,
+  "titulo": "Bot de WhatsApp y app de inventario",
+  "cliente": "bases-tipo-box",
+  "servicios": [
+    "asistentes-whatsapp",
+    "sistemas-a-la-medida"
+  ],
+  "categoria": "Asistente de IA",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Atención automática por WhatsApp con IA, aviso a una persona cuando hace falta y app de inventario y ventas.",
+  "reto": "Responder a todos los prospectos a tiempo y llevar control de inventario, costos y ventas.",
+  "solucion": "Un asistente en la API oficial de WhatsApp con escalación a una persona, más una app de inventario y ventas para el negocio.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "WhatsApp Cloud API",
+    "n8n",
+    "OpenAI",
+    "Telegram"
+  ],
+  "funcionalidades": [
+    "Respuestas automáticas con información del negocio",
+    "Aviso a una persona (Telegram)",
+    "App de inventario y ventas"
+  ],
+  "contexto": "Solución para un negocio local de venta de productos."
+}

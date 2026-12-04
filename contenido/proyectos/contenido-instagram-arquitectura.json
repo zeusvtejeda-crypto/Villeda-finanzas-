@@ -1,0 +1,31 @@
+{
+  "slug": "contenido-instagram-arquitectura",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "orden": 9,
+  "titulo": "Sistema de contenido para Instagram",
+  "cliente": "",
+  "servicios": [],
+  "categoria": "Marketing digital",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Calendario editorial, guiones de reels, carruseles y guía de marca para un estudio de arquitectura.",
+  "reto": "Publicar con constancia y con una línea visual reconocible.",
+  "solucion": "Un sistema con calendario de dos meses, guiones, briefs de filmación y biblioteca de prompts para mantener el estilo.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "Instagram",
+    "Midjourney"
+  ],
+  "funcionalidades": [
+    "Calendario editorial",
+    "Guiones de reels y carruseles",
+    "Biblioteca de prompts de marca"
+  ],
+  "contexto": ""
+}

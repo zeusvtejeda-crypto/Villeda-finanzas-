@@ -1,13 +1,17 @@
 {
   "slug": "recepcionista-voz",
-  "estado": "borrador",
+  "estado": "publicado",
   "orden": 4,
   "titulo": "Recepcionista de voz con IA",
   "resumen": "Atiende llamadas, responde preguntas frecuentes y agenda citas por teléfono.",
   "icono": "voz",
-  "descripcion": "Atiende llamadas, responde preguntas frecuentes y agenda citas por teléfono. [Amplía la descripción: qué incluye, para quién es y en cuánto tiempo se entrega.]",
+  "descripcion": "Una recepcionista con voz natural en español que atiende llamadas las 24 horas, responde preguntas frecuentes, agenda citas y confirma por WhatsApp.\n\nPensada para negocios que pierden clientes cuando nadie contesta el teléfono: clínicas, estudios, barberías y servicios con citas.",
   "incluye": [
-    "[Por confirmar]"
+    "Atención telefónica 24 horas en español",
+    "Respuestas a preguntas frecuentes",
+    "Agenda de citas conectada a tu calendario",
+    "Confirmación por WhatsApp",
+    "Modo de prueba antes de pasar a producción"
   ],
   "precio_desde": null,
   "mostrar_precio": false,

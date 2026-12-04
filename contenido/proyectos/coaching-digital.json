@@ -1,0 +1,32 @@
+{
+  "slug": "coaching-digital",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "orden": 13,
+  "titulo": "Entregables digitales para coaching fitness",
+  "cliente": "",
+  "servicios": [],
+  "categoria": "Documentos",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Planes de entrenamiento y nutrición, análisis de composición corporal y recibos en PDF con marca.",
+  "reto": "Entregar a cada clienta un plan claro y profesional, legible en el celular.",
+  "solucion": "Un sistema que genera PDF con paleta blanco, negro y dorado, revisados automáticamente para que nada se encime.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "Python",
+    "ReportLab"
+  ],
+  "funcionalidades": [
+    "Planes de entrenamiento y nutrición",
+    "Análisis de composición corporal",
+    "Recibos con folio",
+    "Revisión automática de maquetación"
+  ],
+  "contexto": ""
+}

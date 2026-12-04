@@ -1,0 +1,31 @@
+{
+  "slug": "documentos-con-marca",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "orden": 14,
+  "titulo": "Cotizaciones, contratos y reportes con marca",
+  "cliente": "",
+  "servicios": [],
+  "categoria": "Documentos",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Documentos en PDF con folio, formato uniforme y nuevo logo para cotizar, contratar y reportar.",
+  "reto": "Que cada cotización o contrato se vea profesional y con folio ordenado.",
+  "solucion": "Un sistema de PDF con serie de folios, formato en blanco y dorado y revisión visual antes de entregar.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "Python",
+    "ReportLab"
+  ],
+  "funcionalidades": [
+    "Serie de folios",
+    "Formato blanco y dorado",
+    "Revisión visual antes de entregar"
+  ],
+  "contexto": ""
+}

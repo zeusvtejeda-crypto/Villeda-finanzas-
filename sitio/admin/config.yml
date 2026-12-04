@@ -140,7 +140,11 @@ collections:
       - { label: "Título", name: titulo, widget: string }
       - { label: "Cliente", name: cliente, widget: relation, collection: clientes, value_field: "{{slug}}", search_fields: [nombre], display_fields: [nombre], required: false }
       - { label: "Servicios", name: servicios, widget: relation, collection: servicios, value_field: "{{slug}}", search_fields: [titulo], display_fields: [titulo], multiple: true, required: false }
-      - { label: "Categoría (p. ej. Sitio web, Catálogo)", name: categoria, widget: string }
+      - { label: "Etapa", name: etapa, widget: select, options: [{ label: "Publicado (trabajo real)", value: publicado }, { label: "Demo (datos simulados)", value: demo }, { label: "Concepto (aún no contratado)", value: concepto }], default: publicado }
+      - { label: "Categoría (Sitio web, Sistema empresarial, Asistente de IA, Marketing digital, Producto físico y digital, App, Documentos)", name: categoria, widget: string }
+      - { label: "Contexto del negocio", name: contexto, widget: text, required: false }
+      - { label: "Funcionalidades", name: funcionalidades, widget: list, required: false, field: { label: "Funcionalidad", name: f, widget: string } }
+      - { label: "Tecnologías", name: tecnologias, widget: list, required: false, field: { label: "Tecnología", name: t, widget: string } }
       - { label: "Año", name: anio, widget: number, value_type: int }
       - { label: "URL en vivo", name: url, widget: string, required: false }
       - { label: "Imagen (1600×1000 recomendado)", name: imagen, widget: image, required: false }

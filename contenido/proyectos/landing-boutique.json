@@ -1,0 +1,29 @@
+{
+  "slug": "landing-boutique",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "orden": 15,
+  "titulo": "Landing page para boutique de moda",
+  "cliente": "boutique-con-stilo",
+  "servicios": [
+    "sitios-web"
+  ],
+  "categoria": "Sitio web",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Página de aterrizaje para una boutique, pensada para celular y para llevar al cliente a escribir.",
+  "reto": "Mostrar la colección y convertir visitas en mensajes.",
+  "solucion": "Landing rápida, visual y con botón directo a WhatsApp.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [],
+  "funcionalidades": [
+    "Diseño pensado para celular",
+    "Botón directo a WhatsApp"
+  ],
+  "contexto": ""
+}

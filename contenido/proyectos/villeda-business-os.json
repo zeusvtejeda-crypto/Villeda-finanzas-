@@ -1,0 +1,34 @@
+{
+  "slug": "villeda-business-os",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": true,
+  "orden": 1,
+  "titulo": "VILLEDA Business OS",
+  "cliente": "",
+  "servicios": [
+    "sistemas-a-la-medida"
+  ],
+  "categoria": "Sistema empresarial",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Nuestro sistema empresarial con base de datos propia y un asistente de IA que responde sobre el negocio.",
+  "reto": "Operar un negocio con hojas sueltas, mensajes y apps que no se hablan entre sí.",
+  "solucion": "Una aplicación web única con base de datos, accesos por usuario y VILLEDA AI, un asistente que consulta la información del negocio y ayuda a tomar decisiones.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "Vercel",
+    "Neon (Postgres)",
+    "Gemini"
+  ],
+  "funcionalidades": [
+    "Registro de ingresos, egresos, clientes y ventas",
+    "Accesos por usuario",
+    "VILLEDA AI: asistente que consulta la información del negocio"
+  ],
+  "contexto": "Herramienta propia de VILLEDA para operar su negocio y la base de lo que ofrecemos a clientes."
+}

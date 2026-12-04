@@ -1,0 +1,32 @@
+{
+  "slug": "demo-estudio-pilates",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": true,
+  "orden": 10,
+  "titulo": "Experiencia digital para estudio de pilates",
+  "cliente": "",
+  "servicios": [
+    "sitios-web",
+    "sistemas-a-la-medida"
+  ],
+  "categoria": "Sitio web",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Propuesta de transformación digital: sitio público, reservación por WhatsApp, portal de alumnas y panel administrativo.",
+  "reto": "Que un estudio pase de agendar por mensajes a una experiencia completa para sus alumnas.",
+  "solucion": "Un sitio público, reservación por WhatsApp, portal de alumnas y panel de administración, presentado como demo.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "concepto",
+  "tecnologias": [],
+  "funcionalidades": [
+    "Sitio público",
+    "Reservación por WhatsApp",
+    "Portal de alumnas",
+    "Panel administrativo"
+  ],
+  "contexto": "Propuesta de transformación digital presentada como demo; aún no es un trabajo contratado."
+}

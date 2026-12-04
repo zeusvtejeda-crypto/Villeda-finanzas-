@@ -1,0 +1,34 @@
+{
+  "slug": "pedidos-inventario-restaurante",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "orden": 5,
+  "titulo": "Pedidos, ventas e inventario para restaurante",
+  "cliente": "",
+  "servicios": [
+    "sistemas-a-la-medida",
+    "catalogos-digitales"
+  ],
+  "categoria": "Sistema empresarial",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Sistema para tomar pedidos desde tablets, controlar ventas e inventario y usar códigos QR en las mesas.",
+  "reto": "Tomar pedidos en papel y no saber cuánto se vende ni qué insumos faltan.",
+  "solucion": "Un sistema de pedidos pensado para tablets de meseros, con inventario ligado a las ventas y centros de mesa con QR.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "demo",
+  "tecnologias": [
+    "Tablets",
+    "Código QR"
+  ],
+  "funcionalidades": [
+    "Pedidos desde tablet",
+    "Inventario ligado a ventas",
+    "Centros de mesa con QR"
+  ],
+  "contexto": "Prototipo preparado para un restaurante de la región."
+}

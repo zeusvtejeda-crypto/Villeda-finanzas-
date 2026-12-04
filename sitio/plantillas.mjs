@@ -24,17 +24,23 @@ const ICONOS = {
   sistema: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 5-5"/>',
   candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  marketing: '<path d="M4 14v-4l11-5v14L4 14z"/><path d="M15 9c2 .5 3 1.7 3 3s-1 2.5-3 3M7 14l1 5h3l-1-4"/>',
+  producto: '<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 18h2M3 9c1.5 1 1.5 5 0 6M21 9c-1.5 1-1.5 5 0 6"/>',
+  app: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4M9 7h6M9 10.5h6"/>',
+  lab: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/>',
+  documento: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5"/>',
 };
+const ICONO_CAT = { 'Sitio web': 'globo', 'Sistema empresarial': 'sistema', 'Asistente de IA': 'chat', 'Marketing digital': 'marketing', 'Producto físico y digital': 'producto', 'App': 'app', 'Documentos': 'documento' };
+const iconoCat = (c) => ICONO_CAT[c] || 'sistema';
 const icono = (n, cls = 'icono') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[n] || ICONOS.sistema}</svg>`;
 
 // ---------------------------------------------------------------- layout
 function navegacion(ctx, actual) {
-  const items = [['/servicios', 'Servicios'], ['/portafolio', 'Portafolio'], ['/clientes', 'Clientes'], ['/resultados', 'Resultados'], ['/demo', 'Demos']];
-  items.push(['/nosotros', 'Nosotros']);
+  const items = [['/portafolio', 'Proyectos'], ['/servicios', 'Servicios'], ['/lab', 'Lab'], ['/nosotros', 'Nosotros']];
   return items.map(([h, t]) => `<a href="${h}"${actual === h || actual.startsWith(h + '/') ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 }
 
-function layout(ctx, { ruta, titulo, descripcion, cuerpo, ld = [], migas = null, noindex = false, imagen = '/estaticos/og.png', tipo = 'website' }) {
+function layout(ctx, { ruta, titulo, descripcion, cuerpo, ld = [], migas = null, noindex = false, imagen = '/estaticos/og.png', tipo = 'website', scripts = [] }) {
   const s = ctx.sitio;
   const canonical = s.url + (ruta === '/' ? '/' : ruta);
   const og = /^https?:/.test(imagen) ? imagen : s.url + imagen;
@@ -53,7 +59,8 @@ function layout(ctx, { ruta, titulo, descripcion, cuerpo, ld = [], migas = null,
 <meta name="description" content="${esc(descripcion)}">
 <meta name="robots" content="${robots}">
 <link rel="canonical" href="${esc(canonical)}">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#08090C">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="${tipo}">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="${esc(s.nombre)}">
@@ -71,16 +78,19 @@ function layout(ctx, { ruta, titulo, descripcion, cuerpo, ld = [], migas = null,
 <link rel="apple-touch-icon" href="/estaticos/apple-touch-icon.png">
 <link rel="stylesheet" href="/estaticos/sitio.css">
 <script src="/estaticos/sitio.js" defer></script>
+${scripts.map((x) => `<script src="${x}" defer></script>`).join("\n")}
 ${[...ld, ...ldMigas].map(jsonld).join('\n')}
 </head>
-<body>
+<body class="pub">
+${ruta === '/' ? '<div class="intro" data-intro aria-hidden="true"><span class="intro-v">V</span><span class="intro-n">VILLEDA</span></div>' : ''}
 <a class="saltar" href="#principal">Saltar al contenido</a>
 ${ctx.preview ? '<div class="franja-preview" role="status">Vista previa con borradores — no publicar</div>' : ''}
+<div class="progreso" data-progreso aria-hidden="true"></div>
 <header class="cabecera" data-cabecera>
   <div class="contenedor cabecera-in">
     <a class="marca" href="/" aria-label="${esc(s.nombre)}, inicio"><span class="marca-v">V</span><span>${esc(s.nombre_corto)}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span><span></span><span class="sr">Menú</span></button>
-    <nav id="menu" class="menu" aria-label="Principal">${navegacion(ctx, ruta)}<a class="btn btn-chico" href="/contacto">Contacto</a></nav>
+    <nav id="menu" class="menu" aria-label="Principal"><span class="menu-ind" aria-hidden="true"></span>${navegacion(ctx, ruta)}<a class="btn btn-chico" href="/contacto" data-magnetico>Hablemos</a></nav>
   </div>
 </header>
 ${migasHtml}
@@ -94,7 +104,7 @@ ${cuerpo}
       <p class="pie-lema">${esc(s.lema)}</p>
       ${contactoLista(s)}
     </div>
-    <nav aria-label="Secciones"><h2>Sitio</h2><a href="/nosotros">Nosotros</a><a href="/servicios">Servicios</a><a href="/portafolio">Portafolio</a><a href="/clientes">Clientes</a><a href="/resultados">Resultados</a><a href="/demo">Demos</a><a href="/contacto">Contacto</a></nav>
+    <nav aria-label="Secciones"><h2>Sitio</h2><a href="/nosotros">Nosotros</a><a href="/servicios">Servicios</a><a href="/portafolio">Proyectos</a><a href="/lab">Lab</a><a href="/clientes">Clientes</a><a href="/resultados">Resultados</a><a href="/contacto">Contacto</a></nav>
     <nav aria-label="Legal"><h2>Legal</h2><a href="/aviso-de-privacidad">Aviso de privacidad</a><a href="/terminos">Términos y condiciones</a><a href="/cookies">Política de cookies</a><a href="/aviso-de-privacidad#derechos-arco">Derechos ARCO</a></nav>
   </div>
   <div class="contenedor pie-legal"><small>© ${ctx.anio} ${esc(s.nombre)}. Marcas y logotipos de clientes se muestran con su autorización.</small></div>
@@ -130,7 +140,11 @@ function organizacion(s) {
 
 // ---------------------------------------------------------------- tarjetas
 const tarjetaServicio = (ctx, sv) => `<a class="tarjeta revelar" href="/servicios/${sv.slug}">${borrador(ctx, sv)}${icono(sv.icono)}<h3>${esc(sv.titulo)}</h3><p>${esc(sv.resumen)}</p>${sv.mostrar_precio && sv.precio_desde ? `<p class="precio">Desde ${mxn(sv.precio_desde)}</p>` : ''}<span class="mas">Ver servicio ${icono('flecha', 'icono-in')}</span></a>`;
-const tarjetaProyecto = (ctx, p) => `<a class="proyecto revelar" href="/portafolio/${p.slug}">${borrador(ctx, p)}<div class="proyecto-img">${imgSrc(p.imagen) ? `<img src="${esc(p.imagen)}" alt="${esc(p.titulo)}" loading="lazy" width="800" height="500">` : `<span>${esc(p.categoria || 'Proyecto')}</span>`}</div><div class="proyecto-txt"><p class="etiqueta">${esc(p.categoria)}${p.anio ? ' · ' + esc(p.anio) : ''}</p><h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p></div></a>`;
+const ETAPAS = { publicado: 'Publicado', demo: 'Demo', concepto: 'Concepto' };
+const chipEtapa = (p) => `<span class="etapa etapa-${esc(p.etapa || 'publicado')}">${ETAPAS[p.etapa] || 'Publicado'}</span>`;
+const tarjetaProyecto = (ctx, p, i = 0) => `<a class="proyecto revelar${i === 0 ? ' proyecto-grande' : ''}" href="/portafolio/${p.slug}" data-cat="${esc(p.categoria)}" data-tono="${esc(iconoCat(p.categoria))}">${borrador(ctx, p)}<div class="proyecto-img">${imgSrc(p.imagen) ? `<img src="${esc(p.imagen)}" alt="${esc(p.titulo)}" loading="lazy" width="800" height="500">` : `<div class="portada-gen">${icono(iconoCat(p.categoria), 'icono icono-portada')}<span>${esc(p.categoria || 'Proyecto')}</span></div>`}${chipEtapa(p)}</div><div class="proyecto-txt"><p class="etiqueta">${esc(p.categoria)}${p.anio ? ' · ' + esc(p.anio) : ''}</p><h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p>${(p.tecnologias || []).length ? `<ul class="tec">${p.tecnologias.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}<span class="mas">Ver caso ${icono('flecha', 'icono-in')}</span></div></a>`;
+
+const anioRango = (ps) => { const a = ps.map((x) => x.anio).filter(Boolean); return a.length ? (Math.min(...a) === Math.max(...a) ? String(a[0]) : `${Math.min(...a)} — ${Math.max(...a)}`) : 'Proyectos'; };
 
 // ---------------------------------------------------------------- páginas públicas
 export function paginasPublicas(ctx) {
@@ -139,7 +153,7 @@ export function paginasPublicas(ctx) {
   const add = (pg) => P.push(pg);
   const svPorSlug = Object.fromEntries(servicios.map((x) => [x.slug, x]));
   const clPorSlug = Object.fromEntries(clientes.map((x) => [x.slug, x]));
-  const destacados = proyectos.filter((p) => p.destacado).slice(0, 6);
+  const destacados = proyectos.filter((p) => p.destacado).slice(0, 5);
   const casos = proyectos.filter((p) => (p.resultados || []).length);
 
   // Inicio
@@ -149,17 +163,33 @@ export function paginasPublicas(ctx) {
     cuerpo: `
 <section class="hero">
   <div class="hero-fondo" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="orbe o3"></span><span class="rejilla"></span></div>
-  <div class="contenedor hero-in">
-    <p class="etiqueta revelar">${esc(ini.hero_etiqueta)}</p>
-    <h1 class="revelar">${esc(ini.hero_titulo)}</h1>
-    <p class="sub revelar">${esc(ini.hero_subtitulo)}</p>
-    <div class="acciones revelar"><a class="btn btn-grande" href="/contacto">${esc(ini.cta_principal)} ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/portafolio">${esc(ini.cta_secundario)}</a></div>
+  <div class="contenedor hero-grid">
+    <div class="hero-in">
+      <p class="etiqueta">Independent digital studio — México</p>
+      <h1 data-palabras>Construimos el futuro digital de tu negocio.</h1>
+      <p class="sub">Diseño, desarrollo, automatización e inteligencia artificial para empresas que quieren evolucionar.</p>
+      <div class="acciones"><a class="btn btn-grande" href="/portafolio" data-magnetico>Explorar proyectos ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/contacto" data-magnetico>Comenzar un proyecto</a></div>
+    </div>
+    <div class="dispositivos" aria-hidden="true" data-paralaje>
+      <div class="laptop"><div class="pantalla"><div class="barra"><i></i><i></i><i></i></div><div class="ui"><div class="ui-lado"><b></b><b></b><b></b><b></b></div><div class="ui-main"><div class="ui-kpis"><b></b><b></b><b></b></div><div class="ui-grafica"><svg viewBox="0 0 200 70" preserveAspectRatio="none"><path class="linea-g" d="M0 58 C25 52 35 30 60 34 S100 60 125 36 S170 12 200 18"/></svg></div></div></div></div></div>
+      <div class="telefono"><div class="pantalla"><div class="chat"><b></b><b class="yo"></b><b></b><b class="yo corto"></b></div></div></div>
+      <p class="pie-mock">Concepto visual ilustrativo</p>
+    </div>
   </div>
+  <a class="indicador" href="#trabajo" aria-label="Ir a proyectos"><span></span></a>
 </section>
-${servicios.length ? `<section class="seccion"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Servicios</p><h2>Lo que hacemos</h2></div><div class="rejilla-tarjetas">${servicios.map((x) => tarjetaServicio(ctx, x)).join('')}</div></div></section>` : ''}
-${destacados.length ? `<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Portafolio</p><h2>Proyectos destacados</h2><a class="ver-todo" href="/portafolio">Ver todo ${icono('flecha', 'icono-in')}</a></div><div class="rejilla-proyectos">${destacados.map((p) => tarjetaProyecto(ctx, p)).join('')}</div></div></section>` : ''}
-<section class="seccion"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Método</p><h2>${esc(ini.metodo_titulo)}</h2></div><ol class="pasos">${(ini.metodo || []).map((m, i) => `<li class="paso revelar"><span class="paso-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p></li>`).join('')}</ol></div></section>
-${clientes.length ? `<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Clientes</p><h2>Negocios que confían en nosotros</h2></div><ul class="logos">${clientes.map((cl) => `<li class="revelar"><a href="/clientes/${cl.slug}">${imgSrc(cl.logo) ? `<img src="${esc(cl.logo)}" alt="${esc(cl.nombre)}" loading="lazy" height="48">` : esc(cl.nombre)}</a></li>`).join('')}</ul></div></section>` : ''}
+${proyectos.length ? `<div class="marquesina" aria-hidden="true"><div class="marquesina-pista">${[0, 1].map(() => `<ul>${[...servicios.map((x) => x.titulo), ...proyectos.map((x) => x.titulo)].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}</div></div>` : ''}
+<section class="cifras"><div class="contenedor"><ul class="cifras-in">
+  <li class="revelar"><strong data-contar="${proyectos.length}">${proyectos.length}</strong><span>Proyectos construidos</span></li>
+  <li class="revelar"><strong data-contar="${servicios.length}">${servicios.length}</strong><span>Servicios</span></li>
+  <li class="revelar"><strong>24/7</strong><span>Asistentes que atienden por ti</span></li>
+  <li class="revelar"><strong>1:1</strong><span>Trato directo con quien construye</span></li>
+</ul></div></section>
+${destacados.length ? `<section class="seccion" id="trabajo"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">${anioRango(proyectos)}</p><h2 class="titulo-mascara">Selected work.</h2><a class="ver-todo" href="/portafolio">Ver los ${proyectos.length} proyectos ${icono('flecha', 'icono-in')}</a></div><div class="bento">${destacados.map((x, i) => tarjetaProyecto(ctx, x, i)).join('')}</div><ul class="nube revelar" aria-label="Todos los proyectos">${proyectos.map((x) => `<li><a href="/portafolio/${x.slug}">${esc(x.titulo)}</a></li>`).join('')}</ul></div></section>` : ''}
+${servicios.length ? `<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Servicios</p><h2>Lo que hacemos</h2></div><div class="rejilla-tarjetas">${servicios.map((x) => tarjetaServicio(ctx, x)).join('')}</div></div></section>` : ''}
+<section class="seccion"><div class="contenedor lab-teaser revelar"><div><p class="etiqueta">VILLEDA Lab</p><h2>Pruébalo antes de contratarlo.</h2><p class="sub">Demos funcionales con datos ficticios: gestión de ingresos y ventas, citas y atención automatizada.</p><a class="btn btn-grande" href="/lab" data-magnetico>Entrar al Lab ${icono('flecha', 'icono-in')}</a></div><ul class="lab-chips"><li>VILLEDA OS</li><li>VILLEDA Booking</li><li>VILLEDA AI</li></ul></div></section>
+<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Método</p><h2>${esc(ini.metodo_titulo)}</h2></div><ol class="pasos">${(ini.metodo || []).map((m, i) => `<li class="paso revelar"><span class="paso-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p></li>`).join('')}</ol></div></section>
+${clientes.length ? `<section class="seccion"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Clientes</p><h2>Negocios que confían en nosotros</h2></div><ul class="logos">${clientes.map((cl) => `<li class="revelar"><a href="/clientes/${cl.slug}">${imgSrc(cl.logo) ? `<img src="${esc(cl.logo)}" alt="${esc(cl.nombre)}" loading="lazy" height="48">` : esc(cl.nombre)}</a></li>`).join('')}</ul></div></section>` : ''}
 ${cierre(ctx)}` }) });
 
   // Nosotros
@@ -183,14 +213,14 @@ ${cierre(ctx)}` }) });
 
   // Portafolio
   add({ ruta: '/portafolio', indexable: proyectos.length > 0, html: layout(ctx, { ruta: '/portafolio', titulo: `Portafolio — ${s.nombre}`, descripcion: `Proyectos realizados por ${s.nombre}: sitios web, catálogos, sistemas y asistentes con IA.`, migas: [['Portafolio', '/portafolio']], noindex: !proyectos.length,
-    cuerpo: `${encabezado('Portafolio', 'Proyectos publicados con autorización de nuestros clientes.', 'Trabajo')}<section class="seccion"><div class="contenedor">${proyectos.length ? `<div class="rejilla-proyectos">${proyectos.map((p) => tarjetaProyecto(ctx, p)).join('')}</div>` : vacio('Muy pronto publicaremos aquí nuestros proyectos.')}</div></section>${cierre(ctx)}` }) });
+    cuerpo: `${encabezado('Portafolio', 'Lo que hemos construido: sistemas, asistentes, sitios y herramientas para negocios.', 'Trabajo')}<section class="seccion"><div class="contenedor">${proyectos.length ? `<div class="filtros revelar" role="group" aria-label="Filtrar por categoría"><button type="button" class="filtro activo" data-filtro="">Todos <b>${proyectos.length}</b></button>${[...new Set(proyectos.map((x) => x.categoria).filter(Boolean))].map((c) => `<button type="button" class="filtro" data-filtro="${esc(c)}">${esc(c)} <b>${proyectos.filter((x) => x.categoria === c).length}</b></button>`).join('')}</div><div class="rejilla-proyectos" data-rejilla-filtro>${proyectos.map((p, i) => tarjetaProyecto(ctx, p, -1 - i)).join('')}</div>` : vacio('Muy pronto publicaremos aquí nuestros proyectos.')}</div></section>${cierre(ctx)}` }) });
   for (const p of proyectos) {
     const cl = clPorSlug[p.cliente];
     const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.titulo, description: p.resumen, creator: { '@id': s.url + '/#organizacion' }, url: `${s.url}/portafolio/${p.slug}` };
     if (p.anio) ld.dateCreated = String(p.anio);
     if (imgSrc(p.imagen)) ld.image = /^https?:/.test(p.imagen) ? p.imagen : s.url + p.imagen;
     add({ ruta: `/portafolio/${p.slug}`, indexable: true, fuente: p, html: layout(ctx, { ruta: `/portafolio/${p.slug}`, titulo: p.titulo_seo || `${p.titulo} — Portafolio ${s.nombre_corto}`, descripcion: p.descripcion_seo || p.resumen, migas: [['Portafolio', '/portafolio'], [p.titulo, `/portafolio/${p.slug}`]], ld: [ld], tipo: 'article', imagen: imgSrc(p.imagen) || undefined,
-      cuerpo: `${encabezado(p.titulo, p.resumen, [p.categoria, p.anio].filter(Boolean).join(' · '))}<section class="seccion"><div class="contenedor">${borrador(ctx, p)}${imgSrc(p.imagen) ? `<img class="portada revelar" src="${esc(p.imagen)}" alt="${esc(p.titulo)}" width="1200" height="700">` : ''}<div class="dos-col"><div class="texto revelar"><h2>El reto</h2>${parrafos(p.reto)}<h2>La solución</h2>${parrafos(p.solucion)}</div><aside class="caja revelar">${cl ? `<p class="etiqueta">Cliente</p><p><a href="/clientes/${cl.slug}">${esc(cl.nombre)}</a></p>` : ''}${(p.servicios || []).filter((x) => svPorSlug[x]).length ? `<p class="etiqueta">Servicios</p><ul>${p.servicios.filter((x) => svPorSlug[x]).map((x) => `<li><a href="/servicios/${x}">${esc(svPorSlug[x].titulo)}</a></li>`).join('')}</ul>` : ''}${urlSegura(p.url) ? `<a class="btn" href="${esc(p.url)}" rel="noopener" target="_blank">Ver proyecto en vivo</a>` : ''}</aside></div>${(p.resultados || []).length ? `<h2 class="revelar">Resultados</h2><ul class="metricas">${p.resultados.map((r) => `<li class="revelar"><strong>${esc(r.valor)}</strong><span>${esc(r.indicador)}</span></li>`).join('')}</ul>` : ''}</div></section>${cierre(ctx)}` }) });
+      cuerpo: `${encabezado(p.titulo, p.resumen, [p.categoria, p.anio].filter(Boolean).join(' · '))}<section class="seccion"><div class="contenedor">${borrador(ctx, p)}<p class="estado-caso">${chipEtapa(p)}${p.etapa === 'demo' ? '<span>Demostración con datos simulados.</span>' : p.etapa === 'concepto' ? '<span>Concepto: aún no es un trabajo contratado.</span>' : ''}</p>${imgSrc(p.imagen) ? `<img class="portada revelar" src="${esc(p.imagen)}" alt="${esc(p.titulo)}" width="1200" height="700">` : ''}<div class="dos-col"><div class="texto revelar">${p.contexto ? `<h2>El contexto</h2>${parrafos(p.contexto)}` : ''}<h2>El reto</h2>${parrafos(p.reto)}<h2>La solución</h2>${parrafos(p.solucion)}${(p.funcionalidades || []).length ? `<h2>Funcionalidades</h2><ul class="lista-check">${p.funcionalidades.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div><aside class="caja revelar">${cl ? `<p class="etiqueta">Cliente</p><p><a href="/clientes/${cl.slug}">${esc(cl.nombre)}</a></p>` : ''}${(p.tecnologias || []).length ? `<p class="etiqueta">Tecnologías</p><ul class="tec">${p.tecnologias.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${(p.servicios || []).filter((x) => svPorSlug[x]).length ? `<p class="etiqueta">Servicios</p><ul>${p.servicios.filter((x) => svPorSlug[x]).map((x) => `<li><a href="/servicios/${x}">${esc(svPorSlug[x].titulo)}</a></li>`).join('')}</ul>` : ''}${urlSegura(p.url) ? `<a class="btn" href="${esc(p.url)}" rel="noopener" target="_blank">Ver proyecto en vivo</a>` : ''}<a class="btn btn-fantasma" href="/contacto?servicio=${esc((p.servicios || [])[0] || '')}&amp;proyecto=${esc(p.slug)}" data-magnetico>Quiero algo como esto</a></aside></div>${(p.resultados || []).length ? `<h2 class="revelar">Resultados</h2><ul class="metricas">${p.resultados.map((r) => `<li class="revelar"><strong>${esc(r.valor)}</strong><span>${esc(r.indicador)}</span></li>`).join('')}</ul>` : ''}</div></section>${cierre(ctx)}` }) });
   }
 
   // Clientes
@@ -209,6 +239,23 @@ ${cierre(ctx)}` }) });
   // Demos
   add({ ruta: '/demo', indexable: demos.length > 0, html: layout(ctx, { ruta: '/demo', titulo: `Demostraciones — ${s.nombre}`, descripcion: `Prueba demostraciones de ${s.nombre} con datos simulados.`, migas: [['Demos', '/demo']], noindex: !demos.length,
     cuerpo: `${encabezado('Demostraciones', 'Prueba nuestras soluciones. Todas usan datos simulados y están separadas de cualquier sistema real.', 'Pruébalo')}<section class="seccion"><div class="contenedor">${demos.length ? `<div class="rejilla-tarjetas">${demos.map((d) => `<article class="tarjeta revelar">${borrador(ctx, d)}<h3>${esc(d.titulo)}</h3><p>${esc(d.descripcion)}</p><p class="nota">Datos simulados.</p>${urlSegura(d.url) ? `<a class="btn btn-chico" href="${esc(d.url)}" rel="noopener" target="_blank">Abrir demo</a>` : ''}</article>`).join('')}</div>` : vacio('Muy pronto podrás probar aquí nuestras demostraciones.')}</div></section>${cierre(ctx)}` }) });
+
+  // VILLEDA Lab (demos con datos ficticios, todo en el navegador)
+  add({ ruta: '/lab', indexable: true, html: layout(ctx, { ruta: '/lab', titulo: `VILLEDA Lab — Demos interactivas | ${s.nombre}`, descripcion: 'Prueba demos de gestión empresarial, citas y atención con IA. Todo con datos ficticios.', migas: [['Lab', '/lab']], scripts: ['/estaticos/lab.js'],
+    cuerpo: `${encabezado('VILLEDA Lab', 'Prueba los sistemas antes de contratarlos. Todo es una demostración con datos ficticios, aislada de cualquier sistema real.', 'Pruébalo')}
+<section class="seccion"><div class="contenedor lab">
+  <article class="lab-demo revelar" id="os"><header><p class="etiqueta">VILLEDA OS</p><h2>Ingresos, egresos y ventas</h2><p class="nota">Datos ficticios. Cambia el periodo y agrega un movimiento.</p></header>
+    <div class="lab-os" data-lab-os>
+      <div class="lab-tabs" role="group" aria-label="Periodo"><button type="button" class="filtro activo" data-os-rango="7">7 días</button><button type="button" class="filtro" data-os-rango="30">30 días</button></div>
+      <ul class="lab-kpis"><li><span>Ingresos</span><strong data-os-ing>$0</strong></li><li><span>Egresos</span><strong data-os-egr>$0</strong></li><li><span>Utilidad</span><strong data-os-uti>$0</strong></li></ul>
+      <div class="lab-barras" data-os-barras aria-label="Ingresos por día"></div>
+      <form class="lab-form" data-os-form><label class="sr" for="os-monto">Monto</label><input id="os-monto" name="monto" type="number" min="1" max="99999" placeholder="Monto ficticio" required><select name="tipo" aria-label="Tipo"><option value="i">Ingreso</option><option value="e">Egreso</option></select><button class="btn btn-chico" type="submit">Agregar</button></form>
+    </div></article>
+  <article class="lab-demo revelar" id="booking"><header><p class="etiqueta">VILLEDA Booking</p><h2>Citas en línea</h2><p class="nota">Datos ficticios. Elige un día y un horario.</p></header>
+    <div class="lab-book" data-lab-book><div class="lab-dias" data-book-dias role="group" aria-label="Día"></div><div class="lab-horas" data-book-horas role="group" aria-label="Horario"></div><p class="lab-conf" data-book-conf role="status" aria-live="polite">Elige un horario disponible.</p></div></article>
+  <article class="lab-demo revelar" id="ai"><header><p class="etiqueta">VILLEDA AI</p><h2>Atención automatizada</h2><p class="nota">Respuestas de ejemplo guionadas, sin IA real ni datos reales.</p></header>
+    <div class="lab-ai" data-lab-ai><div class="lab-chat" data-ai-chat role="log" aria-live="polite"></div><div class="lab-sug" data-ai-sug></div></div></article>
+</div></section>${cierre(ctx)}` }) });
 
   // Contacto + gracias
   add({ ruta: '/contacto', indexable: true, html: layout(ctx, { ruta: '/contacto', titulo: `Contacto — ${s.nombre}`, descripcion: `Cotiza tu proyecto con ${s.nombre}. Te respondemos con una propuesta clara.`, migas: [['Contacto', '/contacto']],
