@@ -3,6 +3,10 @@
  * Todo texto que viene del contenido editable pasa por esc() (protección XSS: el CMS no puede inyectar HTML).
  */
 
+import { createHash as __h } from 'node:crypto';
+import { readFileSync as __r } from 'node:fs';
+const V = (() => { try { const h = __h('md5'); for (const f of ['sitio.css', 'sitio.js', 'lab.js']) h.update(__r(new URL('./estaticos/' + f, import.meta.url))); return h.digest('hex').slice(0, 8); } catch { return '1'; } })();
+
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /** Párrafos a partir de texto plano (saltos de línea dobles). */
 const parrafos = (t) => String(t || '').split(/\n{2,}/).filter(Boolean).map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
@@ -76,8 +80,8 @@ function layout(ctx, { ruta, titulo, descripcion, cuerpo, ld = [], migas = null,
 <meta name="twitter:image" content="${esc(og)}">
 <link rel="icon" href="/estaticos/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/estaticos/apple-touch-icon.png">
-<link rel="stylesheet" href="/estaticos/sitio.css">
-<script src="/estaticos/sitio.js" defer></script>
+<link rel="stylesheet" href="/estaticos/sitio.css?v=${V}">
+<script src="/estaticos/sitio.js?v=${V}" defer></script>
 ${scripts.map((x) => `<script src="${x}" defer></script>`).join("\n")}
 ${[...ld, ...ldMigas].map(jsonld).join('\n')}
 </head>
@@ -241,7 +245,7 @@ ${cierre(ctx)}` }) });
     cuerpo: `${encabezado('Demostraciones', 'Prueba nuestras soluciones. Todas usan datos simulados y están separadas de cualquier sistema real.', 'Pruébalo')}<section class="seccion"><div class="contenedor">${demos.length ? `<div class="rejilla-tarjetas">${demos.map((d) => `<article class="tarjeta revelar">${borrador(ctx, d)}<h3>${esc(d.titulo)}</h3><p>${esc(d.descripcion)}</p><p class="nota">Datos simulados.</p>${urlSegura(d.url) ? `<a class="btn btn-chico" href="${esc(d.url)}" rel="noopener" target="_blank">Abrir demo</a>` : ''}</article>`).join('')}</div>` : vacio('Muy pronto podrás probar aquí nuestras demostraciones.')}</div></section>${cierre(ctx)}` }) });
 
   // VILLEDA Lab (demos con datos ficticios, todo en el navegador)
-  add({ ruta: '/lab', indexable: true, html: layout(ctx, { ruta: '/lab', titulo: `VILLEDA Lab — Demos interactivas | ${s.nombre}`, descripcion: 'Prueba demos de gestión empresarial, citas y atención con IA. Todo con datos ficticios.', migas: [['Lab', '/lab']], scripts: ['/estaticos/lab.js'],
+  add({ ruta: '/lab', indexable: true, html: layout(ctx, { ruta: '/lab', titulo: `VILLEDA Lab — Demos interactivas | ${s.nombre}`, descripcion: 'Prueba demos de gestión empresarial, citas y atención con IA. Todo con datos ficticios.', migas: [['Lab', '/lab']], scripts: ['/estaticos/lab.js?v='+V],
     cuerpo: `${encabezado('VILLEDA Lab', 'Prueba los sistemas antes de contratarlos. Todo es una demostración con datos ficticios, aislada de cualquier sistema real.', 'Pruébalo')}
 <section class="seccion"><div class="contenedor lab">
   <article class="lab-demo revelar" id="os"><header><p class="etiqueta">VILLEDA OS</p><h2>Ingresos, egresos y ventas</h2><p class="nota">Datos ficticios. Cambia el periodo y agrega un movimiento.</p></header>
@@ -365,7 +369,7 @@ function layoutApp(titulo, cuerpo, extraHead = '') {
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <title>${esc(titulo)} — VILLEDA App</title>
 <link rel="icon" href="/estaticos/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/estaticos/sitio.css">${extraHead}
+<link rel="stylesheet" href="/estaticos/sitio.css?v=${V}">${extraHead}
 </head>
 <body class="app">
 <header class="cabecera"><div class="contenedor cabecera-in"><a class="marca" href="/app/"><span class="marca-v">V</span><span>VILLEDA App</span></a><nav class="menu menu-app" aria-label="App"><a href="/app/">Inicio</a><a href="/">Sitio público</a><a href="/cdn-cgi/access/logout">Cerrar sesión</a></nav></div></header>
