@@ -34,20 +34,21 @@ def monograma(lado, radio=0.25):
 
 def og():
     W, H = 1200, 630
-    img = Image.new('RGB', (W, H), NEGRO)
-    capa = Image.new('RGB', (W, H), NEGRO)
+    BLANCO = (255, 255, 255)
+    img = Image.new('RGB', (W, H), BLANCO)
+    capa = Image.new('RGB', (W, H), BLANCO)
     d = ImageDraw.Draw(capa)
-    d.ellipse([700, -250, 1350, 400], fill=(110, 90, 55))
-    d.ellipse([-250, 330, 350, 930], fill=(30, 50, 120))
+    d.ellipse([700, -250, 1350, 400], fill=ORO1)
+    d.ellipse([-250, 330, 350, 930], fill=(245, 232, 200))
     img = Image.blend(img, capa.filter(ImageFilter.GaussianBlur(120)), 0.9)
     m = monograma(120)
     img.paste(m, (90, 150), m)
     d = ImageDraw.Draw(img)
     f1 = ImageFont.load_default(size=88)
     f2 = ImageFont.load_default(size=34)
-    d.text((90, 300), 'VILLEDA INC', font=f1, fill=(244, 244, 246))
-    d.text((92, 410), 'Sitios web · Sistemas · Asistentes con IA', font=f2, fill=ORO1)
-    d.text((92, 520), 'villeda.com', font=f2, fill=(168, 168, 179))
+    d.text((90, 300), 'VILLEDA INC', font=f1, fill=(17, 17, 17))
+    d.text((92, 410), 'Sitios web · Sistemas · Asistentes con IA', font=f2, fill=(122, 90, 30))
+    d.text((92, 520), 'villeda.com', font=f2, fill=(71, 84, 103))
     return img
 
 if __name__ == '__main__':

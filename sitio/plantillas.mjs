@@ -53,7 +53,7 @@ function layout(ctx, { ruta, titulo, descripcion, cuerpo, ld = [], migas = null,
 <meta name="description" content="${esc(descripcion)}">
 <meta name="robots" content="${robots}">
 <link rel="canonical" href="${esc(canonical)}">
-<meta name="theme-color" content="#0A0A0C">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="${tipo}">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="${esc(s.nombre)}">

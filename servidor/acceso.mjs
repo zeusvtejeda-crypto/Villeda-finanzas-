@@ -132,7 +132,7 @@ export async function autorizar(request, env, zona, opciones = {}) {
 
 export function respuestaDenegada(r) {
   const titulo = { 401: 'Inicia sesión', 403: 'Acceso denegado', 503: 'Acceso no disponible' }[r.status] || 'Acceso denegado';
-  const html = `<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titulo} — VILLEDA</title></head><body style="font-family:system-ui;background:#0A0A0C;color:#F4F4F6;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center;padding:24px"><h1>${titulo}</h1><p>Esta sección es privada.</p><p><a style="color:#F1D9A6" href="/">Volver a villeda.com</a></p></main></body></html>`;
+  const html = `<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titulo} — VILLEDA</title></head><body style="font-family:system-ui;background:#FFFFFF;color:#111111;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center;padding:24px"><h1>${titulo}</h1><p>Esta sección es privada.</p><p><a style="color:#7A5A1E" href="/">Volver a villeda.com</a></p></main></body></html>`;
   return new Response(html, { status: r.status, headers: { 'Content-Type': 'text/html; charset=utf-8', ...cabecerasZona('app') } });
 }
 
