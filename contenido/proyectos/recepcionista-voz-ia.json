@@ -19,5 +19,18 @@
   "solucion": "Un agente de voz conectado a la agenda y a WhatsApp, probado primero en modo simulado para que nada llegue a clientes reales hasta autorizarlo.",
   "resultados": [],
   "titulo_seo": "",
-  "descripcion_seo": ""
+  "descripcion_seo": "",
+  "etapa": "demo",
+  "tecnologias": [
+    "ElevenLabs",
+    "WhatsApp",
+    "Vercel"
+  ],
+  "funcionalidades": [
+    "Atención de llamadas en español",
+    "Preguntas frecuentes",
+    "Agenda de citas",
+    "Confirmación por WhatsApp"
+  ],
+  "contexto": "Producto propio en fase de pruebas, en modo simulado hasta que se autorice su uso con clientes."
 }

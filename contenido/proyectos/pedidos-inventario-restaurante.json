@@ -19,5 +19,16 @@
   "solucion": "Un sistema de pedidos pensado para tablets de meseros, con inventario ligado a las ventas y centros de mesa con QR.",
   "resultados": [],
   "titulo_seo": "",
-  "descripcion_seo": ""
+  "descripcion_seo": "",
+  "etapa": "demo",
+  "tecnologias": [
+    "Tablets",
+    "Código QR"
+  ],
+  "funcionalidades": [
+    "Pedidos desde tablet",
+    "Inventario ligado a ventas",
+    "Centros de mesa con QR"
+  ],
+  "contexto": "Prototipo preparado para un restaurante de la región."
 }

@@ -18,5 +18,16 @@
   "solucion": "Sitio rápido en hosting global, auditoría de SEO técnico y una propuesta de anuncios con objetivo de mensajes.",
   "resultados": [],
   "titulo_seo": "",
-  "descripcion_seo": ""
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "Cloudflare Pages",
+    "SEO técnico"
+  ],
+  "funcionalidades": [
+    "Sitio rápido en red global",
+    "Auditoría de SEO técnico",
+    "Propuesta de campaña local"
+  ],
+  "contexto": ""
 }

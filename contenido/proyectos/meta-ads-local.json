@@ -18,5 +18,15 @@
   "solucion": "Campañas con ubicación ajustada a residentes, objetivo de mensajes y revisión continua del alcance real.",
   "resultados": [],
   "titulo_seo": "",
-  "descripcion_seo": ""
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "Meta Ads"
+  ],
+  "funcionalidades": [
+    "Objetivo de conversaciones por WhatsApp",
+    "Ubicación ajustada a residentes de la zona",
+    "Revisión continua del alcance real"
+  ],
+  "contexto": ""
 }

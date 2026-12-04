@@ -18,5 +18,12 @@
   "solucion": "Landing rápida, visual y con botón directo a WhatsApp.",
   "resultados": [],
   "titulo_seo": "",
-  "descripcion_seo": ""
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [],
+  "funcionalidades": [
+    "Diseño pensado para celular",
+    "Botón directo a WhatsApp"
+  ],
+  "contexto": ""
 }

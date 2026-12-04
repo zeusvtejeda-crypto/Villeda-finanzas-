@@ -18,5 +18,17 @@
   "solucion": "Bases personalizadas con el logo del negocio: con un toque del celular o al escanear el QR se abre el destino que el negocio elija, y se puede cambiar cuando quiera.",
   "resultados": [],
   "titulo_seo": "",
-  "descripcion_seo": ""
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "NFC",
+    "Código QR"
+  ],
+  "funcionalidades": [
+    "Menú, redes y WhatsApp con un toque",
+    "Reseñas de Google y citas",
+    "Logo del negocio personalizado",
+    "Destino editable"
+  ],
+  "contexto": "Producto que ofrecemos a negocios locales, pensado para llevar al cliente a donde el negocio quiera."
 }

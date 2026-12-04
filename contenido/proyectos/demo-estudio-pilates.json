@@ -19,5 +19,14 @@
   "solucion": "Un sitio público, reservación por WhatsApp, portal de alumnas y panel de administración, presentado como demo.",
   "resultados": [],
   "titulo_seo": "",
-  "descripcion_seo": ""
+  "descripcion_seo": "",
+  "etapa": "concepto",
+  "tecnologias": [],
+  "funcionalidades": [
+    "Sitio público",
+    "Reservación por WhatsApp",
+    "Portal de alumnas",
+    "Panel administrativo"
+  ],
+  "contexto": "Propuesta de transformación digital presentada como demo; aún no es un trabajo contratado."
 }

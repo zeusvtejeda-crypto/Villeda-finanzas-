@@ -19,5 +19,14 @@
   "solucion": "Un sistema de reservas en línea con CRM, recordatorios automáticos y un panel para ver la agenda del día, ofrecido como mensualidad.",
   "resultados": [],
   "titulo_seo": "",
-  "descripcion_seo": ""
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [],
+  "funcionalidades": [
+    "Reservas en línea",
+    "Seguimiento de clientes",
+    "Recordatorios automáticos",
+    "Panel con la agenda del día"
+  ],
+  "contexto": "Sistema de reservas ofrecido como mensualidad a barberías y servicios de belleza."
 }

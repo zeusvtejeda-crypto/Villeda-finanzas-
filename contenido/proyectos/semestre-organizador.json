@@ -18,5 +18,19 @@
   "solucion": "Una app con React, Vite y Supabase, políticas de seguridad por usuario y materias reales precargadas.",
   "resultados": [],
   "titulo_seo": "",
-  "descripcion_seo": ""
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "React",
+    "Vite",
+    "Tailwind",
+    "Supabase"
+  ],
+  "funcionalidades": [
+    "Cuentas individuales",
+    "Códigos de activación",
+    "Seguridad por usuario",
+    "Asistente de IA opcional"
+  ],
+  "contexto": ""
 }

@@ -16,5 +16,16 @@
   "solucion": "Un sistema de PDF con serie de folios, formato en blanco y dorado y revisión visual antes de entregar.",
   "resultados": [],
   "titulo_seo": "",
-  "descripcion_seo": ""
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [
+    "Python",
+    "ReportLab"
+  ],
+  "funcionalidades": [
+    "Serie de folios",
+    "Formato blanco y dorado",
+    "Revisión visual antes de entregar"
+  ],
+  "contexto": ""
 }

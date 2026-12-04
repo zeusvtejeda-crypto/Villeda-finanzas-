@@ -144,3 +144,88 @@
     });
   }
 })();
+
+/* v3: intro, texto por palabras, botones magnéticos, indicador de menú, paralaje y tono dinámico. */
+(function () {
+  'use strict';
+  var d = document;
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fino = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+
+  // Intro: sólo la primera vez por sesión; se puede saltar con cualquier clic o tecla.
+  var intro = d.querySelector('[data-intro]');
+  if (intro) {
+    var visto = false;
+    try { visto = sessionStorage.getItem('v-intro') === '1'; } catch (e) {}
+    if (visto || quieto) { intro.classList.add('oculto'); }
+    else {
+      try { sessionStorage.setItem('v-intro', '1'); } catch (e) {}
+      var quita = function () { intro.classList.add('oculto'); };
+      setTimeout(quita, 1600);
+      ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) { window.addEventListener(ev, quita, { once: true, passive: true }); });
+    }
+  }
+
+  // Títulos por palabras.
+  d.querySelectorAll('[data-palabras]').forEach(function (h) {
+    var texto = h.textContent.trim().split(/\s+/);
+    h.setAttribute('aria-label', texto.join(' '));
+    h.textContent = '';
+    texto.forEach(function (w, i) {
+      var o = d.createElement('span'), s = d.createElement('span');
+      o.className = 'pal'; o.setAttribute('aria-hidden', 'true'); s.textContent = w;
+      s.style.animationDelay = (0.35 + i * 0.09 + (intro && !intro.classList.contains('oculto') ? 1.1 : 0)) + 's';
+      o.appendChild(s); h.appendChild(o); h.appendChild(d.createTextNode(' '));
+    });
+  });
+
+  // Botones magnéticos.
+  if (fino && !quieto) {
+    d.querySelectorAll('[data-magnetico]').forEach(function (b) {
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+
+  // Indicador deslizante del menú.
+  var ind = d.querySelector('.menu-ind'), menu = d.getElementById('menu');
+  if (ind && menu) {
+    var mueve = function (a) {
+      if (!a) { ind.style.opacity = '0'; return; }
+      ind.style.width = a.offsetWidth + 'px'; ind.style.transform = 'translateX(' + a.offsetLeft + 'px)'; ind.style.opacity = '1';
+    };
+    var actual = menu.querySelector('a[aria-current="page"]');
+    menu.querySelectorAll('a:not(.btn)').forEach(function (a) {
+      a.addEventListener('pointerenter', function () { mueve(a); });
+      a.addEventListener('focus', function () { mueve(a); });
+    });
+    menu.addEventListener('pointerleave', function () { mueve(actual); });
+    window.addEventListener('resize', function () { mueve(actual); });
+    mueve(actual);
+  }
+
+  // Paralaje de dispositivos con el cursor.
+  var par = d.querySelector('[data-paralaje]');
+  if (par && fino && !quieto) {
+    d.addEventListener('pointermove', function (e) {
+      var x = (e.clientX / window.innerWidth - 0.5) * 2, y = (e.clientY / window.innerHeight - 0.5) * 2;
+      par.style.transform = 'rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg)';
+    }, { passive: true });
+  }
+
+  // Fondo que cambia de tono según el proyecto señalado.
+  var TONOS = { sistema: 'rgba(69,108,255,.22)', chat: 'rgba(40,190,160,.18)', globo: 'rgba(120,90,255,.22)', marketing: 'rgba(255,120,90,.16)', producto: 'rgba(70,170,255,.22)', app: 'rgba(200,90,255,.18)', documento: 'rgba(240,190,90,.16)' };
+  if (fino) {
+    d.addEventListener('pointerover', function (e) {
+      var el = e.target.closest && e.target.closest('[data-tono]');
+      if (el) d.body.style.setProperty('--tono', TONOS[el.getAttribute('data-tono')] || '');
+    });
+    d.addEventListener('pointerout', function (e) {
+      var el = e.target.closest && e.target.closest('[data-tono]');
+      if (el && !el.contains(e.relatedTarget)) d.body.style.removeProperty('--tono');
+    });
+  }
+})();
