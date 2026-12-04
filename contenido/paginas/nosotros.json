@@ -1,13 +1,22 @@
 {
-  "estado": "borrador",
+  "estado": "publicado",
   "titulo_seo": "Nosotros — VILLEDA INC",
-  "descripcion_seo": "Conoce a VILLEDA INC, el equipo detrás de cada proyecto.",
+  "descripcion_seo": "VILLEDA INC es un estudio digital de Tepic, Nayarit: sitios, sistemas y asistentes con IA con atención directa.",
   "titulo": "Nosotros",
-  "subtitulo": "[Escribe aquí en una frase quiénes son]",
-  "cuerpo": "[Historia de VILLEDA INC: cuándo empezó, qué la hace distinta y cómo trabaja. Este texto no se publica hasta que cambies el estado a «publicado».]",
+  "subtitulo": "Un estudio digital de Tepic, Nayarit, con atención directa de principio a fin.",
+  "cuerpo": "VILLEDA INC diseña y construye herramientas digitales para negocios: sitios web, catálogos, sistemas a la medida y asistentes con inteligencia artificial.\n\nTrabajamos con negocios locales de arquitectura, fitness, café, moda, salud dental, restaurantes y servicios. Hablas directo con quien construye tu proyecto, sin intermediarios.\n\nNuestra agencia hermana, LYM Villeda, lleva el marketing digital: contenido, anuncios y seguimiento de resultados.",
   "valores": [
-    { "titulo": "Trato directo", "texto": "[Por confirmar]" },
-    { "titulo": "Calidad", "texto": "[Por confirmar]" },
-    { "titulo": "Resultados medibles", "texto": "[Por confirmar]" }
+    {
+      "titulo": "Trato directo",
+      "texto": "Quien te atiende es quien construye tu proyecto."
+    },
+    {
+      "titulo": "Calidad",
+      "texto": "Cada entrega se revisa antes de llegar a tus manos."
+    },
+    {
+      "titulo": "Hecho a tu medida",
+      "texto": "Adaptamos la herramienta a tu negocio, no al revés."
+    }
   ]
 }

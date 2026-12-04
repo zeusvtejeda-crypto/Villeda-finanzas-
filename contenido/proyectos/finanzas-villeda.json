@@ -1,0 +1,22 @@
+{
+  "slug": "finanzas-villeda",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "orden": 11,
+  "titulo": "Finanzas VILLEDA",
+  "cliente": "",
+  "servicios": [
+    "sistemas-a-la-medida"
+  ],
+  "categoria": "App",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "App privada de finanzas, instalable en el celular y protegida con contraseña.",
+  "reto": "Llevar el control de ingresos y gastos con privacidad.",
+  "solucion": "Una aplicación instalable (PWA) integrada a la zona privada de VILLEDA, con acceso protegido.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": ""
+}

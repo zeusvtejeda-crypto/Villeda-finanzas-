@@ -67,3 +67,80 @@
     });
   }
 })();
+
+/* Movimiento (v2): progreso de lectura, contadores, luz y giro en tarjetas, filtros del portafolio. */
+(function () {
+  'use strict';
+  var d = document;
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Barra de progreso de lectura.
+  var barra = d.querySelector('[data-progreso]');
+  if (barra && !quieto) {
+    var pendiente = false;
+    var pinta = function () {
+      pendiente = false;
+      var alto = d.documentElement.scrollHeight - window.innerHeight;
+      barra.style.transform = 'scaleX(' + (alto > 0 ? Math.min(window.scrollY / alto, 1) : 0) + ')';
+    };
+    window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(pinta); } }, { passive: true });
+    pinta();
+  }
+
+  // Contadores que suben al verse.
+  var cifras = d.querySelectorAll('[data-contar]');
+  var cuenta = function (el) {
+    var meta = parseInt(el.getAttribute('data-contar'), 10) || 0;
+    if (quieto || meta < 2) { el.textContent = meta; return; }
+    var t0 = null, dur = 1400;
+    var paso = function (t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(meta * e);
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    el.textContent = '0'; requestAnimationFrame(paso);
+  };
+  if ('IntersectionObserver' in window) {
+    var ioc = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { cuenta(e.target); ioc.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    cifras.forEach(function (el) { ioc.observe(el); });
+  }
+
+  // Luz que sigue el cursor y ligera inclinación en proyectos (sólo con ratón).
+  if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    d.addEventListener('pointermove', function (ev) {
+      var el = ev.target.closest && ev.target.closest('.tarjeta, .proyecto');
+      if (!el) return;
+      var r = el.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+      el.style.setProperty('--mx', x + 'px'); el.style.setProperty('--my', y + 'px');
+      if (!quieto && el.classList.contains('proyecto')) {
+        el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y / r.height) * 5).toFixed(2) + 'deg) rotateY(' + ((x / r.width - 0.5) * 6).toFixed(2) + 'deg) translateY(-6px)';
+      }
+    }, { passive: true });
+    d.addEventListener('pointerout', function (ev) {
+      var el = ev.target.closest && ev.target.closest('.proyecto');
+      if (el && !el.contains(ev.relatedTarget)) el.style.transform = '';
+    });
+  }
+
+  // Filtros del portafolio.
+  var filtros = d.querySelectorAll('[data-filtro]');
+  var rejilla = d.querySelector('[data-rejilla-filtro]');
+  if (filtros.length && rejilla) {
+    filtros.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var cat = b.getAttribute('data-filtro');
+        filtros.forEach(function (x) { x.classList.toggle('activo', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+        var n = 0;
+        rejilla.querySelectorAll('.proyecto').forEach(function (p) {
+          var ok = !cat || p.getAttribute('data-cat') === cat;
+          p.classList.toggle('oculto', !ok);
+          p.classList.remove('entra');
+          if (ok) { p.classList.add('visible'); if (!quieto) { void p.offsetWidth; p.style.transitionDelay = '0ms'; p.classList.add('entra'); p.style.animationDelay = (n++ * 60) + 'ms'; } }
+        });
+      });
+    });
+  }
+})();

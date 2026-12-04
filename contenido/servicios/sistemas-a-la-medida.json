@@ -1,13 +1,18 @@
 {
   "slug": "sistemas-a-la-medida",
-  "estado": "borrador",
+  "estado": "publicado",
   "orden": 5,
   "titulo": "Sistemas a la medida",
   "resumen": "CRM, control de ventas, finanzas y paneles para operar tu negocio en un solo lugar.",
   "icono": "sistema",
-  "descripcion": "CRM, control de ventas, finanzas y paneles para operar tu negocio en un solo lugar. [Amplía la descripción: qué incluye, para quién es y en cuánto tiempo se entrega.]",
+  "descripcion": "Sistemas que se adaptan a cómo trabaja tu negocio, no al revés: CRM, citas, pedidos, inventario, finanzas y paneles con tus números en tiempo real.\n\nDesde una app interna para tu equipo hasta un sistema de reservas para tus clientes, con accesos por usuario y respaldo de tu información.",
   "incluye": [
-    "[Por confirmar]"
+    "CRM y seguimiento de clientes",
+    "Citas y reservas en línea",
+    "Pedidos, ventas e inventario",
+    "Control de finanzas",
+    "Paneles con accesos por usuario",
+    "Asistente de IA integrado (opcional)"
   ],
   "precio_desde": null,
   "mostrar_precio": false,

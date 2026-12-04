@@ -1,13 +1,18 @@
 {
   "slug": "sitios-web",
-  "estado": "borrador",
+  "estado": "publicado",
   "orden": 1,
   "titulo": "Sitios web y landing pages",
   "resumen": "Sitios rápidos, optimizados para Google y celulares, con tu dominio y formularios de contacto.",
   "icono": "globo",
-  "descripcion": "Sitios rápidos, optimizados para Google y celulares, con tu dominio y formularios de contacto. [Amplía la descripción: qué incluye, para quién es y en cuánto tiempo se entrega.]",
+  "descripcion": "Diseñamos y publicamos sitios web que cargan rápido, se ven bien en cualquier pantalla y están listos para aparecer en Google.\n\nTe entregamos el sitio en línea con tu propio dominio, certificado de seguridad, formulario de contacto que llega a tu correo y un panel para que edites textos sin depender de nadie.",
   "incluye": [
-    "[Por confirmar]"
+    "Diseño a la medida de tu marca",
+    "Optimización para celulares y velocidad",
+    "SEO técnico: mapa del sitio, datos estructurados y etiquetas",
+    "Dominio, hosting y certificado de seguridad",
+    "Formulario de contacto y botón de WhatsApp",
+    "Panel para editar tu contenido"
   ],
   "precio_desde": null,
   "mostrar_precio": false,

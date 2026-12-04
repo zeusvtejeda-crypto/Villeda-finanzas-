@@ -3,15 +3,27 @@
   "descripcion_seo": "Diseñamos sitios web, catálogos, sistemas a la medida y asistentes con inteligencia artificial para negocios en México.",
   "hero_etiqueta": "Estudio digital",
   "hero_titulo": "Tecnología que trabaja para tu negocio",
-  "hero_subtitulo": "Sitios web, catálogos, sistemas empresariales y asistentes con IA diseñados a la medida, con atención directa de principio a fin.",
+  "hero_subtitulo": "Sitios web, catálogos, sistemas empresariales y asistentes con IA para negocios de México, con atención directa de principio a fin.",
   "cta_principal": "Cotiza tu proyecto",
   "cta_secundario": "Ver portafolio",
   "metodo_titulo": "Cómo trabajamos",
   "metodo": [
-    { "titulo": "Diagnóstico", "texto": "Entendemos tu negocio, tus clientes y lo que necesitas lograr." },
-    { "titulo": "Diseño y desarrollo", "texto": "Construimos la solución con revisiones contigo en cada etapa." },
-    { "titulo": "Lanzamiento", "texto": "Publicamos, conectamos tu dominio y dejamos todo medible." },
-    { "titulo": "Acompañamiento", "texto": "Seguimos mejorando con base en resultados reales." }
+    {
+      "titulo": "Diagnóstico",
+      "texto": "Entendemos tu negocio, tus clientes y lo que necesitas lograr."
+    },
+    {
+      "titulo": "Diseño y desarrollo",
+      "texto": "Construimos la solución con revisiones contigo en cada etapa."
+    },
+    {
+      "titulo": "Lanzamiento",
+      "texto": "Publicamos, conectamos tu dominio y dejamos todo medible."
+    },
+    {
+      "titulo": "Acompañamiento",
+      "texto": "Seguimos mejorando con base en resultados reales."
+    }
   ],
   "cierre_titulo": "¿Tienes un proyecto en mente?",
   "cierre_texto": "Cuéntanos qué necesitas y te respondemos con una propuesta clara."

@@ -24,7 +24,13 @@ const ICONOS = {
   sistema: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 5-5"/>',
   candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  marketing: '<path d="M4 14v-4l11-5v14L4 14z"/><path d="M15 9c2 .5 3 1.7 3 3s-1 2.5-3 3M7 14l1 5h3l-1-4"/>',
+  producto: '<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 18h2M3 9c1.5 1 1.5 5 0 6M21 9c-1.5 1-1.5 5 0 6"/>',
+  app: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4M9 7h6M9 10.5h6"/>',
+  documento: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15h5"/>',
 };
+const ICONO_CAT = { 'Sitio web': 'globo', 'Sistema empresarial': 'sistema', 'Asistente de IA': 'chat', 'Marketing digital': 'marketing', 'Producto físico y digital': 'producto', 'App': 'app', 'Documentos': 'documento' };
+const iconoCat = (c) => ICONO_CAT[c] || 'sistema';
 const icono = (n, cls = 'icono') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[n] || ICONOS.sistema}</svg>`;
 
 // ---------------------------------------------------------------- layout
@@ -76,6 +82,7 @@ ${[...ld, ...ldMigas].map(jsonld).join('\n')}
 <body>
 <a class="saltar" href="#principal">Saltar al contenido</a>
 ${ctx.preview ? '<div class="franja-preview" role="status">Vista previa con borradores — no publicar</div>' : ''}
+<div class="progreso" data-progreso aria-hidden="true"></div>
 <header class="cabecera" data-cabecera>
   <div class="contenedor cabecera-in">
     <a class="marca" href="/" aria-label="${esc(s.nombre)}, inicio"><span class="marca-v">V</span><span>${esc(s.nombre_corto)}</span></a>
@@ -130,7 +137,7 @@ function organizacion(s) {
 
 // ---------------------------------------------------------------- tarjetas
 const tarjetaServicio = (ctx, sv) => `<a class="tarjeta revelar" href="/servicios/${sv.slug}">${borrador(ctx, sv)}${icono(sv.icono)}<h3>${esc(sv.titulo)}</h3><p>${esc(sv.resumen)}</p>${sv.mostrar_precio && sv.precio_desde ? `<p class="precio">Desde ${mxn(sv.precio_desde)}</p>` : ''}<span class="mas">Ver servicio ${icono('flecha', 'icono-in')}</span></a>`;
-const tarjetaProyecto = (ctx, p) => `<a class="proyecto revelar" href="/portafolio/${p.slug}">${borrador(ctx, p)}<div class="proyecto-img">${imgSrc(p.imagen) ? `<img src="${esc(p.imagen)}" alt="${esc(p.titulo)}" loading="lazy" width="800" height="500">` : `<span>${esc(p.categoria || 'Proyecto')}</span>`}</div><div class="proyecto-txt"><p class="etiqueta">${esc(p.categoria)}${p.anio ? ' · ' + esc(p.anio) : ''}</p><h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p></div></a>`;
+const tarjetaProyecto = (ctx, p) => `<a class="proyecto revelar" href="/portafolio/${p.slug}" data-cat="${esc(p.categoria)}">${borrador(ctx, p)}<div class="proyecto-img">${imgSrc(p.imagen) ? `<img src="${esc(p.imagen)}" alt="${esc(p.titulo)}" loading="lazy" width="800" height="500">` : `<div class="portada-gen">${icono(iconoCat(p.categoria), 'icono icono-portada')}<span>${esc(p.categoria || 'Proyecto')}</span></div>`}</div><div class="proyecto-txt"><p class="etiqueta">${esc(p.categoria)}${p.anio ? ' · ' + esc(p.anio) : ''}</p><h3>${esc(p.titulo)}</h3><p>${esc(p.resumen)}</p><span class="mas">Ver proyecto ${icono('flecha', 'icono-in')}</span></div></a>`;
 
 // ---------------------------------------------------------------- páginas públicas
 export function paginasPublicas(ctx) {
@@ -156,8 +163,15 @@ export function paginasPublicas(ctx) {
     <div class="acciones revelar"><a class="btn btn-grande" href="/contacto">${esc(ini.cta_principal)} ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/portafolio">${esc(ini.cta_secundario)}</a></div>
   </div>
 </section>
+${proyectos.length ? `<div class="marquesina" aria-hidden="true"><div class="marquesina-pista">${[0, 1].map(() => `<ul>${[...servicios.map((x) => x.titulo), ...proyectos.map((x) => x.titulo)].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}</div></div>` : ''}
+<section class="cifras"><div class="contenedor"><ul class="cifras-in">
+  <li class="revelar"><strong data-contar="${proyectos.length}">${proyectos.length}</strong><span>Proyectos construidos</span></li>
+  <li class="revelar"><strong data-contar="${servicios.length}">${servicios.length}</strong><span>Servicios</span></li>
+  <li class="revelar"><strong>24/7</strong><span>Asistentes que atienden por ti</span></li>
+  <li class="revelar"><strong>1:1</strong><span>Trato directo con quien construye</span></li>
+</ul></div></section>
 ${servicios.length ? `<section class="seccion"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Servicios</p><h2>Lo que hacemos</h2></div><div class="rejilla-tarjetas">${servicios.map((x) => tarjetaServicio(ctx, x)).join('')}</div></div></section>` : ''}
-${destacados.length ? `<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Portafolio</p><h2>Proyectos destacados</h2><a class="ver-todo" href="/portafolio">Ver todo ${icono('flecha', 'icono-in')}</a></div><div class="rejilla-proyectos">${destacados.map((p) => tarjetaProyecto(ctx, p)).join('')}</div></div></section>` : ''}
+${destacados.length ? `<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Portafolio</p><h2>Proyectos destacados</h2><a class="ver-todo" href="/portafolio">Ver los ${proyectos.length} proyectos ${icono('flecha', 'icono-in')}</a></div><div class="rejilla-proyectos">${destacados.map((p) => tarjetaProyecto(ctx, p)).join('')}</div><ul class="nube revelar" aria-label="Todos los proyectos">${proyectos.map((p) => `<li><a href="/portafolio/${p.slug}">${esc(p.titulo)}</a></li>`).join('')}</ul></div></section>` : ''}
 <section class="seccion"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Método</p><h2>${esc(ini.metodo_titulo)}</h2></div><ol class="pasos">${(ini.metodo || []).map((m, i) => `<li class="paso revelar"><span class="paso-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p></li>`).join('')}</ol></div></section>
 ${clientes.length ? `<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Clientes</p><h2>Negocios que confían en nosotros</h2></div><ul class="logos">${clientes.map((cl) => `<li class="revelar"><a href="/clientes/${cl.slug}">${imgSrc(cl.logo) ? `<img src="${esc(cl.logo)}" alt="${esc(cl.nombre)}" loading="lazy" height="48">` : esc(cl.nombre)}</a></li>`).join('')}</ul></div></section>` : ''}
 ${cierre(ctx)}` }) });
@@ -183,7 +197,7 @@ ${cierre(ctx)}` }) });
 
   // Portafolio
   add({ ruta: '/portafolio', indexable: proyectos.length > 0, html: layout(ctx, { ruta: '/portafolio', titulo: `Portafolio — ${s.nombre}`, descripcion: `Proyectos realizados por ${s.nombre}: sitios web, catálogos, sistemas y asistentes con IA.`, migas: [['Portafolio', '/portafolio']], noindex: !proyectos.length,
-    cuerpo: `${encabezado('Portafolio', 'Proyectos publicados con autorización de nuestros clientes.', 'Trabajo')}<section class="seccion"><div class="contenedor">${proyectos.length ? `<div class="rejilla-proyectos">${proyectos.map((p) => tarjetaProyecto(ctx, p)).join('')}</div>` : vacio('Muy pronto publicaremos aquí nuestros proyectos.')}</div></section>${cierre(ctx)}` }) });
+    cuerpo: `${encabezado('Portafolio', 'Lo que hemos construido: sistemas, asistentes, sitios y herramientas para negocios.', 'Trabajo')}<section class="seccion"><div class="contenedor">${proyectos.length ? `<div class="filtros revelar" role="group" aria-label="Filtrar por categoría"><button type="button" class="filtro activo" data-filtro="">Todos <b>${proyectos.length}</b></button>${[...new Set(proyectos.map((x) => x.categoria).filter(Boolean))].map((c) => `<button type="button" class="filtro" data-filtro="${esc(c)}">${esc(c)} <b>${proyectos.filter((x) => x.categoria === c).length}</b></button>`).join('')}</div><div class="rejilla-proyectos" data-rejilla-filtro>${proyectos.map((p) => tarjetaProyecto(ctx, p)).join('')}</div>` : vacio('Muy pronto publicaremos aquí nuestros proyectos.')}</div></section>${cierre(ctx)}` }) });
   for (const p of proyectos) {
     const cl = clPorSlug[p.cliente];
     const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.titulo, description: p.resumen, creator: { '@id': s.url + '/#organizacion' }, url: `${s.url}/portafolio/${p.slug}` };

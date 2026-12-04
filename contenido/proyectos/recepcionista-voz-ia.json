@@ -1,0 +1,23 @@
+{
+  "slug": "recepcionista-voz-ia",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": true,
+  "orden": 2,
+  "titulo": "Recepcionista de voz con IA",
+  "cliente": "",
+  "servicios": [
+    "recepcionista-voz",
+    "asistentes-whatsapp"
+  ],
+  "categoria": "Asistente de IA",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Agente de voz en español que atiende llamadas, responde dudas, agenda citas y confirma por WhatsApp.",
+  "reto": "Negocios que pierden citas porque nadie contesta el teléfono fuera de horario.",
+  "solucion": "Un agente de voz conectado a la agenda y a WhatsApp, probado primero en modo simulado para que nada llegue a clientes reales hasta autorizarlo.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": ""
+}

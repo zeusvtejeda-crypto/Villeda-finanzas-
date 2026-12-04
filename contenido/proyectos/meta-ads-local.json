@@ -1,0 +1,22 @@
+{
+  "slug": "meta-ads-local",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "orden": 7,
+  "titulo": "Campañas de anuncios con segmentación local",
+  "cliente": "",
+  "servicios": [
+    "asistentes-whatsapp"
+  ],
+  "categoria": "Marketing digital",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Campañas en Meta orientadas a conversaciones por WhatsApp, con alcance controlado a la zona del negocio.",
+  "reto": "Que los anuncios lleguen a quien sí puede comprar y no se gasten en otras ciudades.",
+  "solucion": "Campañas con ubicación ajustada a residentes, objetivo de mensajes y revisión continua del alcance real.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": ""
+}

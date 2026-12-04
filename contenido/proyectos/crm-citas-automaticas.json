@@ -1,0 +1,23 @@
+{
+  "slug": "crm-citas-automaticas",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": true,
+  "orden": 4,
+  "titulo": "CRM de citas automáticas",
+  "cliente": "",
+  "servicios": [
+    "sistemas-a-la-medida",
+    "asistentes-whatsapp"
+  ],
+  "categoria": "Sistema empresarial",
+  "anio": 2026,
+  "url": "",
+  "imagen": "",
+  "resumen": "Sistema de reservas y seguimiento de clientes para barberías y servicios de belleza, con recordatorios.",
+  "reto": "Agendar por mensajes a mano, olvidar citas y perder clientes por falta de seguimiento.",
+  "solucion": "Un sistema de reservas en línea con CRM, recordatorios automáticos y un panel para ver la agenda del día, ofrecido como mensualidad.",
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": ""
+}

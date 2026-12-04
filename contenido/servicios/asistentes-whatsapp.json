@@ -1,13 +1,17 @@
 {
   "slug": "asistentes-whatsapp",
-  "estado": "borrador",
+  "estado": "publicado",
   "orden": 3,
   "titulo": "Asistentes de WhatsApp con IA",
   "resumen": "Respuestas automáticas a tus clientes, toma de pedidos y citas las 24 horas.",
   "icono": "chat",
-  "descripcion": "Respuestas automáticas a tus clientes, toma de pedidos y citas las 24 horas. [Amplía la descripción: qué incluye, para quién es y en cuánto tiempo se entrega.]",
+  "descripcion": "Un asistente que contesta por WhatsApp a cualquier hora: resuelve dudas frecuentes, toma pedidos, agenda citas y te avisa cuando una conversación necesita a una persona.\n\nLo entrenamos con la información real de tu negocio y lo conectamos a tus propios números y herramientas.",
   "incluye": [
-    "[Por confirmar]"
+    "Respuestas automáticas con información de tu negocio",
+    "Toma de pedidos y agenda de citas",
+    "Aviso a una persona cuando hace falta (escalación)",
+    "Conexión con tu CRM o inventario",
+    "Anuncios que abren conversaciones directo en WhatsApp"
   ],
   "precio_desde": null,
   "mostrar_precio": false,

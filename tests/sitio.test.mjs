@@ -57,10 +57,10 @@ ok(/content="index, follow/.test(inicio), 'inicio: indexable');
 ok(/"@type":"BreadcrumbList"/.test(html(prod, 'contacto.html')), 'páginas internas: BreadcrumbList');
 
 // Borradores fuera de producción
-ok(!archivos.some((f) => /sitios-web|proyecto-ejemplo|cliente-ejemplo|demo-ejemplo/.test(f)), 'producción: sin páginas de borradores');
+ok(!archivos.some((f) => /proyecto-ejemplo|cliente-ejemplo|demo-ejemplo/.test(f)), 'producción: sin páginas de borradores');
 ok(!publicas.some((f) => /Cliente de ejemplo|Proyecto de ejemplo|BORRADOR|Borrador<\/span>/i.test(html(prod, f))), 'producción: sin textos de borradores');
-ok(/noindex/.test(html(prod, 'portafolio.html')), 'portafolio vacío: noindex (evita contenido pobre)');
-ok(/noindex/.test(html(prod, 'nosotros.html')), 'nosotros en borrador: versión mínima noindex');
+ok(!/noindex/.test(html(prod, 'portafolio.html')) && /data-filtro/.test(html(prod, 'portafolio.html')), 'portafolio con proyectos: indexable y con filtros');
+ok(!/noindex/.test(html(prod, 'nosotros.html')), 'nosotros publicado: indexable');
 
 // robots.txt y sitemap
 const robots = html(prod, 'robots.txt');
@@ -69,7 +69,7 @@ ok(robots.includes(`Sitemap: ${U}/sitemap.xml`), 'robots: declara sitemap');
 const sm = html(prod, 'sitemap.xml');
 const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 ok(locs.includes(U + '/') && locs.includes(U + '/contacto'), 'sitemap: inicio y contacto');
-ok(!locs.some((l) => /\/app|\/admin|\/api|gracias|portafolio$|nosotros$/.test(l)), 'sitemap: sin privadas, ni gracias, ni páginas vacías/noindex');
+ok(!locs.some((l) => /\/app|\/admin|\/api|gracias/.test(l)), 'sitemap: sin privadas ni gracias');
 for (const l of locs) {
   const r = l.replace(U, '');
   ok(fs.existsSync(path.join(prod, r === '/' ? 'index.html' : r.slice(1) + '.html')), `sitemap → archivo existe (${r})`);
@@ -99,7 +99,7 @@ ok(/id="derechos-arco"/.test(html(prod, 'aviso-de-privacidad.html')), 'aviso: se
 // ---------------------------------------------------------------- PREVIEW
 const prev = construir(true);
 ok(fs.existsSync(path.join(prev, 'servicios/sitios-web.html')) && fs.existsSync(path.join(prev, 'portafolio/proyecto-ejemplo.html')), 'preview: incluye borradores');
-ok(/Borrador<\/span>/.test(html(prev, 'servicios/sitios-web.html')), 'preview: marca BORRADOR');
+ok(/Borrador<\/span>/.test(html(prev, 'portafolio/proyecto-ejemplo.html')), 'preview: marca BORRADOR');
 ok(html(prev, 'robots.txt').trim() === 'User-agent: *\nDisallow: /', 'preview: robots bloquea todo');
 ok(listar(prev).filter((f) => f.endsWith('.html') && !f.startsWith('app') && !f.startsWith('admin')).every((f) => /noindex, nofollow/.test(html(prev, f))), 'preview: todas las páginas noindex');
 const sv = html(prev, 'servicios/sitios-web.html');

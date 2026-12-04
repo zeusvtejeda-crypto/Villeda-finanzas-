@@ -1,13 +1,17 @@
 {
   "slug": "catalogos-digitales",
-  "estado": "borrador",
+  "estado": "publicado",
   "orden": 2,
   "titulo": "Catálogos y tiendas en línea",
   "resumen": "Catálogos de productos editables con precios, fotos y pedidos por WhatsApp o en línea.",
   "icono": "catalogo",
-  "descripcion": "Catálogos de productos editables con precios, fotos y pedidos por WhatsApp o en línea. [Amplía la descripción: qué incluye, para quién es y en cuánto tiempo se entrega.]",
+  "descripcion": "Un catálogo digital que tus clientes abren desde un enlace o un código QR: productos, precios, fotos y pedido directo a tu WhatsApp.\n\nTú actualizas precios y disponibilidad en minutos, sin pedirle nada a un programador.",
   "incluye": [
-    "[Por confirmar]"
+    "Catálogo con fotos, precios y categorías",
+    "Pedido directo por WhatsApp o en línea",
+    "Código QR para mesas, mostrador o redes",
+    "Edición de productos desde el celular",
+    "Compatible con bases inteligentes NFC + QR"
   ],
   "precio_desde": null,
   "mostrar_precio": false,
