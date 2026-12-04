@@ -218,7 +218,7 @@
   }
 
   // Fondo que cambia de tono según el proyecto señalado.
-  var TONOS = { sistema: 'rgba(69,108,255,.22)', chat: 'rgba(40,190,160,.18)', globo: 'rgba(120,90,255,.22)', marketing: 'rgba(255,120,90,.16)', producto: 'rgba(70,170,255,.22)', app: 'rgba(200,90,255,.18)', documento: 'rgba(240,190,90,.16)' };
+  var TONOS = { sistema: 'rgba(214,170,80,.34)', chat: 'rgba(200,160,100,.32)', globo: 'rgba(230,190,110,.36)', marketing: 'rgba(225,150,90,.28)', producto: 'rgba(210,175,110,.34)', app: 'rgba(190,150,80,.3)', documento: 'rgba(240,200,120,.34)' };
   if (fino) {
     d.addEventListener('pointerover', function (e) {
       var el = e.target.closest && e.target.closest('[data-tono]');

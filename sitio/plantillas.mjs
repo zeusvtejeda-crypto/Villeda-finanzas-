@@ -63,8 +63,8 @@ function layout(ctx, { ruta, titulo, descripcion, cuerpo, ld = [], migas = null,
 <meta name="description" content="${esc(descripcion)}">
 <meta name="robots" content="${robots}">
 <link rel="canonical" href="${esc(canonical)}">
-<meta name="theme-color" content="#08090C">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#EFE6D4">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="${tipo}">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="${esc(s.nombre)}">
@@ -176,9 +176,9 @@ export function paginasPublicas(ctx) {
       <div class="acciones"><a class="btn btn-grande" href="/portafolio" data-magnetico>Explorar proyectos ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/contacto" data-magnetico>Comenzar un proyecto</a></div>
     </div>
     <div class="dispositivos" aria-hidden="true" data-paralaje>
-      <div class="laptop"><div class="pantalla"><div class="barra"><i></i><i></i><i></i></div><div class="ui"><div class="ui-lado"><b></b><b></b><b></b><b></b></div><div class="ui-main"><div class="ui-kpis"><b></b><b></b><b></b></div><div class="ui-grafica"><svg viewBox="0 0 200 70" preserveAspectRatio="none"><path class="linea-g" d="M0 58 C25 52 35 30 60 34 S100 60 125 36 S170 12 200 18"/></svg></div></div></div></div></div>
-      <div class="telefono"><div class="pantalla"><div class="chat"><b></b><b class="yo"></b><b></b><b class="yo corto"></b></div></div></div>
-      <p class="pie-mock">Concepto visual ilustrativo</p>
+      <div class="laptop"><div class="pantalla"><img src="/medios/os-escritorio.webp" alt="Panel de VILLEDA Business OS en computadora: ingresos, gastos y utilidad" width="1200" height="750" fetchpriority="high"></div></div>
+      <div class="telefono"><div class="pantalla"><img src="/medios/os-movil.webp" alt="VILLEDA Business OS en celular" width="390" height="844"></div></div>
+      <p class="pie-mock">VILLEDA Business OS · captura real, datos de demostración</p>
     </div>
   </div>
   <a class="indicador" href="#trabajo" aria-label="Ir a proyectos"><span></span></a>
