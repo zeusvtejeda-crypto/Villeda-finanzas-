@@ -1,0 +1,194 @@
+# Administrador de contenido de villeda.com (Decap CMS). Cada "Guardar/Publicar" crea un commit en main
+# y Cloudflare Pages reconstruye el sitio (1-2 min). Sólo se publica lo que tenga estado = "publicado"
+# (y, en clientes/proyectos, autorización escrita del cliente).
+backend:
+  name: github
+  repo: zeusvtejeda-crypto/Villeda-finanzas-
+  branch: main
+  auth_endpoint: admin/auth
+  commit_messages:
+    create: "Contenido: crear {{collection}} «{{slug}}»"
+    update: "Contenido: actualizar {{collection}} «{{slug}}»"
+    delete: "Contenido: eliminar {{collection}} «{{slug}}»"
+    uploadMedia: "Contenido: subir {{path}}"
+    deleteMedia: "Contenido: eliminar {{path}}"
+local_backend: true
+locale: es
+site_url: https://villeda.com
+display_url: https://villeda.com
+logo_url: /estaticos/logo-512.png
+media_folder: contenido/medios
+public_folder: /medios
+
+x-estado: &estado { label: "Estado", name: "estado", widget: select, options: [{ label: "Borrador (no se publica)", value: borrador }, { label: "Publicado", value: publicado }], default: borrador }
+x-autorizacion: &autorizacion { label: "¿El cliente autorizó por escrito publicar su nombre, marca e imágenes?", name: "autorizacion_publicacion", widget: boolean, default: false, hint: "Sin autorización NO se publica aunque el estado sea «Publicado»." }
+x-seo-t: &seo_t { label: "Título SEO (opcional)", name: "titulo_seo", widget: string, required: false, hint: "50-60 caracteres. Vacío = automático." }
+x-seo-d: &seo_d { label: "Descripción SEO (opcional)", name: "descripcion_seo", widget: text, required: false, hint: "120-155 caracteres." }
+
+collections:
+  - name: sitio
+    label: "Sitio y páginas"
+    files:
+      - name: general
+        label: "Datos generales, contacto y legal"
+        file: contenido/sitio.json
+        format: json
+        fields:
+          - { label: "Nombre", name: nombre, widget: string }
+          - { label: "Nombre corto", name: nombre_corto, widget: string }
+          - { label: "URL del sitio", name: url, widget: string, pattern: ['^https://[^/]+$', 'Sin diagonal final, con https://'] }
+          - { label: "Lema", name: lema, widget: string }
+          - { label: "Descripción", name: descripcion, widget: text }
+          - { label: "Idioma", name: idioma, widget: hidden, default: es-MX }
+          - { label: "Ciudad", name: ciudad, widget: string }
+          - { label: "Estado", name: estado_region, widget: string }
+          - { label: "País", name: pais, widget: hidden, default: MX }
+          - label: "Contacto"
+            name: contacto
+            widget: object
+            fields:
+              - { label: "Correo", name: email, widget: string }
+              - { label: "Teléfono", name: telefono, widget: string, required: false }
+              - { label: "WhatsApp (con lada, p. ej. 523311112222)", name: whatsapp, widget: string, required: false }
+          - label: "Redes sociales (URL completas)"
+            name: redes
+            widget: object
+            fields:
+              - { label: Instagram, name: instagram, widget: string, required: false }
+              - { label: Facebook, name: facebook, widget: string, required: false }
+              - { label: LinkedIn, name: linkedin, widget: string, required: false }
+              - { label: TikTok, name: tiktok, widget: string, required: false }
+          - label: "Datos legales (aviso de privacidad)"
+            name: legal
+            widget: object
+            fields:
+              - { label: "Responsable (nombre o razón social)", name: responsable, widget: string }
+              - { label: "RFC", name: rfc, widget: string, required: false }
+              - { label: "Domicilio", name: domicilio, widget: text }
+              - { label: "Correo para privacidad y derechos ARCO", name: email_privacidad, widget: string }
+              - { label: "Fecha de actualización", name: fecha_actualizacion, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "¿Revisado por un abogado?", name: revisado_por_abogado, widget: boolean, default: false }
+      - name: inicio
+        label: "Página de inicio"
+        file: contenido/paginas/inicio.json
+        format: json
+        fields:
+          - *seo_t
+          - *seo_d
+          - { label: "Etiqueta superior", name: hero_etiqueta, widget: string }
+          - { label: "Título principal (H1)", name: hero_titulo, widget: string }
+          - { label: "Subtítulo", name: hero_subtitulo, widget: text }
+          - { label: "Botón principal", name: cta_principal, widget: string }
+          - { label: "Botón secundario", name: cta_secundario, widget: string }
+          - { label: "Título del método", name: metodo_titulo, widget: string }
+          - { label: "Pasos del método", name: metodo, widget: list, fields: [{ label: Título, name: titulo, widget: string }, { label: Texto, name: texto, widget: text }] }
+          - { label: "Cierre: título", name: cierre_titulo, widget: string }
+          - { label: "Cierre: texto", name: cierre_texto, widget: text }
+      - name: nosotros
+        label: "Nosotros"
+        file: contenido/paginas/nosotros.json
+        format: json
+        fields:
+          - *estado
+          - *seo_t
+          - *seo_d
+          - { label: "Título", name: titulo, widget: string }
+          - { label: "Subtítulo", name: subtitulo, widget: string }
+          - { label: "Texto (deja una línea en blanco entre párrafos)", name: cuerpo, widget: text }
+          - { label: "Valores", name: valores, widget: list, fields: [{ label: Título, name: titulo, widget: string }, { label: Texto, name: texto, widget: text }] }
+
+  - name: servicios
+    label: "Servicios"
+    label_singular: "Servicio"
+    folder: contenido/servicios
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: titulo
+    summary: "{{titulo}} — {{estado}}"
+    fields:
+      - { label: "Dirección (slug, p. ej. sitios-web)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Sólo minúsculas, números y guiones'], hint: "Queda como villeda.com/servicios/<slug>" }
+      - *estado
+      - { label: "Orden", name: orden, widget: number, value_type: int, default: 10 }
+      - { label: "Nombre", name: titulo, widget: string }
+      - { label: "Resumen (1-2 frases)", name: resumen, widget: text }
+      - { label: "Icono", name: icono, widget: select, options: [globo, catalogo, chat, voz, sistema], default: sistema }
+      - { label: "Descripción completa", name: descripcion, widget: text }
+      - { label: "Incluye", name: incluye, widget: list }
+      - { label: "Precio desde (MXN)", name: precio_desde, widget: number, value_type: int, required: false }
+      - { label: "¿Mostrar precio?", name: mostrar_precio, widget: boolean, default: false }
+      - *seo_t
+      - *seo_d
+
+  - name: proyectos
+    label: "Portafolio"
+    label_singular: "Proyecto"
+    folder: contenido/proyectos
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: titulo
+    summary: "{{titulo}} — {{estado}}"
+    fields:
+      - { label: "Dirección (slug)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Sólo minúsculas, números y guiones'], hint: "villeda.com/portafolio/<slug>" }
+      - *estado
+      - *autorizacion
+      - { label: "Destacado en inicio", name: destacado, widget: boolean, default: false }
+      - { label: "Orden", name: orden, widget: number, value_type: int, default: 10 }
+      - { label: "Título", name: titulo, widget: string }
+      - { label: "Cliente", name: cliente, widget: relation, collection: clientes, value_field: "{{slug}}", search_fields: [nombre], display_fields: [nombre], required: false }
+      - { label: "Servicios", name: servicios, widget: relation, collection: servicios, value_field: "{{slug}}", search_fields: [titulo], display_fields: [titulo], multiple: true, required: false }
+      - { label: "Categoría (p. ej. Sitio web, Catálogo)", name: categoria, widget: string }
+      - { label: "Año", name: anio, widget: number, value_type: int }
+      - { label: "URL en vivo", name: url, widget: string, required: false }
+      - { label: "Imagen (1600×1000 recomendado)", name: imagen, widget: image, required: false }
+      - { label: "Resumen", name: resumen, widget: text }
+      - { label: "El reto", name: reto, widget: text }
+      - { label: "La solución", name: solucion, widget: text }
+      - { label: "Resultados (sólo cifras reales y autorizadas)", name: resultados, widget: list, required: false, fields: [{ label: "Valor (p. ej. +45 %)", name: valor, widget: string }, { label: "Indicador", name: indicador, widget: string }] }
+      - *seo_t
+      - *seo_d
+
+  - name: clientes
+    label: "Clientes"
+    label_singular: "Cliente"
+    folder: contenido/clientes
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: nombre
+    summary: "{{nombre}} — {{estado}}"
+    fields:
+      - { label: "Dirección (slug, p. ej. isoval)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Sólo minúsculas, números y guiones'], hint: "villeda.com/clientes/<slug>" }
+      - *estado
+      - *autorizacion
+      - { label: "Orden", name: orden, widget: number, value_type: int, default: 10 }
+      - { label: "Nombre", name: nombre, widget: string }
+      - { label: "Giro", name: sector, widget: string, required: false }
+      - { label: "Ciudad", name: ciudad, widget: string, required: false }
+      - { label: "Sitio web", name: sitio_web, widget: string, required: false }
+      - { label: "Logo", name: logo, widget: image, required: false }
+      - { label: "Descripción", name: descripcion, widget: text }
+      - { label: "Testimonio (textual y autorizado)", name: testimonio, widget: text, required: false }
+      - { label: "Autor del testimonio", name: testimonio_autor, widget: string, required: false }
+
+  - name: demos
+    label: "Demostraciones"
+    label_singular: "Demo"
+    folder: contenido/demos
+    extension: json
+    format: json
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: titulo
+    fields:
+      - { label: "Dirección (slug)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Sólo minúsculas, números y guiones'] }
+      - *estado
+      - { label: "Orden", name: orden, widget: number, value_type: int, default: 10 }
+      - { label: "Título", name: titulo, widget: string }
+      - { label: "Descripción", name: descripcion, widget: text }
+      - { label: "URL de la demo (sólo datos simulados)", name: url, widget: string, required: false }
+      - { label: "Imagen", name: imagen, widget: image, required: false }

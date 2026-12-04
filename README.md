@@ -1,5 +1,9 @@
 # VILLEDA Finanzas
 
+> **Este repositorio ahora contiene toda la plataforma VILLEDA**: sitio público (`/`), administrador de
+> contenido (`/admin`) y sistema privado (`/app`), donde esta app vive en `/app/finanzas/` sin cambios.
+> Arquitectura, estado real, despliegue y respaldo: **`docs/PLATAFORMA.md`**. Lo de abajo describe la app de finanzas.
+
 Panel financiero privado para **VILLEDA Inc** y para las finanzas personales de su dueño, en un solo lugar
 pero **siempre por separado**. Funciona en Mac, iPhone y iPad; guarda todo cifrado en el propio
 dispositivo y no depende de internet ni de ningún servicio externo.
@@ -84,15 +88,9 @@ lleva `noindex` y no aparece enlazada desde el sitio ni en el mapa del sitio. Es
 cualquiera que conozca la dirección puede abrir la pantalla de bloqueo. Lo que protege tus datos es que
 nunca están en el servidor: viven cifrados sólo en tu dispositivo. En el servidor sólo hay el programa.
 
-**Si ya la usabas en `/villeda-finanzas/` (migración):**
-1. **Antes de nada, exporta un respaldo cifrado** en cada dispositivo (Ajustes → Respaldos, §7).
-2. Publica la carpeta en `/app/finanzas/` y deja una redirección 301 desde la ruta vieja (ver §12).
-3. **Mac (Safari/Chrome):** mismo dominio = mismos datos; abre la nueva dirección y desbloquea. Si se ve
-   vacía, importa el respaldo.
-4. **iPhone/iPad:** borra el icono viejo, instala de nuevo desde `/app/finanzas/` (§ "Agregar a la pantalla
-   de inicio") e **importa el respaldo**: cada app instalada guarda sus datos aparte, así que la nueva
-   empieza vacía.
-5. Cuando todos los dispositivos funcionen en la ruta nueva, puedes quitar la carpeta vieja del sitio.
+**Si ya la usas** (hoy está en `https://zeusvtejeda-crypto.github.io/Villeda-finanzas-/`): tus datos no se
+mueven solos al dominio nuevo. Exporta un respaldo cifrado en cada dispositivo e impórtalo en la dirección
+nueva; pasos completos en `docs/PLATAFORMA.md` §6.
 
 ### Opción B: servidor local en la misma red Wi-Fi (para probar)
 
@@ -249,28 +247,10 @@ puedes gastar sin dejar a VILLEDA sin fondos para nómina, proveedores o impuest
   Para `smoke.js` hace falta Playwright: `npm i -D playwright && npx playwright install chromium`. `VF_SMOKE=B,C`
   limita los escenarios de navegador (A móvil claro, B escritorio oscuro, C `file://`, D móvil oscuro / olvidé).
   Las capturas quedan en `tests/capturas/` (ignoradas por git).
-- **Publicación:** copiar la carpeta tal cual a `/app/finanzas/` del sitio (las rutas internas son
-  relativas; no hay que cambiar código). En la **raíz del sitio** (no en esta carpeta):
-  ```
-  # robots.txt
-  User-agent: *
-  Allow: /
-  Disallow: /app/
-  Sitemap: https://<dominio>/sitemap.xml
-
-  # _redirects (Cloudflare Pages)
-  /villeda-finanzas/*  /app/finanzas/:splat  301
-
-  # _headers (Cloudflare Pages)
-  /app/*
-    X-Robots-Tag: noindex, nofollow
-    Referrer-Policy: no-referrer
-    X-Content-Type-Options: nosniff
-  ```
-  El sitemap no debe incluir nada bajo `/app/`. `index.html` lleva además
-  `<meta name="robots" content="noindex, nofollow">`. GitHub Pages no admite `_redirects` ni `_headers`
-  (**[por confirmar]** alternativa: página en la ruta vieja con `<meta http-equiv="refresh">`). Al publicar
-  una versión nueva sube `VF_VERSION` en `sw.js`.
+- **Publicación:** `node sitio/build.mjs` genera `dist/` con el sitio público y copia esta app a
+  `dist/app/finanzas/` (rutas internas relativas: no se cambia código). `robots.txt`, `sitemap.xml`,
+  `_headers` y la protección de `/app` (Cloudflare Access + middleware) los genera/aplica la plataforma; ver
+  `docs/PLATAFORMA.md`. Al publicar una versión nueva de la app sube `VF_VERSION` en `sw.js`.
 - **Hoja de ruta** (importador de estados de cuenta, backend con sincronización, IA, bancos, CFDI, app
   nativa): `docs/HOJA-DE-RUTA.md`. Investigación bancaria: `docs/CONEXION-BANCOS.md`. Servidor de IA:
   `docs/IA-SERVIDOR.md`. Seguridad, SEO, acceso público y legal (obligatorio): `docs/ANEXO-SEGURIDAD-SEO-LEGAL.md`.

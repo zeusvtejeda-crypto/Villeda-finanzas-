@@ -1,0 +1,11 @@
+{
+  "name": "villeda",
+  "private": true,
+  "description": "VILLEDA INC: sitio público (villeda.com) + sistema privado (/app). Sin dependencias de ejecución.",
+  "scripts": {
+    "build": "node sitio/build.mjs",
+    "preview": "node sitio/build.mjs --serve 8080",
+    "test": "node tests/calc.test.js && node tests/store.test.js && node tests/sitio.test.mjs && node tests/servidor.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,30 @@
+{
+  "nombre": "VILLEDA INC",
+  "nombre_corto": "VILLEDA",
+  "url": "https://villeda.com",
+  "lema": "Sitios, sistemas y asistentes con IA para negocios que quieren crecer",
+  "descripcion": "VILLEDA INC diseña y desarrolla sitios web, catálogos, sistemas empresariales y asistentes con inteligencia artificial para negocios en México.",
+  "idioma": "es-MX",
+  "ciudad": "[Ciudad por confirmar]",
+  "estado_region": "[Estado por confirmar]",
+  "pais": "MX",
+  "contacto": {
+    "email": "[correo@villeda.com por confirmar]",
+    "telefono": "",
+    "whatsapp": ""
+  },
+  "redes": {
+    "instagram": "",
+    "facebook": "",
+    "linkedin": "",
+    "tiktok": ""
+  },
+  "legal": {
+    "responsable": "[Nombre o razón social del responsable por confirmar]",
+    "rfc": "",
+    "domicilio": "[Domicilio para oír y recibir notificaciones por confirmar]",
+    "email_privacidad": "[privacidad@villeda.com por confirmar]",
+    "fecha_actualizacion": "2026-12-03",
+    "revisado_por_abogado": false
+  }
+}

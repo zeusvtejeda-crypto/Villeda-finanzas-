@@ -1,0 +1,16 @@
+{
+  "slug": "asistentes-whatsapp",
+  "estado": "borrador",
+  "orden": 3,
+  "titulo": "Asistentes de WhatsApp con IA",
+  "resumen": "Respuestas automáticas a tus clientes, toma de pedidos y citas las 24 horas.",
+  "icono": "chat",
+  "descripcion": "Respuestas automáticas a tus clientes, toma de pedidos y citas las 24 horas. [Amplía la descripción: qué incluye, para quién es y en cuánto tiempo se entrega.]",
+  "incluye": [
+    "[Por confirmar]"
+  ],
+  "precio_desde": null,
+  "mostrar_precio": false,
+  "titulo_seo": "",
+  "descripcion_seo": ""
+}

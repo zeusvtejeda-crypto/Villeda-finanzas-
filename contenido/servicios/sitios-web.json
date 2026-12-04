@@ -1,0 +1,16 @@
+{
+  "slug": "sitios-web",
+  "estado": "borrador",
+  "orden": 1,
+  "titulo": "Sitios web y landing pages",
+  "resumen": "Sitios rápidos, optimizados para Google y celulares, con tu dominio y formularios de contacto.",
+  "icono": "globo",
+  "descripcion": "Sitios rápidos, optimizados para Google y celulares, con tu dominio y formularios de contacto. [Amplía la descripción: qué incluye, para quién es y en cuánto tiempo se entrega.]",
+  "incluye": [
+    "[Por confirmar]"
+  ],
+  "precio_desde": null,
+  "mostrar_precio": false,
+  "titulo_seo": "",
+  "descripcion_seo": ""
+}

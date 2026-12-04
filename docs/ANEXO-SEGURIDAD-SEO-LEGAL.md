@@ -169,29 +169,23 @@ múltiples controles, sin comprometer información empresarial ni privacidad de 
 
 ---
 
-## 9. Cómo aplica a este repositorio (VILLEDA Finanzas)
+## 9. Cómo aplica a este repositorio
 
-Este repositorio es **sólo la parte privada** (finanzas). El sitio público, el CRM y el portafolio viven
-fuera de él. Nada de este anexo abre ni expone la app financiera.
+Implementación y estado real: **`PLATAFORMA.md`** §3. Resumen:
 
-| Requisito | Estado en v1.0 | Dónde se resuelve |
-|---|---|---|
-| Fuera de buscadores | ✅ `<meta name="robots" content="noindex, nofollow">` en `index.html` | — |
-| Datos fuera del servidor | ✅ Cifrado local AES-GCM 256, clave PBKDF2-SHA256 (310 000 it.); el servidor sólo sirve el programa | — |
-| Puerta 1 (login + MFA) | ⚠️ Sólo contraseña local; sin cuentas ni MFA | Fase 2: passkeys + TOTP |
-| Puerta 2 (servidor + RLS) | ➖ No aplica: no hay servidor ni base de datos | Fase 2 (si se elige Supabase: RLS por organización) |
-| Revocar sesiones / bitácora | ➖ No aplica | Fase 2 |
-| Cabeceras (CSP, HSTS, `X-Robots-Tag`) | ⚠️ Depende del hosting | Al publicar (`_headers` de Cloudflare Pages o equivalente) |
-| Aviso de privacidad | ⚠️ Sólo nota en README §13 | Fase 2 (cuando haya servidor y datos de terceros) |
-| Ruta de publicación | ✅ `/app/finanzas/` (antes `/villeda-finanzas/`, redirección 301) | README §5 (migración) y §12 (robots, `_redirects`, `_headers`) |
+| Requisito | Dónde está |
+|---|---|
+| Puerta 1 (login + MFA) | Cloudflare Access delante de `/app*` y `/admin*` (configuración, `PLATAFORMA.md` §5) |
+| Puerta 2 (servidor) | `servidor/acceso.mjs`: firma del JWT, audiencia, vigencia, rol por correo; falla cerrado |
+| Puerta 2 (base de datos, RLS) | Fase 3 (Supabase) — pendiente |
+| SEO técnico, sitemap, robots | `sitio/plantillas.mjs`, `sitio/build.mjs` |
+| Cabeceras / CSP | `sitio/cloudflare/_headers` (público), `servidor/acceso.mjs` (privado) |
+| Aviso de privacidad, términos, cookies, consentimiento | Páginas generadas + formulario; **pendiente revisión jurídica** |
+| Finanzas | `/app/finanzas/`, datos cifrados sólo en el dispositivo |
 
-**Reglas para quien trabaje aquí:**
-- No enlazar la app desde el sitio público ni incluirla en `sitemap.xml`.
-- No mover datos financieros a páginas públicas, demos ni micrositios. Las demos usan sólo datos ficticios
-  (como `VF.seed`).
-- Al publicar con backend, la ruta privada debe exigir sesión **en el servidor** antes de entregar cualquier
-  dato; `noindex` y `robots.txt` no cuentan como protección.
+**Reglas para quien trabaje aquí:** no enlazar `/app` ni `/admin` desde páginas públicas; no mover datos
+financieros a páginas públicas, demos ni micrositios; `noindex`/`robots.txt` no cuentan como protección;
+el repositorio es público: nada de datos personales ni clientes sin autorización.
 
-**Pendientes de verificación:** costos y planes vigentes de Supabase/hosting; requisitos actuales de la
-LFPDPPP y su reglamento (hubo reforma en 2025 **[por confirmar]** alcance y autoridad competente);
-comportamiento de passkeys en PWA iOS.
+**Pendientes de verificación:** alcance de la nueva LFPDPPP (DOF 20-mar-2025) y autoridad competente
+**[por confirmar]**; MFA propio de Cloudflare Access según plan; passkeys en PWA iOS.

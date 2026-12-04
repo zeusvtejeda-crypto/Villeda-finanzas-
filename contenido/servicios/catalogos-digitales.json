@@ -1,0 +1,16 @@
+{
+  "slug": "catalogos-digitales",
+  "estado": "borrador",
+  "orden": 2,
+  "titulo": "Catálogos y tiendas en línea",
+  "resumen": "Catálogos de productos editables con precios, fotos y pedidos por WhatsApp o en línea.",
+  "icono": "catalogo",
+  "descripcion": "Catálogos de productos editables con precios, fotos y pedidos por WhatsApp o en línea. [Amplía la descripción: qué incluye, para quién es y en cuánto tiempo se entrega.]",
+  "incluye": [
+    "[Por confirmar]"
+  ],
+  "precio_desde": null,
+  "mostrar_precio": false,
+  "titulo_seo": "",
+  "descripcion_seo": ""
+}

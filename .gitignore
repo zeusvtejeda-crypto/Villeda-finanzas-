@@ -1,3 +1,8 @@
 # Capturas y temporales de pruebas E2E
 tests/capturas/
 tests/tmp-*
+
+# Salida del sitio (Cloudflare Pages la genera en cada despliegue)
+dist/
+node_modules/
+.wrangler/
