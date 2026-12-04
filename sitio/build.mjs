@@ -94,7 +94,7 @@ export function construir() {
     if (pg.indexable && P.tienePendientes(pg.fuente)) avisos.push(`${pg.ruta}: tiene textos "[por confirmar]"`);
   }
   if (!c.sitio.legal.revisado_por_abogado) avisos.push('Aviso de privacidad, términos y cookies: pendientes de revisión jurídica (sitio.json → legal.revisado_por_abogado)');
-  if (P.tienePendientes(c.sitio.legal)) avisos.push('sitio.json → legal: faltan datos del responsable (nombre, domicilio, correo)');
+  if (P.tienePendientes(c.sitio.legal)) avisos.push('sitio.json → legal: faltan datos del responsable (nombre o razón social y domicilio)');
 
   escribir('404.html', P.pagina404(ctx));
   escribir('robots.txt', P.robots(c.sitio, PREVIEW));

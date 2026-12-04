@@ -335,6 +335,6 @@ export function paginasApp() {
   for (const m of MODULOS.filter((x) => !x.listo)) {
     out.push({ archivo: `app/${m.ruta}index.html`, html: layoutApp(m.titulo, `<h1>${esc(m.titulo)}</h1><p class="sub">${esc(m.texto)}</p><p class="nota">Módulo en construcción. Se habilitará con base de datos protegida por organización (RLS) — ver docs/PLATAFORMA.md.</p><a class="btn" href="/app/">Volver</a>`) });
   }
-  out.push({ archivo: 'app/crm/index.html', html: layoutApp('CRM', `<h1>CRM · Solicitudes de contacto</h1><p class="sub">Mensajes enviados desde villeda.com/contacto. Se leen del servidor sólo con sesión autorizada.</p><div data-crm><p class="nota">Cargando…</p></div>`, '\n<script src="/estaticos/crm.js" defer></script>') });
+  out.push({ archivo: 'app/crm/index.html', html: layoutApp('CRM', `<h1>CRM · Solicitudes de contacto</h1><p class="sub">Mensajes enviados desde villeda.com.mx/contacto. Se leen del servidor sólo con sesión autorizada.</p><div data-crm><p class="nota">Cargando…</p></div>`, '\n<script src="/estaticos/crm.js" defer></script>') });
   return out;
 }

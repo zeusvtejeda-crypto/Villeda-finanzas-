@@ -3,10 +3,10 @@
 Un solo dominio, dos experiencias:
 
 ```
-<dominio>/          PÚBLICO   sitio estático generado desde contenido/*.json (indexable)
-<dominio>/admin     PRIVADO   administrador de contenido (Decap CMS) → commits a main → Cloudflare reconstruye
-<dominio>/app       PRIVADO   sistema empresarial: /app/finanzas (PWA existente), /app/crm, módulos futuros
-<dominio>/api/*     Functions formulario de contacto (KV)
+villeda.com.mx/          PÚBLICO   sitio estático generado desde contenido/*.json (indexable)
+villeda.com.mx/admin     PRIVADO   administrador de contenido (Decap CMS) → commits a main → Cloudflare reconstruye
+villeda.com.mx/app       PRIVADO   sistema empresarial: /app/finanzas (PWA existente), /app/crm, módulos futuros
+villeda.com.mx/api/*     Functions formulario de contacto (KV)
 ```
 
 Requisitos obligatorios: `ANEXO-SEGURIDAD-SEO-LEGAL.md`.
@@ -65,13 +65,13 @@ node sitio/build.mjs     # dist/ de producción
 | RLS / base de datos por organización | ⏳ Fase 3 |
 | Revisión jurídica de aviso, términos y cookies | ⏳ Pendiente (abogado) |
 
-## 4. Dominio: villeda.com NO está disponible
+## 4. Dominio: villeda.com.mx
 
-Consulta RDAP del 4-dic-2026: `villeda.com` está registrado desde **1999** (registrador Spaceship, vence
-ago-2027). No se puede comprar en Cloudflare salvo que el dueño actual lo venda.
-Sin registro en ese momento (confirmar en el registrador antes de pagar): `villedainc.com`,
-`grupovilleda.com`, `villedadigital.com`; `.mx`/`.com.mx` **[por confirmar]**.
-Cambiar de dominio = editar `contenido/sitio.json → url` y `sitio/admin/config.yml → site_url/display_url`.
+`villeda.com` tiene dueño desde 1999 (consulta RDAP, 4-dic-2026). El dueño registró **villeda.com.mx** en
+Cloudflare Registrar el 4-dic-2026, así que el DNS queda en la misma cuenta. Para cambiarlo, edita
+`contenido/sitio.json → url` y `sitio/admin/config.yml → site_url/display_url`.
+Correo de contacto y de privacidad: `contenido/sitio.json`. Opcional: crear `contacto@villeda.com.mx` con
+Cloudflare Email Routing (gratis), reenviando al correo actual.
 
 ## 5. Plan de despliegue (no ejecutado; requiere tu aprobación)
 
@@ -81,13 +81,13 @@ Cambiar de dominio = editar `contenido/sitio.json → url` y `sitio/admin/config
    Rama de producción `main`; build `node sitio/build.mjs`; salida `dist`; variable `NODE_VERSION=22`.
 4. Fusionar la rama de trabajo a `main` (pull request). Revisar la vista previa `*.pages.dev`.
 5. KV: crear namespace `villeda-contactos` y enlazarlo como `CONTACTOS` (Settings → Bindings).
-6. Zero Trust → Access → Applications → Self-hosted: rutas `<dominio>/app*` y `<dominio>/admin*`
+6. Zero Trust → Access → Applications → Self-hosted: rutas `villeda.com.mx/app*` y `villeda.com.mx/admin*`
    (y las de `*.pages.dev`). Política: Allow, correos del equipo. Proveedor: Google o GitHub con 2FA
    obligatorio en esas cuentas, o MFA propio de Access **[por confirmar disponibilidad en tu plan]**.
    Copiar el **AUD tag**.
 7. Variables (Settings → Variables and secrets):
    `ACCESS_EQUIPO`, `ACCESS_AUD`, `VILLEDA_USUARIOS={"tu@correo":"dueno"}`;
-   GitHub → Settings → Developer settings → OAuth App (callback `https://<dominio>/admin/callback`) →
+   GitHub → Settings → Developer settings → OAuth App (callback `https://villeda.com.mx/admin/callback`) →
    `GITHUB_CLIENT_ID` y `GITHUB_CLIENT_SECRET` (secreto).
 8. Custom domains → agregar el dominio y `www` (redirigir `www` → raíz).
 9. Verificación (anexo §8): `/app` sin sesión → 401/403; con sesión → entra; correo sin rol → 403;
@@ -105,7 +105,7 @@ Los datos viven **cifrados en cada navegador**, ligados a esa dirección: no se 
 1. En **cada** dispositivo donde la uses: Ajustes → Respaldos → **Exportar respaldo cifrado**. Guarda el
    archivo `.vf.json` en iCloud Drive/Archivos y anota que tu contraseña sigue siendo la misma.
 2. No borres el icono viejo ni la rama `gh-pages` hasta terminar.
-3. Abre `https://<dominio>/app/finanzas/` (pasarás por el inicio de sesión de Access), crea la bóveda e
+3. Abre `https://villeda.com.mx/app/finanzas/` (pasarás por el inicio de sesión de Access), crea la bóveda e
    **importa** el respaldo. En iPhone/iPad instala el icono nuevo desde Safari e importa ahí.
 4. Compara saldos con la versión vieja. Cuando coincidan en todos los dispositivos, puedes retirar
    GitHub Pages (decisión tuya; no lo haré sin pedírtelo).

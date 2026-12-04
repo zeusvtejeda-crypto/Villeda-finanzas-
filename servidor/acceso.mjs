@@ -1,7 +1,7 @@
 /**
  * Doble puerta de VILLEDA para /app y /admin (Cloudflare Pages Functions; WebCrypto estándar).
  *
- * Puerta 1 (identidad + MFA): Cloudflare Access delante de villeda.com/app* y /admin*. Access autentica
+ * Puerta 1 (identidad + MFA): Cloudflare Access delante de villeda.com.mx/app* y /admin*. Access autentica
  *   (proveedor con segundo factor obligatorio) y entrega un JWT firmado (cabecera Cf-Access-Jwt-Assertion).
  * Puerta 2 (autorización en servidor): este módulo VERIFICA la firma RS256 del JWT con las llaves públicas
  *   del equipo, su audiencia, emisor y vigencia, y exige que el correo tenga un ROL permitido para la zona.
@@ -132,7 +132,7 @@ export async function autorizar(request, env, zona, opciones = {}) {
 
 export function respuestaDenegada(r) {
   const titulo = { 401: 'Inicia sesión', 403: 'Acceso denegado', 503: 'Acceso no disponible' }[r.status] || 'Acceso denegado';
-  const html = `<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titulo} — VILLEDA</title></head><body style="font-family:system-ui;background:#FFFFFF;color:#111111;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center;padding:24px"><h1>${titulo}</h1><p>Esta sección es privada.</p><p><a style="color:#7A5A1E" href="/">Volver a villeda.com</a></p></main></body></html>`;
+  const html = `<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${titulo} — VILLEDA</title></head><body style="font-family:system-ui;background:#FFFFFF;color:#111111;display:grid;place-items:center;min-height:100vh;margin:0"><main style="text-align:center;padding:24px"><h1>${titulo}</h1><p>Esta sección es privada.</p><p><a style="color:#7A5A1E" href="/">Volver a villeda.com.mx</a></p></main></body></html>`;
   return new Response(html, { status: r.status, headers: { 'Content-Type': 'text/html; charset=utf-8', ...cabecerasZona('app') } });
 }
 

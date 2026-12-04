@@ -1,4 +1,4 @@
-# Administrador de contenido de villeda.com (Decap CMS). Cada "Guardar/Publicar" crea un commit en main
+# Administrador de contenido de villeda.com.mx (Decap CMS). Cada "Guardar/Publicar" crea un commit en main
 # y Cloudflare Pages reconstruye el sitio (1-2 min). Sólo se publica lo que tenga estado = "publicado"
 # (y, en clientes/proyectos, autorización escrita del cliente).
 backend:
@@ -14,8 +14,8 @@ backend:
     deleteMedia: "Contenido: eliminar {{path}}"
 local_backend: true
 locale: es
-site_url: https://villeda.com
-display_url: https://villeda.com
+site_url: https://villeda.com.mx
+display_url: https://villeda.com.mx
 logo_url: /estaticos/logo-512.png
 media_folder: contenido/medios
 public_folder: /medios
@@ -108,7 +108,7 @@ collections:
     identifier_field: titulo
     summary: "{{titulo}} — {{estado}}"
     fields:
-      - { label: "Dirección (slug, p. ej. sitios-web)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Sólo minúsculas, números y guiones'], hint: "Queda como villeda.com/servicios/<slug>" }
+      - { label: "Dirección (slug, p. ej. sitios-web)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Sólo minúsculas, números y guiones'], hint: "Queda como villeda.com.mx/servicios/<slug>" }
       - *estado
       - { label: "Orden", name: orden, widget: number, value_type: int, default: 10 }
       - { label: "Nombre", name: titulo, widget: string }
@@ -132,7 +132,7 @@ collections:
     identifier_field: titulo
     summary: "{{titulo}} — {{estado}}"
     fields:
-      - { label: "Dirección (slug)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Sólo minúsculas, números y guiones'], hint: "villeda.com/portafolio/<slug>" }
+      - { label: "Dirección (slug)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Sólo minúsculas, números y guiones'], hint: "villeda.com.mx/portafolio/<slug>" }
       - *estado
       - *autorizacion
       - { label: "Destacado en inicio", name: destacado, widget: boolean, default: false }
@@ -162,7 +162,7 @@ collections:
     identifier_field: nombre
     summary: "{{nombre}} — {{estado}}"
     fields:
-      - { label: "Dirección (slug, p. ej. isoval)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Sólo minúsculas, números y guiones'], hint: "villeda.com/clientes/<slug>" }
+      - { label: "Dirección (slug, p. ej. isoval)", name: slug, widget: string, pattern: ['^[a-z0-9-]+$', 'Sólo minúsculas, números y guiones'], hint: "villeda.com.mx/clientes/<slug>" }
       - *estado
       - *autorizacion
       - { label: "Orden", name: orden, widget: number, value_type: int, default: 10 }

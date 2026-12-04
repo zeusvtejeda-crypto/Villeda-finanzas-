@@ -7,8 +7,8 @@ sustituye** ninguno. La §9 dice cómo aplica a este repositorio (la parte priva
 al CRM, las finanzas ni los datos de clientes. Visibilidad pública ≠ acceso a información confidencial.
 
 ```
-villeda.com          → ACCESO PÚBLICO: portafolio, servicios, clientes, catálogos y demos indexables.
-villeda.com/app      → ACCESO PRIVADO
+villeda.com.mx          → ACCESO PÚBLICO: portafolio, servicios, clientes, catálogos y demos indexables.
+villeda.com.mx/app      → ACCESO PRIVADO
                          Puerta 1: inicio de sesión + MFA.
                          Puerta 2: permisos en el servidor + protección de la base de datos (RLS).
 ```
@@ -103,7 +103,7 @@ Allow: /
 Disallow: /app/
 Disallow: /api/
 
-Sitemap: https://villeda.com/sitemap.xml
+Sitemap: https://villeda.com.mx/sitemap.xml
 ```
 
 ## 5. Protección de rutas privadas

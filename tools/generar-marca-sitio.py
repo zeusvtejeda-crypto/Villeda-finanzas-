@@ -48,7 +48,7 @@ def og():
     f2 = ImageFont.load_default(size=34)
     d.text((90, 300), 'VILLEDA INC', font=f1, fill=(17, 17, 17))
     d.text((92, 410), 'Sitios web · Sistemas · Asistentes con IA', font=f2, fill=(122, 90, 30))
-    d.text((92, 520), 'villeda.com', font=f2, fill=(71, 84, 103))
+    d.text((92, 520), 'villeda.com.mx', font=f2, fill=(71, 84, 103))
     return img
 
 if __name__ == '__main__':

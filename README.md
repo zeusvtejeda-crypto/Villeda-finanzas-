@@ -79,7 +79,7 @@ abrirse desde una dirección **https://**, no desde un archivo. Hay dos formas d
 
 La carpeta `villeda-finanzas` se publica junto con el sitio de la empresa (GitHub Pages o Cloudflare Pages,
 que ya sirven el sitio por HTTPS) en la ruta privada **`/app/finanzas/`**. La dirección queda como
-`https://<dominio-del-sitio>/app/finanzas/` (por ejemplo `https://villeda.com/app/finanzas/`; **por
+`https://<dominio-del-sitio>/app/finanzas/` (por ejemplo `https://villeda.com.mx/app/finanzas/`; **por
 confirmar** el dominio con quien administra el sitio). Todo `/app` es la zona privada de la plataforma
 (ver `docs/ANEXO-SEGURIDAD-SEO-LEGAL.md`).
 
