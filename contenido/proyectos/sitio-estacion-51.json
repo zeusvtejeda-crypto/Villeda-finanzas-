@@ -1,0 +1,33 @@
+{
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "servicios": [
+    "sitios-web"
+  ],
+  "anio": 2026,
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "contexto": "",
+  "cliente": "",
+  "etapa": "publicado",
+  "categoria": "Sitio web",
+  "tecnologias": [
+    "Cloudflare"
+  ],
+  "slug": "sitio-estacion-51",
+  "orden": 7,
+  "titulo": "Sitio de Estación 51 Barbería",
+  "url": "https://estacion51.pages.dev/",
+  "imagen": "/medios/estacion51.webp",
+  "resumen": "Sitio de barbería en La Loma, Tepic, con servicios, reseñas, horarios y botón para reservar.",
+  "reto": "Dar a conocer la barbería y facilitar que reserven.",
+  "solucion": "Sitio claro, rápido y pensado para celular, con servicios y tarifas, reseñas y ubicación.",
+  "funcionalidades": [
+    "Servicios y tarifas",
+    "Reseñas",
+    "Horario y ubicación",
+    "Botón para reservar"
+  ]
+}

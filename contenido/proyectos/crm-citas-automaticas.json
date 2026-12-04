@@ -1,8 +1,8 @@
 {
   "slug": "crm-citas-automaticas",
-  "estado": "publicado",
+  "estado": "borrador",
   "autorizacion_publicacion": true,
-  "destacado": true,
+  "destacado": false,
   "orden": 4,
   "titulo": "CRM de citas automáticas",
   "cliente": "",

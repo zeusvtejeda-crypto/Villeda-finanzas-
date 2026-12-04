@@ -1,8 +1,8 @@
 {
   "slug": "bot-whatsapp-ventas",
-  "estado": "publicado",
+  "estado": "borrador",
   "autorizacion_publicacion": true,
-  "destacado": true,
+  "destacado": false,
   "orden": 6,
   "titulo": "Bot de WhatsApp y app de inventario",
   "cliente": "bases-tipo-box",

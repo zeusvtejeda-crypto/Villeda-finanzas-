@@ -1,0 +1,33 @@
+{
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": true,
+  "servicios": [
+    "sitios-web"
+  ],
+  "anio": 2026,
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "contexto": "",
+  "cliente": "",
+  "etapa": "publicado",
+  "categoria": "Comercio electrónico",
+  "tecnologias": [
+    "Cloudflare"
+  ],
+  "slug": "brownies-artesanales",
+  "orden": 1,
+  "titulo": "Sitio de brownies artesanales",
+  "url": "https://brownies.vymmd4kwgn.workers.dev/",
+  "imagen": "/medios/brownies.webp",
+  "resumen": "Sitio cinematográfico para vender cajas de brownies en caja de madera, con pedidos por WhatsApp.",
+  "reto": "Vender un producto de regalo con una presentación que se sienta premium.",
+  "solucion": "Sitio por escenas con intro, catálogo de cajas de 6 y 12 piezas, regalos personalizados y pedido por WhatsApp.",
+  "funcionalidades": [
+    "Intro que se puede omitir",
+    "Catálogo de cajas",
+    "Regalos personalizados y pedidos empresariales",
+    "Pedido por WhatsApp"
+  ]
+}

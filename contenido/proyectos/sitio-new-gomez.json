@@ -1,0 +1,32 @@
+{
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": false,
+  "servicios": [
+    "sitios-web"
+  ],
+  "anio": 2026,
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "contexto": "",
+  "cliente": "",
+  "etapa": "publicado",
+  "categoria": "Sitio web",
+  "tecnologias": [
+    "Cloudflare"
+  ],
+  "slug": "sitio-new-gomez",
+  "orden": 6,
+  "titulo": "Barbería NEW GOMEZ con reservación en línea",
+  "url": "https://tubarberia-demo.pages.dev/",
+  "imagen": "/medios/new-gomez.webp",
+  "resumen": "Sitio de barbería con equipo, servicios y reservación de cita en línea en pasos.",
+  "reto": "Que el cliente reserve su corte sin escribir ni esperar respuesta.",
+  "solucion": "Reservación guiada por servicio, barbero, fecha y hora, con confirmación por WhatsApp.",
+  "funcionalidades": [
+    "Reservación en pasos",
+    "Servicios y equipo",
+    "Horarios y ubicación"
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "slug": "villeda-business-os",
-  "estado": "publicado",
+  "estado": "borrador",
   "autorizacion_publicacion": true,
-  "destacado": true,
+  "destacado": false,
   "orden": 1,
   "titulo": "VILLEDA Business OS",
   "cliente": "",

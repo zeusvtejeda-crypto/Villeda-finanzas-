@@ -1,8 +1,8 @@
 {
   "slug": "recepcionista-voz-ia",
-  "estado": "publicado",
+  "estado": "borrador",
   "autorizacion_publicacion": true,
-  "destacado": true,
+  "destacado": false,
   "orden": 2,
   "titulo": "Recepcionista de voz con IA",
   "cliente": "",
