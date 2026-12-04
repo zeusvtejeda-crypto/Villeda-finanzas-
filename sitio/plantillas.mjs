@@ -86,13 +86,13 @@ ${scripts.map((x) => `<script src="${x}" defer></script>`).join("\n")}
 ${[...ld, ...ldMigas].map(jsonld).join('\n')}
 </head>
 <body class="pub">
-${ruta === '/' ? '<div class="intro" data-intro><div class="intro-velo"></div><img class="intro-logo" src="/estaticos/logo-v.webp" alt="" width="640" height="530"><button type="button" class="intro-saltar" data-intro-saltar>Omitir intro</button></div>' : ''}
+${ruta === '/' ? '<div class="intro" data-intro><div class="intro-velo"></div><img class="intro-logo" src="/estaticos/logo-v.webp" alt="VILLEDA INC" width="640" height="530"><button type="button" class="intro-saltar" data-intro-saltar>Omitir intro</button></div>' : ''}
 <a class="saltar" href="#principal">Saltar al contenido</a>
 ${ctx.preview ? '<div class="franja-preview" role="status">Vista previa con borradores — no publicar</div>' : ''}
 <div class="progreso" data-progreso aria-hidden="true"></div>
 <header class="cabecera" data-cabecera>
   <div class="contenedor cabecera-in">
-    <a class="marca" href="/" aria-label="${esc(s.nombre)}, inicio"><img class="marca-logo" src="/estaticos/logo-sm.webp" alt="" width="34" height="28"><span>${esc(s.nombre_corto)}</span></a>
+    <a class="marca" href="/" aria-label="${esc(s.nombre)}, inicio"><img class="marca-logo" src="/estaticos/logo-sm.webp" alt="Logotipo de VILLEDA" width="34" height="28"><span>${esc(s.nombre_corto)}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span><span></span><span class="sr">Menú</span></button>
     <nav id="menu" class="menu" aria-label="Principal"><span class="menu-ind" aria-hidden="true"></span>${navegacion(ctx, ruta)}<a class="btn btn-chico" href="/contacto" data-magnetico>Hablemos</a></nav>
   </div>
@@ -105,12 +105,12 @@ ${cuerpo}
 <footer class="pie">
   <div class="contenedor pie-in">
     <div>
-      <a class="marca" href="/"><img class="marca-logo" src="/estaticos/logo-sm.webp" alt="" width="34" height="28"><span>${esc(s.nombre_corto)}</span></a>
+      <a class="marca" href="/" aria-label="${esc(s.nombre)}, inicio"><img class="marca-logo" src="/estaticos/logo-sm.webp" alt="Logotipo de VILLEDA" width="34" height="28"><span>${esc(s.nombre_corto)}</span></a>
       <p class="pie-lema">${esc(s.lema)}</p>
       ${contactoLista(s)}
     </div>
-    <nav aria-label="Secciones"><h2>Sitio</h2><a href="/nosotros">Nosotros</a><a href="/servicios">Servicios</a><a href="/portafolio">Proyectos</a><a href="/lab">Lab</a><a href="/clientes">Clientes</a><a href="/resultados">Resultados</a><a href="/contacto">Contacto</a></nav>
-    <nav aria-label="Legal"><h2>Legal</h2><a href="/aviso-de-privacidad">Aviso de privacidad</a><a href="/terminos">Términos y condiciones</a><a href="/cookies">Política de cookies</a><a href="/aviso-de-privacidad#derechos-arco">Derechos ARCO</a></nav>
+    <nav aria-label="Secciones"><p class="pie-titulo">Sitio</p><a href="/nosotros">Nosotros</a><a href="/servicios">Servicios</a><a href="/portafolio">Proyectos</a><a href="/lab">Lab</a><a href="/clientes">Clientes</a><a href="/resultados">Resultados</a><a href="/contacto">Contacto</a></nav>
+    <nav aria-label="Legal"><p class="pie-titulo">Legal</p><a href="/aviso-de-privacidad">Aviso de privacidad</a><a href="/terminos">Términos y condiciones</a><a href="/cookies">Política de cookies</a><a href="/aviso-de-privacidad#derechos-arco">Derechos ARCO</a></nav>
   </div>
   <div class="contenedor pie-legal"><small>© ${ctx.anio} ${esc(s.nombre)}. Marcas y logotipos de clientes se muestran con su autorización.</small></div>
 </footer>
@@ -171,9 +171,9 @@ export function paginasPublicas(ctx) {
   <div class="hero-fondo" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="orbe o3"></span><span class="rejilla"></span></div>
   <div class="contenedor hero-grid">
     <div class="hero-in">
-      <p class="etiqueta">Independent digital studio — México</p>
+      <p class="etiqueta">Estudio digital independiente — México</p>
       <h1 data-palabras>Construimos el futuro digital de tu negocio.</h1>
-      <p class="sub">Diseño, desarrollo, automatización e inteligencia artificial para empresas que quieren evolucionar.</p>
+      <p class="sub">Construimos sitios web, sistemas a la medida y asistentes con inteligencia artificial que llevan tu negocio al futuro digital.</p>
       <div class="acciones"><a class="btn btn-grande" href="/portafolio" data-magnetico>Explorar proyectos ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/contacto" data-magnetico>Comenzar un proyecto</a></div>
     </div>
     <div class="dispositivos" aria-hidden="true" data-paralaje>
@@ -191,9 +191,9 @@ ${proyectos.length ? `<div class="marquesina" aria-hidden="true"><div class="mar
   <li class="revelar"><strong>24/7</strong><span>Asistentes que atienden por ti</span></li>
   <li class="revelar"><strong>1:1</strong><span>Trato directo con quien construye</span></li>
 </ul></div></section>
-${destacados.length ? `<section class="seccion" id="trabajo"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">${anioRango(proyectos)}</p><h2 class="titulo-mascara">Selected work.</h2><a class="ver-todo" href="/portafolio">Ver los ${proyectos.length} proyectos ${icono('flecha', 'icono-in')}</a></div><div class="bento">${destacados.map((x, i) => tarjetaProyecto(ctx, x, i)).join('')}</div><ul class="nube revelar" aria-label="Todos los proyectos">${proyectos.map((x) => `<li><a href="/portafolio/${x.slug}">${esc(x.titulo)}</a></li>`).join('')}</ul></div></section>` : ''}
+${destacados.length ? `<section class="seccion" id="trabajo"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">${anioRango(proyectos)}</p><h2 class="titulo-mascara">Proyectos seleccionados.</h2><a class="ver-todo" href="/portafolio">Ver los ${proyectos.length} proyectos ${icono('flecha', 'icono-in')}</a></div><div class="bento">${destacados.map((x, i) => tarjetaProyecto(ctx, x, i)).join('')}</div><ul class="nube revelar" aria-label="Todos los proyectos">${proyectos.map((x) => `<li><a href="/portafolio/${x.slug}">${esc(x.titulo)}</a></li>`).join('')}</ul></div></section>` : ''}
 ${servicios.length ? `<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Servicios</p><h2>Lo que hacemos</h2></div><div class="rejilla-tarjetas">${servicios.map((x) => tarjetaServicio(ctx, x)).join('')}</div></div></section>` : ''}
-<section class="escenas" data-escenas aria-label="Cómo trabajamos"><div class="escenas-pin"><img class="escenas-logo" src="/estaticos/logo-v.webp" alt="" width="640" height="530" loading="lazy"><div class="escenas-txt"><p class="etiqueta">Escena <span data-esc-n>01</span> / 04</p><div class="escenas-lista"><article class="escena activa"><h2>Estrategia.</h2><p>Entendemos tu negocio antes de tocar una línea de código.</p></article><article class="escena"><h2>Diseño.</h2><p>Una identidad clara que se ve bien en el celular de tu cliente.</p></article><article class="escena"><h2>Tecnología.</h2><p>Sitios, catálogos y sistemas rápidos, hechos a la medida.</p></article><article class="escena"><h2>Inteligencia artificial.</h2><p>Asistentes que atienden por WhatsApp mientras tú trabajas.</p></article></div></div></div><div class="escenas-pasos" aria-hidden="true"><span></span><span></span><span></span><span></span></div></section>
+<section class="escenas" data-escenas aria-label="Cómo trabajamos"><div class="escenas-pin"><img class="escenas-logo" src="/estaticos/logo-v.webp" alt="Logotipo de VILLEDA" width="640" height="530" loading="lazy"><div class="escenas-txt"><p class="etiqueta">Escena <span data-esc-n>01</span> / 04</p><div class="escenas-lista"><article class="escena activa"><p class="escena-titulo">Estrategia.</p><p>Entendemos tu negocio antes de tocar una línea de código.</p></article><article class="escena"><p class="escena-titulo">Diseño.</p><p>Una identidad clara que se ve bien en el celular de tu cliente.</p></article><article class="escena"><p class="escena-titulo">Tecnología.</p><p>Sitios, catálogos y sistemas rápidos, hechos a la medida.</p></article><article class="escena"><p class="escena-titulo">Inteligencia artificial.</p><p>Asistentes que atienden por WhatsApp mientras tú trabajas.</p></article></div></div></div><div class="escenas-pasos" aria-hidden="true"><span></span><span></span><span></span><span></span></div></section>
 <section class="seccion"><div class="contenedor lab-teaser revelar"><div><p class="etiqueta">VILLEDA Lab</p><h2>Pruébalo antes de contratarlo.</h2><p class="sub">Demos funcionales con datos ficticios: gestión de ingresos y ventas, citas y atención automatizada.</p><a class="btn btn-grande" href="/lab" data-magnetico>Entrar al Lab ${icono('flecha', 'icono-in')}</a></div><ul class="lab-chips"><li>VILLEDA OS</li><li>VILLEDA Booking</li><li>VILLEDA AI</li></ul></div></section>
 <section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Método</p><h2>${esc(ini.metodo_titulo)}</h2></div><ol class="pasos">${(ini.metodo || []).map((m, i) => `<li class="paso revelar"><span class="paso-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p></li>`).join('')}</ol></div></section>
 ${clientes.length ? `<section class="seccion"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Clientes</p><h2>Negocios que confían en nosotros</h2></div><ul class="logos">${clientes.map((cl) => `<li class="revelar"><a href="/clientes/${cl.slug}">${imgSrc(cl.logo) ? `<img src="${esc(cl.logo)}" alt="${esc(cl.nombre)}" loading="lazy" height="48">` : esc(cl.nombre)}</a></li>`).join('')}</ul></div></section>` : ''}
@@ -375,7 +375,7 @@ function layoutApp(titulo, cuerpo, extraHead = '') {
 <link rel="stylesheet" href="/estaticos/sitio.css?v=${V}">${extraHead}
 </head>
 <body class="app">
-<header class="cabecera"><div class="contenedor cabecera-in"><a class="marca" href="/app/"><img class="marca-logo" src="/estaticos/logo-sm.webp" alt="" width="34" height="28"><span>VILLEDA App</span></a><nav class="menu menu-app" aria-label="App"><a href="/app/">Inicio</a><a href="/">Sitio público</a><a href="/cdn-cgi/access/logout">Cerrar sesión</a></nav></div></header>
+<header class="cabecera"><div class="contenedor cabecera-in"><a class="marca" href="/app/"><img class="marca-logo" src="/estaticos/logo-sm.webp" alt="Logotipo de VILLEDA" width="34" height="28"><span>VILLEDA App</span></a><nav class="menu menu-app" aria-label="App"><a href="/app/">Inicio</a><a href="/">Sitio público</a><a href="/cdn-cgi/access/logout">Cerrar sesión</a></nav></div></header>
 <main id="principal" class="contenedor app-main">${cuerpo}</main>
 </body>
 </html>
