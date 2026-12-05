@@ -38,6 +38,14 @@ const rows: Row[] = [
   ["Torre Nervo", 1400000, "Departamento", "Venta", { precioAnterior: 1420000, descripcion: "Un departamento disponible. Pasa crédito Infonavit total y crédito bancario.", nota: "Registro separado de «Torre Nervo 133» hasta confirmar si son unidades distintas." }],
 ];
 
+// Imágenes de relleno (stock libre, Unsplash). NO son del inmueble: se muestran con la leyenda
+// «Imagen ilustrativa» y se reemplazan al registrar fotos originales en `fotos`.
+const I = (...n: number[]) => n.map((x) => `/ilustrativas/${String(x).padStart(2, "0")}.jpg`);
+const pool: Record<string, string[]> = {
+  Casa: I(1, 3, 4, 5, 12, 11, 2, 6, 7), Departamento: I(8, 7, 6, 3, 5), Terreno: I(9), Comercial: I(10), "Por clasificar": I(11, 12, 4, 1, 5),
+};
+const relleno = (tipo: string, i: number) => { const a = pool[tipo]; return a.map((_, k) => a[(k + i) % a.length]).slice(0, 5); };
+
 export const propiedades: Propiedad[] = rows.map(([nombre, precio, tipo, op = "Venta", x = {}], i) => ({
   id: `JS-${String(i + 1).padStart(3, "0")}`,
   slug: slugify(nombre),
@@ -58,6 +66,6 @@ export const propiedades: Propiedad[] = rows.map(([nombre, precio, tipo, op = "V
     ...(x.caracteristicas?.length ? [] : ["Características (m², recámaras, baños)"]),
     ...(x.pendientes ?? []),
   ],
-}));
+})).map((p, i) => (p.fotos.length ? p : { ...p, fotos: relleno(p.tipo, i), ilustrativa: true }));
 
 export const bySlug = (s: string) => propiedades.find((p) => p.slug === s);

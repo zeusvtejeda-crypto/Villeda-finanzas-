@@ -12,7 +12,8 @@ export interface Propiedad {
   ubicacion: string | null; // null = pendiente
   descripcion?: string;
   caracteristicas: string[];
-  fotos: string[]; // rutas en /public/propiedades/<slug>/
+  fotos: string[]; // rutas en /public/propiedades/<slug>/ (originales)
+  ilustrativa?: boolean; // true = imágenes de relleno, NO son del inmueble
   disponibilidad: "Disponible" | "Apartada" | "Vendida" | "Rentada";
   destacada?: boolean;
   inversion?: boolean;
