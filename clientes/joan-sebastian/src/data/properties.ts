@@ -46,7 +46,7 @@ const pool: Record<string, string[]> = {
 };
 const relleno = (tipo: string, i: number) => { const a = pool[tipo]; return a.map((_, k) => a[(k + i) % a.length]).slice(0, 5); };
 
-export const propiedades: Propiedad[] = rows.map(([nombre, precio, tipo, op = "Venta", x = {}], i) => ({
+export const propiedades: Propiedad[] = rows.map(([nombre, precio, tipo, op = "Venta", x = {}], i): Propiedad => ({
   id: `JS-${String(i + 1).padStart(3, "0")}`,
   slug: slugify(nombre),
   nombre,
@@ -58,7 +58,7 @@ export const propiedades: Propiedad[] = rows.map(([nombre, precio, tipo, op = "V
   ubicacion: null,
   caracteristicas: [],
   fotos: [],
-  disponibilidad: "Disponible",
+  disponibilidad: "Disponible" as const,
   ...x,
   pendientes: [
     ...(x.ubicacion ? [] : ["Ubicación exacta"]),
