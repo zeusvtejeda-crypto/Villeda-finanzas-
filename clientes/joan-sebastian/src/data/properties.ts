@@ -53,7 +53,7 @@ export const propiedades: Propiedad[] = rows.map(([nombre, precio, tipo, op = "V
   tipo,
   operacion: op,
   precio,
-  periodo: op === "Renta" ? "mes" : undefined,
+  periodo: op === "Renta" ? ("mes" as const) : undefined,
   precioAnterior: null,
   ubicacion: null,
   caracteristicas: [],
