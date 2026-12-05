@@ -2,15 +2,17 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useNavHidden } from "./Motion";
 import { Heart, Menu, X, MessageCircle, GitCompareArrows } from "lucide-react";
 import { site, waLink } from "@/lib/site";
 import { useCompare, useFavs } from "@/lib/store";
 const links = [["Propiedades", "/propiedades"], ["Inversión", "/#inversion"], ["Asesoría", "/#asesoria"], ["Créditos", "/#creditos"], ["Nosotros", "/#nosotros"], ["Contacto", "/#contacto"]];
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const hidden = useNavHidden() && !open;
   const [f] = useFavs(); const [c] = useCompare();
   return (
-    <header className="fixed inset-x-0 top-3 z-50 px-3 md:top-5 md:px-6">
+    <motion.header className="fixed inset-x-0 top-3 z-50 px-3 md:top-5 md:px-6" initial={{ y: -90, opacity: 0 }} animate={{ y: hidden ? -110 : 0, opacity: 1 }} transition={{ duration: 0.6, delay: hidden ? 0 : 0.1, ease: [0.22, 1, 0.36, 1] }}>
       <nav className="glass mx-auto flex max-w-7xl items-center justify-between rounded-full px-5 py-2.5 md:px-7" aria-label="Principal">
         <Link href="/" className="font-serif text-lg leading-none md:text-xl" onClick={() => setOpen(false)}>Joan Sebastián<span className="ml-2 hidden text-[10px] uppercase tracking-[0.22em] text-stone sm:inline">Bienes Raíces</span></Link>
         <ul className="hidden items-center gap-7 text-sm lg:flex">{links.map(([l, h]) => <li key={l}><Link href={h} className="transition hover:text-stone">{l}</Link></li>)}</ul>
@@ -29,6 +31,6 @@ export default function Nav() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

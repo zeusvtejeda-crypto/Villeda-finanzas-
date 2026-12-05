@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { Providers, Intro, ScrollProgress } from "@/components/Motion";
 import { site } from "@/lib/site";
 export const viewport: Viewport = { themeColor: "#0b0b0c" };
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es-MX"><body>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <Nav /><main>{children}</main><Footer />
+      <Providers><Intro /><ScrollProgress /><Nav /><main>{children}</main><Footer /></Providers>
     </body></html>
   );
 }

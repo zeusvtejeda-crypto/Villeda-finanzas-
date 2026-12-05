@@ -14,3 +14,7 @@ body{@apply bg-ivory text-obsidian font-sans antialiased}
 .field{@apply w-full rounded-xl border border-obsidian/15 bg-white/60 px-4 py-3 text-sm outline-none transition focus:border-champagne focus:bg-white}
 .label{@apply mb-1.5 block text-xs uppercase tracking-widest text-stone}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.btn-dark{position:relative;overflow:hidden}
+.btn-dark::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-120%)}
+.btn-dark:hover::after{transform:translateX(120%);transition:transform .9s ease}
+.glass{transition:box-shadow .4s}

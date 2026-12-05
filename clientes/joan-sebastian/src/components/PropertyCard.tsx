@@ -6,7 +6,7 @@ import PropertyMedia from "./PropertyMedia";
 import { CompareButton, FavButton } from "./Actions";
 export default function PropertyCard({ p, tall }: { p: Propiedad; tall?: boolean }) {
   return (
-    <article className="group">
+    <article className="group transition duration-500 hover:-translate-y-1">
       <Link href={`/propiedades/${p.slug}`} className="block">
         <div className={`relative overflow-hidden rounded-[1.25rem] ${tall ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
           <div className="absolute inset-0 transition duration-[1200ms] ease-out group-hover:scale-[1.04]"><PropertyMedia p={p} /></div>

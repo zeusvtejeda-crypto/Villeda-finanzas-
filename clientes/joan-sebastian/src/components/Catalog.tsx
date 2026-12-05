@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { propiedades } from "@/data/properties";
 import { tipos } from "@/lib/const";
 import PropertyCard from "./PropertyCard";
@@ -50,7 +51,7 @@ export default function Catalog() {
         </div>
       </div>
       <p className="mb-8 flex items-center gap-2 text-sm text-stone" aria-live="polite"><SlidersHorizontal size={14} />{list.length} {list.length === 1 ? "propiedad" : "propiedades"}</p>
-      {list.length ? <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">{list.map((p) => <PropertyCard key={p.id} p={p} />)}</div>
+      {list.length ? <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3"><AnimatePresence mode="popLayout">{list.map((p, i) => <motion.div key={p.id} layout initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.6, delay: Math.min(i, 8) * 0.05, ease: [0.22, 1, 0.36, 1] }}><PropertyCard p={p} /></motion.div>)}</AnimatePresence></div>
         : <p className="py-20 text-center font-serif text-2xl text-stone">Sin resultados. Ajusta los filtros o escribe a Joan para búsquedas a medida.</p>}
     </>
   );
