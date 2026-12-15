@@ -1,11 +1,11 @@
 {
-  "titulo_seo": "VILLEDA INC — Sitios web, sistemas y asistentes con IA",
-  "descripcion_seo": "Diseñamos sitios web, catálogos, sistemas a la medida y asistentes con inteligencia artificial para negocios en México.",
-  "hero_etiqueta": "Estudio digital",
-  "hero_titulo": "Tecnología que trabaja para tu negocio",
-  "hero_subtitulo": "Sitios web, catálogos, sistemas empresariales y asistentes con IA para negocios de México, con atención directa de principio a fin.",
-  "cta_principal": "Cotiza tu proyecto",
-  "cta_secundario": "Ver portafolio",
+  "titulo_seo": "VILLEDA Inc | Marketing Digital, Desarrollo Web y Automatización",
+  "descripcion_seo": "Impulsa tu empresa con VILLEDA Inc. Desarrollo web, marketing digital, branding, inteligencia artificial y automatización empresarial en Tepic y México.",
+  "hero_etiqueta": "Digital Business Solutions",
+  "hero_titulo": "¿Tu negocio tiene el potencial de crecer, pero no sabes cómo dar el siguiente paso?",
+  "hero_subtitulo": "Transformamos negocios mediante tecnología, marketing, diseño y automatización.",
+  "cta_principal": "Quiero hacer crecer mi negocio",
+  "cta_secundario": "Explorar proyectos",
   "metodo_titulo": "Cómo trabajamos",
   "metodo": [
     {
@@ -25,6 +25,6 @@
       "texto": "Seguimos mejorando con base en resultados reales."
     }
   ],
-  "cierre_titulo": "¿Tienes un proyecto en mente?",
+  "cierre_titulo": "No necesitas más herramientas. Necesitas una estrategia que realmente funcione.",
   "cierre_texto": "Cuéntanos qué necesitas y te respondemos con una propuesta clara."
 }

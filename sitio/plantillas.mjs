@@ -167,6 +167,20 @@ const FAQ = [
 const faqLd = (s) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 const faqHtml = () => `<section class="seccion" id="preguntas"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Preguntas frecuentes</p><h2>Lo que nos preguntan antes de empezar</h2></div><div class="faq">${FAQ.map(([q, a]) => `<details class="revelar"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>`;
 
+const PROBLEMAS = [
+  ['No consigo suficientes clientes', 'Sitio, catálogo y atención por WhatsApp para que más personas te encuentren y te escriban.', '/servicios/sitios-web'],
+  ['Mi negocio no tiene presencia digital profesional', 'Un sitio rápido, con tu marca y tu dominio, listo para aparecer en Google.', '/servicios/sitios-web'],
+  ['Pierdo tiempo realizando tareas manuales', 'Asistentes y automatizaciones que responden y dan seguimiento por ti.', '/servicios/asistentes-whatsapp'],
+  ['No tengo control de mis ventas', 'Sistemas a la medida para registrar ventas, clientes e inventario.', '/servicios/sistemas-a-la-medida'],
+  ['Mi publicidad no genera resultados', 'Revisamos tu embudo completo: anuncio, página y seguimiento al cliente.', '/contacto'],
+  ['Necesito modernizar mi empresa', 'Digitalizamos procesos con tecnología que tu equipo sí usa.', '/servicios'],
+];
+const PORQUE = [
+  ['Todo en un mismo equipo', 'Desarrollo, diseño, marketing y automatización coordinados, sin repartirte entre proveedores.'],
+  ['Trato directo', 'Hablas con quien construye tu proyecto, de principio a fin.'],
+  ['Soluciones a la medida', 'Cada proyecto parte de tu negocio, no de una plantilla genérica.'],
+  ['Pruébalo antes de contratar', 'En VILLEDA Lab hay demostraciones funcionales con datos simulados.'],
+];
 // ---------------------------------------------------------------- páginas públicas
 export function paginasPublicas(ctx) {
   const { sitio: s, inicio: ini, servicios, proyectos, clientes, demos } = ctx;
@@ -186,10 +200,10 @@ export function paginasPublicas(ctx) {
   <div class="hero-fondo" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="orbe o3"></span><span class="rejilla"></span></div>
   <div class="contenedor hero-grid">
     <div class="hero-in">
-      <p class="etiqueta">Estudio digital independiente — México</p>
-      <h1 data-palabras>Construimos el futuro digital de tu negocio.</h1>
-      <p class="sub">Construimos sitios web, sistemas a la medida y asistentes con inteligencia artificial que llevan tu negocio al futuro digital.</p>
-      <div class="acciones"><a class="btn btn-grande" href="/portafolio" data-magnetico>Explorar proyectos ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/contacto" data-magnetico>Comenzar un proyecto</a></div>
+      <p class="etiqueta">${esc(ini.hero_etiqueta)} — Tepic, México</p>
+      <h1 data-palabras>${esc(ini.hero_titulo)}</h1>
+      <p class="sub">${esc(ini.hero_subtitulo)}</p>
+      <div class="acciones"><a class="btn btn-grande" href="/contacto" data-magnetico>${esc(ini.cta_principal)} ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/portafolio" data-magnetico>${esc(ini.cta_secundario)}</a></div>
     </div>
     <div class="dispositivos" aria-hidden="true" data-paralaje>
       <div class="laptop"><div class="pantalla"><img src="/medios/os-escritorio.webp" alt="Panel de VILLEDA SAI en computadora: ingresos, gastos y utilidad" width="1200" height="750" fetchpriority="high"></div></div>
@@ -206,12 +220,21 @@ ${proyectos.length ? `<div class="marquesina" aria-hidden="true"><div class="mar
   <li class="revelar"><strong>24/7</strong><span>Asistentes que atienden por ti</span></li>
   <li class="revelar"><strong>1:1</strong><span>Trato directo con quien construye</span></li>
 </ul></div></section>
+<section class="seccion" id="problemas"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Problemas</p><h2>¿Qué problemas solucionamos?</h2></div><div class="rejilla-tarjetas">${PROBLEMAS.map(([t, d, h]) => `<a class="tarjeta revelar" href="${h}"><h3>${esc(t)}</h3><p>${esc(d)}</p></a>`).join('')}</div></div></section>
 ${destacados.length ? `<section class="seccion" id="trabajo"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">${anioRango(proyectos)}</p><h2 class="titulo-mascara">Proyectos seleccionados.</h2><a class="ver-todo" href="/portafolio">Ver los ${proyectos.length} proyectos ${icono('flecha', 'icono-in')}</a></div><div class="bento">${destacados.map((x, i) => tarjetaProyecto(ctx, x, i)).join('')}</div><ul class="nube revelar" aria-label="Todos los proyectos">${proyectos.map((x) => `<li><a href="/portafolio/${x.slug}">${esc(x.titulo)}</a></li>`).join('')}</ul></div></section>` : ''}
 ${servicios.length ? `<section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Servicios</p><h2>Lo que hacemos</h2></div><div class="rejilla-tarjetas">${servicios.map((x) => tarjetaServicio(ctx, x)).join('')}</div></div></section>` : ''}
 <section class="escenas" data-escenas aria-label="Cómo trabajamos"><div class="escenas-pin"><img class="escenas-logo" src="/estaticos/logo-v.webp" alt="Logotipo de VILLEDA" width="640" height="530" loading="lazy"><div class="escenas-txt"><p class="etiqueta">Escena <span data-esc-n>01</span> / 04</p><div class="escenas-lista"><article class="escena activa"><p class="escena-titulo">Estrategia.</p><p>Entendemos tu negocio antes de tocar una línea de código.</p></article><article class="escena"><p class="escena-titulo">Diseño.</p><p>Una identidad clara que se ve bien en el celular de tu cliente.</p></article><article class="escena"><p class="escena-titulo">Tecnología.</p><p>Sitios, catálogos y sistemas rápidos, hechos a la medida.</p></article><article class="escena"><p class="escena-titulo">Inteligencia artificial.</p><p>Asistentes que atienden por WhatsApp mientras tú trabajas.</p></article></div></div></div><div class="escenas-pasos" aria-hidden="true"><span></span><span></span><span></span><span></span></div></section>
 <section class="seccion"><div class="contenedor lab-teaser revelar"><div><p class="etiqueta">VILLEDA Lab</p><h2>Pruébalo antes de contratarlo.</h2><p class="sub">Demos funcionales con datos ficticios: gestión de ingresos y ventas, citas y atención automatizada.</p><a class="btn btn-grande" href="/lab" data-magnetico>Entrar al Lab ${icono('flecha', 'icono-in')}</a></div><ul class="lab-chips"><li>VILLEDA SAI</li><li>VILLEDA Booking</li><li>VILLEDA AI</li></ul></div></section>
 <section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Método</p><h2>${esc(ini.metodo_titulo)}</h2></div><ol class="pasos">${(ini.metodo || []).map((m, i) => `<li class="paso revelar"><span class="paso-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p></li>`).join('')}</ol></div></section>
 ${clientes.length ? `<section class="seccion"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Clientes</p><h2>Negocios que confían en nosotros</h2></div><ul class="logos">${clientes.map((cl) => `<li class="revelar"><a href="/clientes/${cl.slug}">${imgSrc(cl.logo) ? `<img src="${esc(cl.logo)}" alt="${esc(cl.nombre)}" loading="lazy" height="48">` : esc(cl.nombre)}</a></li>`).join('')}</ul></div></section>` : ''}
+<section class="seccion" id="por-que"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">¿Por qué VILLEDA?</p><h2>Tecnología, creatividad y estrategia en un mismo equipo</h2></div><ul class="rejilla-tarjetas">${PORQUE.map(([t, d]) => `<li class="tarjeta revelar"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ul></div></section>
+<section class="seccion seccion-alt" id="diagnostico"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Diagnóstico empresarial</p><h2>Cuéntanos de tu negocio y te proponemos el siguiente paso</h2></div><form class="formulario revelar" method="get" action="/contacto" aria-label="Diagnóstico empresarial">
+  <div class="campo"><label for="d-giro">Giro de tu negocio</label><input id="d-giro" name="giro" maxlength="80" autocomplete="off"></div>
+  <div class="campo"><label for="d-nec">¿Qué necesitas?</label><select id="d-nec" name="necesidad"><option value="">Selecciona una opción</option>${PROBLEMAS.map(([t]) => `<option>${esc(t)}</option>`).join('')}</select></div>
+  <div class="campo"><label for="d-pres">Presupuesto aproximado <span class="opc">(opcional)</span></label><input id="d-pres" name="presupuesto" maxlength="40" autocomplete="off"></div>
+  <div class="campo"><label for="d-obj">¿Qué quieres lograr?</label><textarea id="d-obj" name="objetivo" rows="3" maxlength="500"></textarea></div>
+  <button class="btn btn-grande" type="submit">Continuar con mi diagnóstico ${icono('flecha', 'icono-in')}</button>
+</form></div></section>
 ${faqHtml()}
 ${cierre(ctx)}` }) });
 

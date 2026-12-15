@@ -45,6 +45,8 @@
     var estado = form.querySelector('[data-form-estado]');
     var q = new URLSearchParams(location.search);
     if (q.get('servicio') && form.servicio) form.servicio.value = q.get('servicio');
+    var dx = ['giro', 'necesidad', 'presupuesto', 'objetivo'].filter(function (k) { return q.get(k); }).map(function (k) { return k.charAt(0).toUpperCase() + k.slice(1) + ': ' + q.get(k).slice(0, 500); });
+    if (dx.length && form.mensaje && !form.mensaje.value) form.mensaje.value = 'Diagnóstico empresarial\n' + dx.join('\n');
     if (q.get('error')) { estado.textContent = 'No pudimos enviar tu mensaje. Revisa los datos e inténtalo de nuevo.'; estado.className = 'form-estado error'; }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
