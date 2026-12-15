@@ -39,6 +39,16 @@
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('abierto')) btn.click(); });
   }
 
+  // Diagnóstico empresarial: reúne las respuestas en el campo "mensaje" que ya recibe /api/contacto
+  // (se registra antes que el envío para que el mensaje exista al validar y enviar).
+  var diag = d.querySelector('[data-diagnostico]');
+  if (diag) diag.addEventListener('submit', function () {
+    var val = function (n) { return (diag.elements[n] && diag.elements[n].value || '').trim(); };
+    var sel = diag.elements.servicio; var nec = sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : '';
+    diag.elements.mensaje.value = ['Diagnóstico empresarial', 'Giro: ' + val('giro'), 'Necesita: ' + nec,
+      'Presupuesto aproximado: ' + val('presupuesto'), 'Objetivo: ' + val('objetivo')].join('\n');
+  });
+
   // Formulario de contacto: validación accesible + envío sin recargar.
   var form = d.querySelector('[data-form-contacto]');
   if (form) {
