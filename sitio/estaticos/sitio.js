@@ -3,6 +3,8 @@
   'use strict';
   var d = document;
   d.documentElement.classList.add('js');
+  // Ejecuta fn a lo más una vez por cuadro con el último evento (evita trabajo de más al mover el cursor).
+  window.__raf = function (fn) { var ev = null, p = false; return function (e) { ev = e; if (!p) { p = true; requestAnimationFrame(function () { p = false; fn(ev); }); } }; };
 
   // Aparición escalonada al hacer scroll.
   var els = d.querySelectorAll('.revelar');
@@ -122,7 +124,7 @@
 
   // Luz que sigue el cursor y ligera inclinación en proyectos (sólo con ratón).
   if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
-    d.addEventListener('pointermove', function (ev) {
+    d.addEventListener('pointermove', window.__raf(function (ev) {
       var el = ev.target.closest && ev.target.closest('.tarjeta, .proyecto');
       if (!el) return;
       var r = el.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
@@ -130,7 +132,7 @@
       if (!quieto && el.classList.contains('proyecto')) {
         el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y / r.height) * 5).toFixed(2) + 'deg) rotateY(' + ((x / r.width - 0.5) * 6).toFixed(2) + 'deg) translateY(-6px)';
       }
-    }, { passive: true });
+    }), { passive: true });
     d.addEventListener('pointerout', function (ev) {
       var el = ev.target.closest && ev.target.closest('.proyecto');
       if (el && !el.contains(ev.relatedTarget)) el.style.transform = '';
@@ -173,7 +175,7 @@
     else {
       try { sessionStorage.setItem('v-intro', '1'); } catch (e) {}
       var quita = function () { intro.classList.add('oculto'); };
-      setTimeout(quita, 3000);
+      setTimeout(quita, 2100);
       ['keydown', 'wheel', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, quita, { once: true, passive: true }); });
       var sk = intro.querySelector('[data-intro-saltar]'); if (sk) sk.addEventListener('click', quita);
     }
@@ -187,7 +189,7 @@
     texto.forEach(function (w, i) {
       var o = d.createElement('span'), s = d.createElement('span');
       o.className = 'pal'; o.setAttribute('aria-hidden', 'true'); s.textContent = w;
-      s.style.animationDelay = (0.35 + i * 0.09 + (intro && !intro.classList.contains('oculto') ? 2.1 : 0)) + 's';
+      s.style.animationDelay = (0.35 + i * 0.09 + (intro && !intro.classList.contains('oculto') ? 1.6 : 0)) + 's';
       o.appendChild(s); h.appendChild(o); h.appendChild(d.createTextNode(' '));
     });
   });
@@ -195,10 +197,10 @@
   // Botones magnéticos.
   if (fino && !quieto) {
     d.querySelectorAll('[data-magnetico]').forEach(function (b) {
-      b.addEventListener('pointermove', function (e) {
+      b.addEventListener('pointermove', window.__raf(function (e) {
         var r = b.getBoundingClientRect();
         b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px)';
-      });
+      }));
       b.addEventListener('pointerleave', function () { b.style.transform = ''; });
     });
   }
@@ -223,10 +225,10 @@
   // Paralaje de dispositivos con el cursor.
   var par = d.querySelector('[data-paralaje]');
   if (par && fino && !quieto) {
-    d.addEventListener('pointermove', function (e) {
+    d.addEventListener('pointermove', window.__raf(function (e) {
       var x = (e.clientX / window.innerWidth - 0.5) * 2, y = (e.clientY / window.innerHeight - 0.5) * 2;
       par.style.transform = 'rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg)';
-    }, { passive: true });
+    }), { passive: true });
   }
 
   // Fondo que cambia de tono según el proyecto señalado.
@@ -252,7 +254,7 @@
   var hero = d.querySelector('.hero-in'), disp = d.querySelector('[data-paralaje]');
   var items = es ? es.querySelectorAll('.escena') : [], pasos = es ? es.querySelectorAll('.escenas-pasos span') : [];
   var logo = es && es.querySelector('.escenas-logo'), num = es && es.querySelector('[data-esc-n]');
-  var ocupado = false;
+  var ocupado = false, ultimo = -1;
   function tick() {
     ocupado = false;
     var y = window.scrollY, h = window.innerHeight;
@@ -263,11 +265,15 @@
     }
     if (es) {
       var r = es.getBoundingClientRect(), total = es.offsetHeight - h;
+      if (r.bottom < 0 || r.top > h) return;
       var p = Math.max(0, Math.min(0.999, -r.top / total));
       var k = Math.floor(p * items.length);
-      items.forEach(function (e, i) { e.classList.toggle('activa', i === k); });
-      pasos.forEach(function (e, i) { e.classList.toggle('on', i === k); });
-      if (num) num.textContent = '0' + (k + 1);
+      if (k !== ultimo) {
+        ultimo = k;
+        items.forEach(function (e, i) { e.classList.toggle('activa', i === k); });
+        pasos.forEach(function (e, i) { e.classList.toggle('on', i === k); });
+        if (num) num.textContent = '0' + (k + 1);
+      }
       if (logo) { logo.style.setProperty('--esc-z', (0.9 + p * 0.5).toFixed(3)); logo.style.setProperty('--esc-r', (p * 12 - 6).toFixed(1) + 'deg'); }
     }
   }
