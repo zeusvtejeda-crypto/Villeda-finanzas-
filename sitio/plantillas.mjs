@@ -94,7 +94,7 @@ ${ctx.preview ? '<div class="franja-preview" role="status">Vista previa con borr
   <div class="contenedor cabecera-in">
     <a class="marca" href="/" aria-label="${esc(s.nombre)}, inicio"><img class="marca-logo" src="/estaticos/logo-sm.webp" alt="Logotipo de VILLEDA" width="34" height="28"><span>${esc(s.nombre_corto)}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn><span></span><span></span><span class="sr">Menú</span></button>
-    <nav id="menu" class="menu" aria-label="Principal"><span class="menu-ind" aria-hidden="true"></span>${navegacion(ctx, ruta)}<a class="btn btn-chico" href="/contacto" data-magnetico>Hablemos</a></nav>
+    <nav id="menu" class="menu" aria-label="Principal"><span class="menu-ind" aria-hidden="true"></span>${navegacion(ctx, ruta)}<a class="nav-wa" href="https://wa.me/message/TKEU76OKQSUJI1" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-chico" href="/contacto" data-magnetico>Hablemos</a></nav>
   </div>
 </header>
 ${migasHtml}
@@ -137,6 +137,7 @@ function organizacion(s) {
   const sameAs = Object.values(s.redes || {}).filter((u) => urlSegura(u));
   const o = { '@context': 'https://schema.org', '@type': 'Organization', '@id': s.url + '/#organizacion', name: s.nombre, url: s.url + '/', logo: s.url + '/estaticos/logo-512.png', description: s.descripcion };
   if (sameAs.length) o.sameAs = sameAs;
+  o.areaServed = { '@type': 'Country', name: 'México' };
   if (real(s.contacto?.email)) o.email = s.contacto.email;
   if (real(s.contacto?.telefono)) o.telephone = s.contacto.telefono;
   if (real(s.ciudad)) o.address = { '@type': 'PostalAddress', addressLocality: s.ciudad, ...(real(s.estado_region) ? { addressRegion: s.estado_region } : {}), addressCountry: s.pais };
@@ -153,6 +154,19 @@ const tarjetaProyecto = (ctx, p, i = 0) => `<a class="proyecto revelar${i === 0 
 
 const anioRango = (ps) => { const a = ps.map((x) => x.anio).filter(Boolean); return a.length ? (Math.min(...a) === Math.max(...a) ? String(a[0]) : `${Math.min(...a)} — ${Math.max(...a)}`) : 'Proyectos'; };
 
+
+// Preguntas frecuentes (sin cifras ni plazos inventados)
+const FAQ = [
+  ['¿Qué servicios ofrece VILLEDA INC?', 'Diseñamos y desarrollamos sitios web, catálogos digitales, asistentes de WhatsApp, recepcionista de voz con inteligencia artificial y sistemas a la medida para negocios en México.'],
+  ['¿Trabajan con negocios fuera de Tepic?', 'Sí. Estamos en Tepic, Nayarit, y atendemos negocios de todo México, por videollamada, WhatsApp o en persona.'],
+  ['¿Cuánto cuesta un sitio web o un asistente?', 'Depende de lo que tu negocio necesite. Cuéntanos tu caso por WhatsApp y te enviamos una propuesta clara, con precio y alcance antes de empezar.'],
+  ['¿Cuánto tardan en entregar un proyecto?', 'El tiempo depende del alcance. Al cotizar te damos un calendario con fechas de entrega por etapa.'],
+  ['¿Qué pasa con el dominio, el hosting y el mantenimiento?', 'Podemos encargarnos del dominio, el hosting y el mantenimiento, o entregarte todo para que lo administres tú. Lo acordamos en la propuesta.'],
+  ['¿Puedo probar una solución antes de contratarla?', 'Sí. En VILLEDA Lab hay demostraciones con datos simulados para que veas cómo funciona.'],
+];
+const faqLd = (s) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const faqHtml = () => `<section class="seccion" id="preguntas"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Preguntas frecuentes</p><h2>Lo que nos preguntan antes de empezar</h2></div><div class="faq">${FAQ.map(([q, a]) => `<details class="revelar"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>`;
+
 // ---------------------------------------------------------------- páginas públicas
 export function paginasPublicas(ctx) {
   const { sitio: s, inicio: ini, servicios, proyectos, clientes, demos } = ctx;
@@ -166,7 +180,7 @@ export function paginasPublicas(ctx) {
   // Inicio
   add({ ruta: '/', indexable: true, fuente: ini, html: layout(ctx, {
     ruta: '/', titulo: ini.titulo_seo, descripcion: ini.descripcion_seo,
-    ld: [organizacion(s), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': s.url + '/#sitio', name: s.nombre, url: s.url + '/', inLanguage: s.idioma, publisher: { '@id': s.url + '/#organizacion' } }],
+    ld: [organizacion(s), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': s.url + '/#sitio', name: s.nombre, url: s.url + '/', inLanguage: s.idioma, publisher: { '@id': s.url + '/#organizacion' } }, faqLd(s)],
     cuerpo: `
 <section class="hero">
   <div class="hero-fondo" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="orbe o3"></span><span class="rejilla"></span></div>
@@ -198,6 +212,7 @@ ${servicios.length ? `<section class="seccion seccion-alt"><div class="contenedo
 <section class="seccion"><div class="contenedor lab-teaser revelar"><div><p class="etiqueta">VILLEDA Lab</p><h2>Pruébalo antes de contratarlo.</h2><p class="sub">Demos funcionales con datos ficticios: gestión de ingresos y ventas, citas y atención automatizada.</p><a class="btn btn-grande" href="/lab" data-magnetico>Entrar al Lab ${icono('flecha', 'icono-in')}</a></div><ul class="lab-chips"><li>VILLEDA SAI</li><li>VILLEDA Booking</li><li>VILLEDA AI</li></ul></div></section>
 <section class="seccion seccion-alt"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Método</p><h2>${esc(ini.metodo_titulo)}</h2></div><ol class="pasos">${(ini.metodo || []).map((m, i) => `<li class="paso revelar"><span class="paso-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p></li>`).join('')}</ol></div></section>
 ${clientes.length ? `<section class="seccion"><div class="contenedor"><div class="seccion-cab revelar"><p class="etiqueta">Clientes</p><h2>Negocios que confían en nosotros</h2></div><ul class="logos">${clientes.map((cl) => `<li class="revelar"><a href="/clientes/${cl.slug}">${imgSrc(cl.logo) ? `<img src="${esc(cl.logo)}" alt="${esc(cl.nombre)}" loading="lazy" height="48">` : esc(cl.nombre)}</a></li>`).join('')}</ul></div></section>` : ''}
+${faqHtml()}
 ${cierre(ctx)}` }) });
 
   // Nosotros
