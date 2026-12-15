@@ -175,7 +175,7 @@
     else {
       try { sessionStorage.setItem('v-intro', '1'); } catch (e) {}
       var quita = function () { intro.classList.add('oculto'); };
-      setTimeout(quita, 2100);
+      setTimeout(quita, 3000);
       ['keydown', 'wheel', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, quita, { once: true, passive: true }); });
       var sk = intro.querySelector('[data-intro-saltar]'); if (sk) sk.addEventListener('click', quita);
     }
@@ -189,7 +189,7 @@
     texto.forEach(function (w, i) {
       var o = d.createElement('span'), s = d.createElement('span');
       o.className = 'pal'; o.setAttribute('aria-hidden', 'true'); s.textContent = w;
-      s.style.animationDelay = (0.35 + i * 0.09 + (intro && !intro.classList.contains('oculto') ? 1.6 : 0)) + 's';
+      s.style.animationDelay = (0.35 + i * 0.09 + (intro && !intro.classList.contains('oculto') ? 2.1 : 0)) + 's';
       o.appendChild(s); h.appendChild(o); h.appendChild(d.createTextNode(' '));
     });
   });

@@ -653,9 +653,11 @@ body{animation:none}
 .pub .cabecera{backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%)}
 @media (max-width:900px){.pub .cabecera{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,250,240,.94)}}
 .dispositivos{transition:none}
-/* Intro ligera: el logo aparece y la capa se desvanece (sin máscara ni escala gigante) */
-.intro{animation:intro-sal .5s ease 1.5s forwards}
-.intro-velo{-webkit-mask:none;mask:none;animation:none}
-.intro-logo{filter:none;animation:intro-aparece .8s var(--trans) both}
-@keyframes intro-aparece{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+/* Intro: el logo se abre y la cámara entra por él (como antes), pero animando sólo transform/opacity en la GPU:
+   el velo con el hueco del logo (máscara fija) crece con scale() en lugar de animar mask-size, y sin filtros. */
+.intro{animation:intro-sal .4s ease 2.5s forwards}
 @keyframes intro-sal{to{opacity:0;visibility:hidden}}
+.intro-velo{transform-origin:50% 50%;will-change:transform;animation:intro-abre 1.7s cubic-bezier(.7,0,.25,1) 1.15s forwards}
+.intro-logo{filter:none;will-change:transform,opacity;animation:intro-aparece 1s var(--trans) both,intro-entra 1.7s cubic-bezier(.7,0,.25,1) 1.15s forwards}
+@keyframes intro-aparece{from{opacity:0;transform:scale(.82)}}
+@keyframes intro-abre{to{transform:scale(42)}}
