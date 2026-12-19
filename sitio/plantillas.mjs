@@ -243,15 +243,10 @@ export function paginasPublicas(ctx) {
       <div class="acciones"><a class="btn btn-grande" href="#diagnostico" data-magnetico>${esc(ini.cta_principal)} ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/portafolio" data-magnetico>${esc(ini.cta_secundario)}</a></div>
       <ul class="hero-chips" aria-label="Áreas"><li>Crecimiento</li><li>Tecnología</li><li>Automatización</li></ul>
     </div>
-    <div class="dispositivos" aria-hidden="true" data-paralaje>
-      <div class="laptop"><div class="pantalla"><img src="/medios/os-escritorio.webp" alt="Panel de VILLEDA SAI en computadora: ingresos, gastos y utilidad" width="1200" height="750" fetchpriority="high"></div></div>
-      <div class="telefono"><div class="pantalla"><img src="/medios/os-movil.webp" alt="VILLEDA SAI en celular" width="390" height="844"></div></div>
-      <p class="pie-mock">VILLEDA SAI · Sistema administrativo central · captura real, datos de demostración</p>
-    </div>
   </div>
   <a class="indicador" href="#trabajo" aria-label="Ir a proyectos"><span></span></a>
 </section>
-${proyectos.length ? `<div class="marquesina" aria-hidden="true"><div class="marquesina-pista">${[0, 1].map(() => `<ul>${[...servicios.map((x) => x.titulo), ...proyectos.map((x) => x.titulo)].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}</div></div>` : ''}
+${proyectos.length ? `<div class="marquesina" aria-hidden="true"><div class="marquesina-pista">${[0, 1].map(() => `<ul>${[...servicios.map((x) => x.titulo), ...proyectos.filter((x) => x.slug !== 'villeda-sai').map((x) => x.titulo)].map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`).join('')}</div></div>` : ''}
 ${problemasHtml()}
 ${apoyoHtml()}
 ${porqueHtml()}
