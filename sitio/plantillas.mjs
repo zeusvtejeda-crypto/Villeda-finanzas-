@@ -412,7 +412,7 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /contacto/gracias
 
-Sitemap: ${s.url}/sitemap.xml
+# Rastreadores de entrenamiento de IA: bloqueados. Los de búsqueda (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot…) siguen permitidos.\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nSitemap: ${s.url}/sitemap.xml
 `;
 }
 
