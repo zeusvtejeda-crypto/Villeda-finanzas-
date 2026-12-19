@@ -225,8 +225,12 @@ export function paginasPublicas(ctx) {
   const add = (pg) => P.push(pg);
   const svPorSlug = Object.fromEntries(servicios.map((x) => [x.slug, x]));
   const clPorSlug = Object.fromEntries(clientes.map((x) => [x.slug, x]));
-  const destacados = proyectos.filter((p) => p.destacado).slice(0, 5);
-  const casos = proyectos.filter((p) => (p.resultados || []).length);
+    const casos = proyectos.filter((p) => (p.resultados || []).length);
+  // Sólo se muestran en cuadrícula los proyectos con imagen propia y enlace real; el resto queda como lista de texto.
+  const verificados = proyectos.filter((p) => imgSrc(p.imagen) && /^https?:\/\//i.test(p.url || ''));
+  const otros = proyectos.filter((p) => !verificados.includes(p));
+  const destacados = verificados.filter((p) => p.destacado).slice(0, 5);
+  const WA = 'https://wa.me/message/TKEU76OKQSUJI1';
 
   // Inicio
   add({ ruta: '/', indexable: true, fuente: ini, html: layout(ctx, {
@@ -234,15 +238,16 @@ export function paginasPublicas(ctx) {
     ld: [organizacion(s), { '@context': 'https://schema.org', '@type': 'WebSite', '@id': s.url + '/#sitio', name: s.nombre, url: s.url + '/', inLanguage: s.idioma, publisher: { '@id': s.url + '/#organizacion' } }, faqLd(s)],
     cuerpo: `
 <section class="hero">
-  <div class="hero-fondo" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="orbe o3"></span><span class="rejilla"></span></div>
+  <div class="hero-fondo" aria-hidden="true"><span class="orbe o1"></span><span class="orbe o2"></span><span class="rejilla"></span></div>
   <div class="contenedor hero-grid">
     <div class="hero-in">
       <p class="etiqueta">${esc(ini.hero_etiqueta)} — Tepic, México</p>
       <h1 data-palabras>${esc(ini.hero_titulo)}</h1>
       <p class="sub">${esc(ini.hero_subtitulo)}</p>
-      <div class="acciones"><a class="btn btn-grande" href="#diagnostico" data-magnetico>${esc(ini.cta_principal)} ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/portafolio" data-magnetico>${esc(ini.cta_secundario)}</a></div>
-      <ul class="hero-chips" aria-label="Áreas"><li>Crecimiento</li><li>Tecnología</li><li>Automatización</li></ul>
+      <div class="acciones"><a class="btn btn-grande btn-wa" href="${WA}" target="_blank" rel="noopener" data-magnetico>${esc(ini.cta_principal)} ${icono('flecha', 'icono-in')}</a><a class="btn btn-fantasma btn-grande" href="/portafolio" data-magnetico>${esc(ini.cta_secundario)}</a></div>
+      <p class="hero-nota"><a href="#diagnostico">¿Prefieres un diagnóstico por escrito? Llénalo aquí</a></p>
     </div>
+    ${verificados.length ? `<div class="hero-vis" aria-label="Proyectos reales">${verificados.slice(0, 3).map((p, i) => `<a class="hv hv-${i + 1}" href="/portafolio/${p.slug}"><img src="${esc(p.imagen)}" alt="${esc(p.titulo)}" width="1920" height="1200" ${i ? 'loading="lazy" ' : 'fetchpriority="high" '}><span>${esc(p.titulo)}</span></a>`).join('')}</div>` : ''}
   </div>
   <a class="indicador" href="#trabajo" aria-label="Ir a proyectos"><span></span></a>
 </section>
@@ -287,7 +292,7 @@ ${cierre(ctx)}` }) });
 
   // Portafolio
   add({ ruta: '/portafolio', indexable: proyectos.length > 0, html: layout(ctx, { ruta: '/portafolio', titulo: `Portafolio — ${s.nombre}`, descripcion: `Proyectos realizados por ${s.nombre}: sitios web, catálogos, sistemas y asistentes con IA.`, migas: [['Portafolio', '/portafolio']], noindex: !proyectos.length,
-    cuerpo: `${encabezado('Portafolio', 'Lo que hemos construido: sistemas, asistentes, sitios y herramientas para negocios.', 'Trabajo')}<section class="seccion"><div class="contenedor">${proyectos.length ? `<div class="filtros revelar" role="group" aria-label="Filtrar por categoría"><button type="button" class="filtro activo" data-filtro="">Todos <b>${proyectos.length}</b></button>${[...new Set(proyectos.map((x) => x.categoria).filter(Boolean))].map((c) => `<button type="button" class="filtro" data-filtro="${esc(c)}">${esc(c)} <b>${proyectos.filter((x) => x.categoria === c).length}</b></button>`).join('')}</div><div class="rejilla-proyectos" data-rejilla-filtro>${proyectos.map((p, i) => tarjetaProyecto(ctx, p, -1 - i)).join('')}</div>` : vacio('Muy pronto publicaremos aquí nuestros proyectos.')}</div></section>${cierre(ctx)}` }) });
+    cuerpo: `${encabezado('Portafolio', 'Lo que hemos construido: sistemas, asistentes, sitios y herramientas para negocios.', 'Trabajo')}<section class="seccion"><div class="contenedor">${verificados.length ? `<div class="filtros revelar" role="group" aria-label="Filtrar por categoría"><button type="button" class="filtro activo" data-filtro="">Todos <b>${verificados.length}</b></button>${[...new Set(verificados.map((x) => x.categoria).filter(Boolean))].map((c) => `<button type="button" class="filtro" data-filtro="${esc(c)}">${esc(c)} <b>${verificados.filter((x) => x.categoria === c).length}</b></button>`).join('')}</div><div class="rejilla-proyectos" data-rejilla-filtro>${verificados.map((p, i) => tarjetaProyecto(ctx, p, -1 - i)).join('')}</div>` : vacio('Muy pronto publicaremos aquí nuestros proyectos.')}${otros.length ? `<details class="otros-trabajos revelar"><summary>Más trabajos y conceptos (${otros.length})</summary><ul>${otros.map((p) => `<li><a href="/portafolio/${p.slug}">${esc(p.titulo)}</a> <span>${esc(p.categoria || '')}${p.etapa === 'demo' || p.etapa === 'concepto' ? ' · ' + ETAPAS[p.etapa] : ''}</span></li>`).join('')}</ul></details>` : ''}</div></section>${cierre(ctx)}` }) });
   for (const p of proyectos) {
     const cl = clPorSlug[p.cliente];
     const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.titulo, description: p.resumen, creator: { '@id': s.url + '/#organizacion' }, url: `${s.url}/portafolio/${p.slug}` };

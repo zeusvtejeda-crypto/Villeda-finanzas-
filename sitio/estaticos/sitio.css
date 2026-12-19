@@ -661,3 +661,50 @@ body{animation:none}
 .intro-logo{filter:none;will-change:transform,opacity;animation:intro-aparece 1s var(--trans) both,intro-entra 1.7s cubic-bezier(.7,0,.25,1) 1.15s forwards}
 @keyframes intro-aparece{from{opacity:0;transform:scale(.82)}}
 @keyframes intro-abre{to{transform:scale(42)}}
+
+/* ═══ REDISEÑO 2026 · hero, portafolio y sistema global ═══ */
+.hero{min-height:min(92vh,880px);padding:72px 0 88px}
+.hero-grid{gap:56px}
+@media (min-width:981px){.hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}}
+@media (max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:0}}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.14;letter-spacing:-.03em;padding-bottom:.08em}
+.hero .sub{max-width:520px}
+.btn-wa{background:#1FA855;color:#fff;box-shadow:0 14px 34px -14px rgba(31,168,85,.7)}
+.btn-wa:hover{box-shadow:0 18px 40px -12px rgba(31,168,85,.8)}
+.menu .btn-wa{color:#fff}
+.hero-nota{margin:18px 0 0;font-size:.92rem}.hero-nota a{color:var(--texto-2)}
+.hero-vis{position:relative;aspect-ratio:1/.92;width:100%}
+.hv{position:absolute;display:block;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--borde);box-shadow:0 40px 80px -30px rgba(90,64,16,.45);transition:transform .6s var(--trans),box-shadow .6s var(--trans);text-decoration:none}
+.hv img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.hv span{display:block;padding:10px 14px;font-size:.82rem;font-weight:600;color:var(--texto);background:#fff}
+.hv-1{width:78%;top:0;right:0;z-index:2}
+.hv-2{width:60%;top:36%;left:0;z-index:3}
+.hv-3{width:52%;bottom:0;right:6%;z-index:1}
+.hv:hover{transform:translateY(-8px) scale(1.02);z-index:4;box-shadow:0 50px 90px -28px rgba(90,64,16,.55)}
+@media (max-width:980px){.hero{padding:48px 0 64px;min-height:0}.hero h1{max-width:none}.hero-vis{aspect-ratio:1/.8;margin-top:34px}}
+@media (max-width:520px){.hero-vis{aspect-ratio:1/.95}.hv span{display:none}.hv-1{width:88%}.hv-2{width:66%}.hv-3{width:58%}.acciones .btn{width:100%;justify-content:center}}
+
+h2{font-size:clamp(1.9rem,4.2vw,3.2rem);letter-spacing:-.03em;line-height:1.05}
+.seccion-cab{margin-bottom:clamp(32px,5vw,56px)}
+.etiqueta{display:inline-flex;align-items:center;gap:12px}
+.etiqueta::before{content:"";width:28px;height:1px;background:var(--oro-2)}
+.tarjeta{border-radius:6px;border-color:var(--borde);transition:background .35s var(--trans),color .35s,transform .35s var(--trans),border-color .35s}
+.tarjeta:hover{background:#15110A;color:#F6EEDC;border-color:#15110A;transform:translateY(-4px)}
+.tarjeta:hover p,.tarjeta:hover h3{color:inherit}.tarjeta:hover .icono{color:var(--oro-1)}
+.proyecto{border-radius:8px}
+.proyecto-grande{grid-column:span 2}@media(max-width:700px){.proyecto-grande{grid-column:auto}}
+.cifras-in li{border-radius:6px;background:#fff}
+.otros-trabajos{margin-top:48px;border-top:1px solid var(--borde);padding-top:20px}
+.otros-trabajos summary{cursor:pointer;font-weight:600;color:var(--texto-2);padding:8px 0}
+.otros-trabajos ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 28px}
+.otros-trabajos li{padding:10px 0;border-bottom:1px solid var(--borde)}
+.otros-trabajos li span{display:block;font-size:.85rem;color:var(--texto-3)}
+.pie{background:#15110A;color:#CBBFA6;border-top:0;padding:88px 0 30px}
+.pie h2,.pie .pie-titulo{color:var(--oro-1)}
+.pie nav a,.pie-lema,.pie-contacto a{color:#CBBFA6}.pie nav a:hover{color:#fff}
+.pie-legal{border-top-color:#2E2617;color:#8F8466}
+.pie .marca{color:#fff}
+.cabecera{background:rgba(255,255,255,.72)}
+@media (prefers-reduced-motion:reduce){.hv,.tarjeta{transition:none}}
+.encabezado{padding:clamp(40px,6vw,76px) 0 4px}
+.encabezado h1{font-size:clamp(2.2rem,5.4vw,4rem);letter-spacing:-.035em;margin-bottom:.35em}
