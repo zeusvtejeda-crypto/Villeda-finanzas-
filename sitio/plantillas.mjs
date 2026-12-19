@@ -416,6 +416,20 @@ Disallow: /contacto/gracias
 `;
 }
 
+
+// llms.txt (experimental): sólo datos públicos del sitio, sin cifras ni precios inventados.
+export function llmsTxt(ctx, rutas) {
+  const { sitio: s, servicios, proyectos, clientes } = ctx;
+  const url = (r) => s.url + r;
+  const ver = proyectos.filter((p) => /^\/|^https?:/i.test(p.imagen || '') && /^https?:\/\//i.test(p.url || ''));
+  const L = [`# ${s.nombre}`, '', `> ${s.descripcion}`, '', `Ubicación: ${s.ciudad}, ${s.estado_region}, México. Atiende negocios de todo México. Precios y tiempos se confirman por WhatsApp o en la propuesta.`, '',
+    '## Servicios', ...servicios.map((x) => `- [${x.titulo}](${url('/servicios/' + x.slug)}): ${x.resumen}`), '',
+    '## Proyectos', ...ver.map((p) => `- [${p.titulo}](${url('/portafolio/' + p.slug)}): ${p.resumen}`), '',
+    '## Clientes que autorizaron publicar su nombre', ...clientes.map((c) => `- [${c.nombre}](${url('/clientes/' + c.slug)})`), '',
+    '## Más', `- [Portafolio](${url('/portafolio')})`, `- [VILLEDA Lab (demos con datos ficticios)](${url('/lab')})`, `- [Nosotros](${url('/nosotros')})`, `- [Contacto](${url('/contacto')})`, ''];
+  return L.join('\n');
+}
+
 export function sitemapXml(s, rutas) {
   const hoy = new Date().toISOString().slice(0, 10);
   return `<?xml version="1.0" encoding="UTF-8"?>

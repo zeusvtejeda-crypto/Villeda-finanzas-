@@ -98,6 +98,7 @@ export function construir() {
 
   escribir('404.html', P.pagina404(ctx));
   escribir('robots.txt', P.robots(c.sitio, PREVIEW));
+  escribir('llms.txt', P.llmsTxt(c, sitemap));
   escribir('sitemap.xml', P.sitemapXml(c.sitio, sitemap));
   escribir('_headers', fs.readFileSync(path.join(RAIZ, 'sitio', 'cloudflare', '_headers'), 'utf8'));
   escribir('_redirects', fs.readFileSync(path.join(RAIZ, 'sitio', 'cloudflare', '_redirects'), 'utf8'));
