@@ -1,0 +1,33 @@
+{
+  "slug": "sitio-escuela-folklorica",
+  "estado": "publicado",
+  "autorizacion_publicacion": true,
+  "destacado": true,
+  "orden": 5,
+  "titulo": "Sitio web de la Escuela Especial Folklórica Tepic",
+  "cliente": "",
+  "servicios": [
+    "sitios-web"
+  ],
+  "categoria": "Sitio web",
+  "anio": 2026,
+  "url": "https://danzafolklorica.villeda.com.mx/",
+  "imagen": "/medios/folklorica-escritorio.webp",
+  "imagen_movil": "/medios/folklorica-movil.webp",
+  "resumen": "Sitio de la Escuela Especial Folklórica Tepic, A.C.: licenciatura en Danza Regional Mexicana, Curso de Verano 2027, catedráticos, galería, inscripciones y titulación.",
+  "reto": "Reunir en un solo lugar la oferta de la licenciatura y del Curso de Verano 2027, con la historia y la identidad cultural de la escuela.",
+  "solucion": "Sitio a la medida con diseño inspirado en el folclor mexicano, secciones de historia, galería, catedráticos, calendario, inscripción y titulación, con contacto directo por WhatsApp.",
+  "funcionalidades": [
+    "Diseño propio inspirado en el folclor mexicano",
+    "Historia, galería, catedráticos y calendario",
+    "Información de inscripción y requisitos de titulación",
+    "Preguntas frecuentes con respuestas claras",
+    "Contacto directo por WhatsApp"
+  ],
+  "resultados": [],
+  "titulo_seo": "",
+  "descripcion_seo": "",
+  "etapa": "publicado",
+  "tecnologias": [],
+  "contexto": ""
+}
