@@ -106,6 +106,8 @@ export function construir() {
 
   // Activos públicos y medios subidos desde el administrador.
   copiar(path.join(RAIZ, 'sitio', 'estaticos'), path.join(SALIDA, 'estaticos'));
+  // Presentaciones privadas por enlace (no indexadas, fuera del sitemap).
+  copiar(path.join(RAIZ, 'sitio', 'brite'), path.join(SALIDA, 'brite'));
   const medios = path.join(RAIZ, 'contenido', 'medios');
   if (fs.existsSync(medios)) copiar(medios, path.join(SALIDA, 'medios'));
 

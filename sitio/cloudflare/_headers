@@ -13,3 +13,6 @@
 
 /medios/*
   Cache-Control: public, max-age=86400
+
+/brite*
+  X-Robots-Tag: noindex, nofollow
