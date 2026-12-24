@@ -31,3 +31,8 @@ nav button{width:48px;padding:0}#c{min-width:56px;text-align:center;font-size:14
 #bar{position:fixed;top:0;left:0;right:0;z-index:4}#bar i{display:block;height:4px;width:100%;background:#A7822F;transform-origin:left;transition:transform .4s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .d a:not(.b){color:#E9CD8A}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr));width:min(1040px,100%)}
+.pk strong{display:block;font-size:clamp(32px,4vw,48px);color:#8A671F;line-height:1.1;margin-top:6px}.pk small{display:block;color:#6B5E4B;margin-bottom:8px}
+.pk span{border-top:1px solid #E0D5BF;padding:7px 0;margin:0}
+.pk.best{border:3px solid #D9B567;background:#FFF6DF}
+@media(max-width:700px){.g3{grid-template-columns:minmax(0,1fr);max-width:420px}}
