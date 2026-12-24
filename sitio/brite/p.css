@@ -36,3 +36,6 @@ nav button{width:48px;padding:0}#c{min-width:56px;text-align:center;font-size:14
 .pk span{border-top:1px solid #E0D5BF;padding:7px 0;margin:0}
 .pk.best{border:3px solid #D9B567;background:#FFF6DF}
 @media(max-width:700px){.g3{grid-template-columns:minmax(0,1fr);max-width:420px}}
+.pr{font-size:clamp(22px,3vw,32px);font-weight:700}
+.d .c b{font-size:clamp(15px,2vw,21px)}
+.s.on .c:nth-child(5){animation-delay:.4s!important}.s.on .c:nth-child(6){animation-delay:.5s!important}
