@@ -19,3 +19,6 @@
 
 /happysmiles*
   X-Robots-Tag: noindex, nofollow
+
+/winningsmiles*
+  X-Robots-Tag: noindex, nofollow

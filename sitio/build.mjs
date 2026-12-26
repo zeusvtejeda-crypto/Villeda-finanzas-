@@ -109,6 +109,7 @@ export function construir() {
   // Presentaciones privadas por enlace (no indexadas, fuera del sitemap).
   copiar(path.join(RAIZ, 'sitio', 'brite'), path.join(SALIDA, 'brite'));
   copiar(path.join(RAIZ, 'sitio', 'happysmiles'), path.join(SALIDA, 'happysmiles'));
+  copiar(path.join(RAIZ, 'sitio', 'winningsmiles'), path.join(SALIDA, 'winningsmiles'));
   const medios = path.join(RAIZ, 'contenido', 'medios');
   if (fs.existsSync(medios)) copiar(medios, path.join(SALIDA, 'medios'));
 
