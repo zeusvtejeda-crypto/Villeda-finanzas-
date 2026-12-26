@@ -1,0 +1,54 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EFE6D4;color:#2A2118;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.s{position:fixed;inset:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;align-items:center;text-align:center;gap:18px;padding:32px 20px 96px;background:#EFE6D4;opacity:0;visibility:hidden;transform:translateX(40px);transition:.45s}
+.s.on{opacity:1;visibility:visible;transform:none}
+.s>*{flex-shrink:0}
+.d{background:#0E0D0B;color:#F2EFE8}
+h1{font-size:clamp(40px,8vw,84px);line-height:1.05}
+h2{font-size:clamp(28px,4.6vw,52px);line-height:1.1;max-width:20em}
+.k{color:#8A671F;font-weight:700}.d .k{color:#E9CD8A}
+.l{font-size:clamp(18px,2.4vw,24px);max-width:30em;opacity:.8}
+.n{font-size:14px;opacity:.7}
+.logo{width:110px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(900px,100%)}
+.c{background:#FBF7EE;color:#2A2118;border-radius:18px;padding:18px;border-top:4px solid #A7822F}
+.c b{display:block;font-size:clamp(17px,2.4vw,24px)}.c span{display:block;color:#6B5E4B;font-size:15px;margin-top:4px}
+.s.on .c{animation:up .6s both}.c:nth-child(2){animation-delay:.1s!important}.c:nth-child(3){animation-delay:.2s!important}.c:nth-child(4){animation-delay:.3s!important}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.big{font-style:normal;color:#E9CD8A;font-size:1.8em}
+.im{display:flex;gap:14px;justify-content:center;width:100%}
+.im img{min-width:0;max-width:48%;max-height:60vh;object-fit:contain;border-radius:18px}
+.t img{max-width:100%;max-height:64vh}
+.f img{max-width:31%;width:260px}
+.car{display:grid;cursor:pointer}
+.car img{grid-area:1/1;width:min(440px,86vw,49vh);border-radius:18px;opacity:0;transition:.4s}
+.car img.on{opacity:1}
+.ph{width:min(250px,64vw);aspect-ratio:9/16;max-height:48vh;margin:0 auto 14px;background:#DC2626;border-radius:28px;border:6px solid #222;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;font-weight:800;font-size:24px}
+.ph i{position:absolute;bottom:8%;background:#000;color:#FACC15;font-style:normal;font-size:12px;padding:4px 10px;border-radius:6px}
+button,.b{font:inherit;cursor:pointer;border:0;border-radius:999px;background:#A7822F;color:#fff;font-weight:700;min-height:48px;padding:0 22px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#1A1814;color:#F2EFE8;padding:6px 8px;border-radius:999px;z-index:3}
+nav button{width:48px;padding:0}#c{min-width:56px;text-align:center;font-size:14px}
+#bar{position:fixed;top:0;left:0;right:0;z-index:4}#bar i{display:block;height:4px;width:100%;background:#A7822F;transform-origin:left;transition:transform .4s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.d a:not(.b){color:#E9CD8A}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr));width:min(1040px,100%)}
+.pk strong{display:block;font-size:clamp(32px,4vw,48px);color:#8A671F;line-height:1.1;margin-top:6px}.pk small{display:block;color:#6B5E4B;margin-bottom:8px}
+.pk span{border-top:1px solid #E0D5BF;padding:7px 0;margin:0}
+.pk.best{border:3px solid #D9B567;background:#FFF6DF}
+@media(max-width:700px){.g3{grid-template-columns:minmax(0,1fr);max-width:420px}}
+.pr{font-size:clamp(22px,3vw,32px);font-weight:700}
+.d .c b{font-size:clamp(15px,2vw,21px)}
+.s.on .c:nth-child(5){animation-delay:.4s!important}.s.on .c:nth-child(6){animation-delay:.5s!important}
+/* Urgencia: oscuro y apagado de fondo; el rojo solo marca lo que se quiere que elijan */
+body,.s{background:#0B0B0D;color:#F5F3EF}
+.d{background:#151518}
+.s.alerta{background:#C8102E;color:#fff}.alerta .k{color:#fff}
+.k,.d .k{color:#FF6B57}
+.c{background:#F5F3EF;color:#151518;border-top-color:#C8102E}.c span{color:#4A464F}
+.big{color:#FF6B57}
+.s.apagado .c{background:#26262B;color:#B9B6BF;border-top-color:#4A4A52}.apagado .k,.apagado .big{color:#B9B6BF}
+.s.destacado{background:#C8102E;color:#fff}.destacado .k,.destacado .big{color:#FFE14D}.destacado .c{border-top-color:#FFB000}
+.s.destacado .b,.b{background:#C8102E}.s.alerta .b{background:#fff;color:#C8102E}
+nav button{background:#C8102E}nav{background:#000}#bar i{background:#FFB000}
+.s a:not(.b){color:#FF8A7A}
+.s.alerta a:not(.b){color:#fff}
