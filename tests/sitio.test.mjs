@@ -43,7 +43,7 @@ for (const f of publicas) {
   ok(/<meta name="description" content="[^"]{20,}">/.test(h), `${f}: meta description`);
   ok(new RegExp('<link rel="canonical" href="' + UR).test(h), `${f}: canonical absoluto`);
   ok(/property="og:image" content="https:\/\//.test(h) && /name="twitter:card"/.test(h), `${f}: Open Graph y Twitter Card`);
-  ok(/<html lang="es-MX">/.test(h), `${f}: idioma es-MX`);
+  ok((f.startsWith('customer/') ? /<html lang="en">/ : /<html lang="es-MX">/).test(h), `${f}: idioma correcto`);
   ok(!/href="\/app/.test(h) && !/href="\/admin/.test(h), `${f}: no enlaza a zonas privadas`);
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     let v = null; try { v = JSON.parse(m[1]); } catch {}

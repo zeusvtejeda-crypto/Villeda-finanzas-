@@ -111,6 +111,8 @@ export function construir() {
   copiar(path.join(RAIZ, 'sitio', 'happysmiles'), path.join(SALIDA, 'happysmiles'));
   copiar(path.join(RAIZ, 'sitio', 'winningsmiles'), path.join(SALIDA, 'winningsmiles'));
   copiar(path.join(RAIZ, 'sitio', 'demos'), path.join(SALIDA, 'demos'));
+  copiar(path.join(RAIZ, 'sitio', 'customer'), path.join(SALIDA, 'customer'));
+  escribir('.well-known/security.txt', `Contact: mailto:${c.sitio.contacto?.email || c.sitio.email}\nExpires: 2027-12-01T00:00:00Z\nPreferred-Languages: es, en\n`);
   const medios = path.join(RAIZ, 'contenido', 'medios');
   if (fs.existsSync(medios)) copiar(medios, path.join(SALIDA, 'medios'));
 
