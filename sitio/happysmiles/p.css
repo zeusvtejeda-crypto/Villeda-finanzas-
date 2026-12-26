@@ -52,3 +52,22 @@ body,.s{background:#0B0B0D;color:#F5F3EF}
 nav button{background:#C8102E}nav{background:#000}#bar i{background:#FFB000}
 .s a:not(.b){color:#FF8A7A}
 .s.alerta a:not(.b){color:#fff}
+/* Animaciones */
+.s{transform:translateX(90px) scale(.92);filter:blur(8px);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.25,1),filter .6s,visibility .6s}
+.s.on{transform:none;filter:none}
+.s.on>.logo{animation:entra .8s both,flota 3.5s ease-in-out .8s infinite}
+.s.on>.k{animation:entra .6s .1s both}
+.s.on>h1,.s.on>h2{animation:entra .8s .2s both}
+.s.on>.l,.s.on>.pr,.s.on>.n{animation:entra .7s .4s both}
+.s.on .c{animation:pop .65s cubic-bezier(.2,1.4,.4,1) both;animation-delay:.45s}
+.s.on .c:nth-child(2){animation-delay:.6s!important}.s.on .c:nth-child(3){animation-delay:.75s!important}.s.on .c:nth-child(4){animation-delay:.9s!important}.s.on .c:nth-child(5){animation-delay:1.05s!important}.s.on .c:nth-child(6){animation-delay:1.2s!important}
+.big{display:inline-block}.s.on .big{animation:golpe .8s .35s cubic-bezier(.2,1.6,.4,1) both}
+.s.destacado.on .big{animation:golpe .8s .35s cubic-bezier(.2,1.6,.4,1) both,late 1.6s ease-in-out 1.3s infinite}
+.s.alerta.on,.s.destacado.on{background:linear-gradient(130deg,#C8102E,#8E0A20,#E0243F,#C8102E);background-size:300% 300%;animation:ola 7s ease infinite}
+@keyframes entra{from{opacity:0;transform:translateY(36px)}}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.7)}}
+@keyframes golpe{from{opacity:0;transform:scale(2.2)}}
+@keyframes late{50%{transform:scale(1.08)}}
+@keyframes flota{50%{transform:translateY(-10px)}}
+@keyframes ola{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.s,.s.on{transform:none;filter:none}}
