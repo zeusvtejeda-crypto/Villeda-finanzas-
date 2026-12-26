@@ -27,7 +27,7 @@ const U = sitio.url; const UR = U.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // ---------------------------------------------------------------- PRODUCCIÓN
 const prod = construir(false);
 const archivos = listar(prod);
-const publicas = archivos.filter((f) => f.endsWith('.html') && !f.startsWith('app') && !f.startsWith('admin'));
+const publicas = archivos.filter((f) => f.endsWith('.html') && !f.startsWith('app') && !f.startsWith('admin') && !f.startsWith('demos/'));
 
 // Rutas públicas obligatorias (anexo §4)
 for (const r of ['index', 'nosotros', 'servicios', 'portafolio', 'clientes', 'demo', 'resultados', 'contacto', 'aviso-de-privacidad', 'terminos', 'cookies', '404'])
@@ -101,7 +101,7 @@ const prev = construir(true);
 ok(fs.existsSync(path.join(prev, 'servicios/sitios-web.html')) && fs.existsSync(path.join(prev, 'portafolio/proyecto-ejemplo.html')), 'preview: incluye borradores');
 ok(/Borrador<\/span>/.test(html(prev, 'portafolio/proyecto-ejemplo.html')), 'preview: marca BORRADOR');
 ok(html(prev, 'robots.txt').trim() === 'User-agent: *\nDisallow: /', 'preview: robots bloquea todo');
-ok(listar(prev).filter((f) => f.endsWith('.html') && !f.startsWith('app') && !f.startsWith('admin')).every((f) => /noindex, nofollow/.test(html(prev, f))), 'preview: todas las páginas noindex');
+ok(listar(prev).filter((f) => f.endsWith('.html') && !f.startsWith('app') && !f.startsWith('admin') && !f.startsWith('demos/')).every((f) => /noindex, nofollow/.test(html(prev, f))), 'preview: todas las páginas noindex');
 const sv = html(prev, 'servicios/sitios-web.html');
 ok(/"@type":"Service"/.test(sv) && sv.includes(`"provider":{"@id":"${U}/#organizacion"}`), 'servicio: JSON-LD Service con proveedor');
 

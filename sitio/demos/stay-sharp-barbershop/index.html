@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stay Sharp Barbershop | Barbería en Redlands, CA</title>
+<meta name="description" content="Stay Sharp Barbershop, barbería en 108 8th St, Redlands, CA. Corte de cabello, fade / degradado, arreglo de barba y diseño de línea. Llama al (840) 255-7250. 4.4 ★ con 143 reseñas en Google." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#111111" />
+<meta name="format-detection" content="telephone=yes" />
+<link rel="canonical" href="https://demo-stay-sharp-barbershop.villeda.com.mx/" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111111'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23C77B3C' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23FAF7F2' stroke-opacity='.3' stroke-width='1'/%3E%3Ctext x='32' y='40.5' text-anchor='middle' font-family='Impact,Arial Narrow,sans-serif' font-size='24' letter-spacing='1' fill='%23FAF7F2'%3ESS%3C/text%3E%3C/svg%3E" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Stay Sharp Barbershop" />
+<meta property="og:locale" content="es_US" />
+<meta property="og:title" content="Stay Sharp Barbershop | Barbería en Redlands, CA" />
+<meta property="og:description" content="Corte de cabello, fade / degradado, arreglo de barba y diseño de línea en 108 8th St, Redlands, CA. Llama al (840) 255-7250." />
+<meta property="og:url" content="https://demo-stay-sharp-barbershop.villeda.com.mx/" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Stay Sharp Barbershop | Barbería en Redlands, CA" />
+<meta name="twitter:description" content="Barbería en 108 8th St, Redlands, CA. Corte, fade, barba y diseño de línea. (840) 255-7250." />
+
+<!-- Marca que el JS está activo. Si el script principal falla, la clase se retira y todo queda visible. -->
+<script>document.documentElement.classList.add('js');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   STAY SHARP BARBERSHOP — demo local (HTML + CSS + JS inline)
+   ============================================================ */
+:root{
+  --ink:#111111;
+  --ink-2:#181615;
+  --ink-3:#221f1c;
+  --arena:#EBE3D5;
+  --copper:#C77B3C;
+  --copper-hi:#DE9556;
+  --copper-deep:#95511F;
+  --cream:#FAF7F2;
+  --steel:#4A4A4A;
+  --line-dark:rgba(250,247,242,.12);
+  --line-light:rgba(17,17,17,.13);
+  --ff-display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --ff-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --maxw:1280px;
+  --gutter:clamp(1.25rem,4vw,2.5rem);
+  --header-h:76px;
+  --bar-h:64px;
+  /* Sistema de motion: micro 160ms · UI 260ms · tarjetas 280ms · secciones 600ms · hero 500ms */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --t-fast:.16s;
+  --t-ui:.26s;
+  --t-card:.28s;
+  --t-reveal:.6s;
+  --t-hero:.5s;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--ff-body);
+  font-size:16px;
+  line-height:1.65;
+  color:var(--cream);
+  background:var(--ink-2);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+img,svg,iframe{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+ul{list-style:none}
+address{font-style:normal}
+::selection{background:var(--copper);color:var(--ink)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+.sec--light :focus-visible,.sec--cream :focus-visible{outline-color:var(--copper-deep)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:1rem;top:-100px;z-index:300;background:var(--copper);color:var(--ink);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:.85rem 1.2rem;border-radius:2px;transition:top var(--t-ui) var(--ease)}
+.skip:focus{top:1rem}
+
+.container{width:min(100% - (2 * var(--gutter)),var(--maxw));margin-inline:auto;position:relative}
+.ico{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Textura de papel */
+.grainy{position:relative;isolation:isolate}
+.grainy::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--noise);background-size:180px 180px;opacity:.07;pointer-events:none}
+.sec--light.grainy::before{opacity:.05}
+
+h1,h2,h3{font-family:var(--ff-display);font-weight:400;text-transform:uppercase;line-height:.9;letter-spacing:.012em}
+.sec{padding:clamp(64px,8vw,120px) 0;position:relative;overflow:hidden}
+.sec--light{background:var(--arena);color:var(--ink)}
+.sec--cream{background:var(--cream);color:var(--ink)}
+.sec--dark{background:var(--ink);color:var(--cream)}
+.sec--light .accent{color:var(--copper-deep)}
+.sec--dark .accent{color:var(--copper)}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.65rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--copper-deep);margin-bottom:1.1rem;
+}
+.sec--dark .eyebrow{color:var(--copper)}
+.eyebrow i{display:inline-block;width:2rem;height:1px;background:currentColor;flex:none;transform-origin:left center}
+.eyebrow b{font-weight:700;font-family:var(--ff-body)}
+/* Acento de línea de cobre: crece con scaleX al entrar la sección */
+.js .eyebrow i{transform:scaleX(0);transition:transform var(--t-hero) var(--ease) .12s}
+.js .is-in .eyebrow i,.js .eyebrow.is-in i{transform:scaleX(1)}
+.js .hero__eyebrow i{animation:lineGrow var(--t-hero) var(--ease) .22s both}
+
+.sec-head{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(1.5rem,4vw,4rem);align-items:end;
+  margin-bottom:clamp(2.4rem,5vw,4rem);
+}
+.sec-head h2{font-size:clamp(3rem,6.2vw,5.3rem)}
+.sec-head__aside{padding-left:clamp(1rem,2vw,1.6rem);border-left:2px solid var(--copper)}
+.sec-head__aside p{font-size:1.02rem;line-height:1.65;color:var(--steel);max-width:58ch}
+.sec--dark .sec-head__aside p{color:rgba(250,247,242,.7)}
+
+/* ===== BOTONES ===== */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;
+  min-height:54px;padding:.35rem 1.55rem;
+  font-family:var(--ff-body);font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid transparent;border-radius:2px;cursor:pointer;white-space:nowrap;
+  transition:background var(--t-ui) var(--ease),color var(--t-ui) var(--ease),border-color var(--t-ui) var(--ease),transform var(--t-ui) var(--ease),box-shadow var(--t-ui) var(--ease);
+}
+.btn .ico{width:18px;height:18px;stroke-width:1.9;transition:transform var(--t-ui) var(--ease)}
+.btn--copper{background:var(--copper);color:var(--ink);box-shadow:0 14px 30px -16px rgba(199,123,60,.9)}
+.btn--ghost{background:transparent;color:var(--cream);border-color:rgba(250,247,242,.32)}
+.btn--outline-dark{background:transparent;color:var(--ink);border-color:rgba(17,17,17,.32)}
+.btn--sm{min-height:44px;padding:.25rem 1.15rem;font-size:.72rem}
+.btn--wide{width:100%}
+
+.textlink{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-deep);transition:color var(--t-fast) ease}
+.textlink .ico{width:15px;height:15px;transition:transform var(--t-ui) var(--ease)}
+
+/* ===== HEADER ===== */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:100;color:var(--cream)}
+.nav{
+  background:rgba(17,17,17,0);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:background var(--t-ui) var(--ease),border-color var(--t-ui) var(--ease);
+}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;height:76px;transition:height var(--t-ui) var(--ease)}
+.site-header.is-scrolled .nav{background:rgba(17,17,17,.86);border-bottom-color:rgba(250,247,242,.09)}
+.site-header.is-scrolled .nav__in{height:64px}
+.site-header.menu-open .nav{background:rgba(17,17,17,.96);border-bottom-color:rgba(199,123,60,.35)}
+
+.brand{display:inline-flex;align-items:center;gap:.7rem;min-height:44px;flex:none}
+.brand__mark{width:42px;height:42px;flex:none;transition:transform var(--t-card) var(--ease)}
+.brand__txt{display:flex;flex-direction:column;line-height:1}
+.brand__name{font-family:var(--ff-display);font-size:1.55rem;letter-spacing:.07em;text-transform:uppercase;color:var(--cream)}
+.brand__sub{font-size:.52rem;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--copper);margin-top:5px;padding-left:1px}
+
+.nav__links{display:flex;align-items:center;gap:clamp(.9rem,2vw,2rem)}
+.nav__link{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:.4rem 0;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,247,242,.8);transition:color var(--t-fast) ease}
+.nav__link::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:left center;transition:transform var(--t-ui) var(--ease)}
+.nav__link.is-active{color:var(--cream)}
+.nav__link.is-active::after{transform:scaleX(1)}
+.nav__cta{flex:none}
+.nav__toggle{display:none;width:46px;height:46px;align-items:center;justify-content:center;background:rgba(250,247,242,.04);border:1px solid rgba(250,247,242,.24);border-radius:2px;cursor:pointer;flex:none;transition:border-color var(--t-fast) ease,background var(--t-fast) ease}
+.nav__toggle .ico{width:22px;height:22px}
+.nav__toggle .ico-close{display:none}
+.site-header.menu-open .nav__toggle .ico-menu{display:none}
+.site-header.menu-open .nav__toggle .ico-close{display:block}
+.site-header.menu-open .nav__toggle{border-color:var(--copper);color:var(--copper)}
+
+/* Menú móvil */
+.mmenu{
+  position:absolute;left:0;right:0;top:100%;
+  background:var(--ink);border-bottom:1px solid rgba(199,123,60,.4);
+  padding:1rem var(--gutter) 1.75rem;
+  max-height:calc(100svh - var(--header-h));overflow-y:auto;
+  opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:opacity .22s ease,transform var(--t-ui) var(--ease),visibility var(--t-ui);
+  box-shadow:0 30px 50px -20px rgba(0,0,0,.7);
+}
+.site-header.menu-open .mmenu{opacity:1;visibility:visible;transform:none}
+.mmenu__link{display:flex;align-items:baseline;gap:.9rem;padding:1rem .2rem;border-bottom:1px solid rgba(250,247,242,.1);font-family:var(--ff-display);font-size:2.1rem;line-height:1;letter-spacing:.03em;text-transform:uppercase;color:var(--cream);transition:color var(--t-fast) ease,padding-left var(--t-ui) var(--ease)}
+.mmenu__link small{font-family:var(--ff-body);font-size:.62rem;font-weight:700;letter-spacing:.2em;color:var(--copper)}
+.mmenu__link.is-active{color:var(--copper)}
+.mmenu__link.is-active small{color:var(--cream)}
+.mmenu__foot{padding-top:1.35rem;display:flex;flex-direction:column;gap:.9rem}
+.mmenu__addr{font-size:.82rem;color:rgba(250,247,242,.62);line-height:1.55}
+.mmenu__addr strong{display:block;color:var(--cream);font-weight:600;letter-spacing:.02em}
+.mmenu__call{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;background:var(--copper);color:var(--ink);border-radius:2px;font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;transition:background var(--t-fast) ease}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:var(--ink);color:var(--cream);
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--header-h) + clamp(1.8rem,4.5vh,3.4rem)) 0 clamp(1.5rem,2.6vw,2.25rem);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(235,227,213,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(235,227,213,.05) 1px,transparent 1px);
+  background-size:86px 86px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 68% 46%,#000 8%,transparent 72%);
+  mask-image:radial-gradient(ellipse 85% 75% at 68% 46%,#000 8%,transparent 72%);
+}
+.hero::after{
+  content:"";position:absolute;z-index:-2;pointer-events:none;
+  width:min(78vw,940px);aspect-ratio:1;right:-16vw;top:2%;
+  background:radial-gradient(circle,rgba(199,123,60,.28) 0%,rgba(199,123,60,.08) 40%,rgba(199,123,60,0) 68%);
+}
+.hero__grain{position:absolute;inset:0;z-index:-1;background-image:var(--noise);background-size:180px 180px;opacity:.08;pointer-events:none}
+.hero__grid{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  align-items:center;gap:clamp(2rem,4.5vw,4.2rem);
+}
+.hero__eyebrow{margin-bottom:1.2rem;color:var(--copper)}
+.hero__title{
+  font-size:clamp(6rem,13.4vw,11.4rem);
+  line-height:.8;letter-spacing:.004em;margin-left:-.02em;
+  filter:drop-shadow(0 26px 50px rgba(0,0,0,.45));
+}
+/* Máscara vertical del H1: cada línea sube desde su propio corte */
+.hero__line{display:block;overflow:hidden;padding:.045em 0 .055em;margin:-.045em 0 -.055em}
+.hero__line--stay{font-size:.62em}
+.hero__line--sharp{font-size:1em}
+.hero__line--barber{font-size:.245em}
+.hero__stay{display:block;font-size:1em;line-height:.82;color:var(--cream);letter-spacing:.03em;padding-left:.045em}
+.hero__sharp{display:block;font-size:1em;line-height:.8;color:var(--copper);letter-spacing:.004em}
+.hero__barber{
+  display:flex;align-items:center;gap:clamp(.7rem,1.5vw,1.1rem);
+  font-size:1em;line-height:1;letter-spacing:.3em;color:rgba(250,247,242,.84);
+  margin-top:.72em;padding-left:.14em;
+}
+.hero__barber i{display:block;height:1px;flex:1;max-width:clamp(26px,4.5vw,72px);background:linear-gradient(90deg,transparent,rgba(199,123,60,.7))}
+.hero__barber i:last-child{transform:scaleX(-1)}
+.hero__slash{display:block;width:min(100%,300px);height:2px;margin-top:1.1rem;border-radius:2px;background:linear-gradient(90deg,var(--copper) 0%,rgba(199,123,60,.5) 55%,rgba(199,123,60,0) 100%)}
+.hero__lead{margin-top:clamp(.95rem,1.7vw,1.3rem);max-width:60ch;font-size:clamp(1rem,1.15vw,1.09rem);line-height:1.65;color:rgba(250,247,242,.78)}
+.hero__loc{
+  display:inline-flex;align-items:center;flex-wrap:wrap;gap:.4rem .55rem;
+  margin-top:1.15rem;padding:.38rem .75rem .38rem .4rem;max-width:100%;
+  border:1px solid rgba(199,123,60,.4);border-radius:2px;background:rgba(199,123,60,.09);
+}
+.hero__loc-tag{display:inline-flex;align-items:center;gap:.32rem;background:var(--copper);color:var(--ink);font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1;padding:.34rem .45rem .28rem;border-radius:2px;white-space:nowrap}
+.hero__loc-tag .ico{width:11px;height:11px;stroke-width:2}
+.hero__loc-addr{font-size:.8rem;font-weight:600;letter-spacing:.01em;line-height:1.35;color:var(--cream)}
+.hero__actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:clamp(1.25rem,2.2vw,1.6rem)}
+.hero__rating-row{margin-top:clamp(1.2rem,2vw,1.5rem);display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+
+.rating{
+  display:inline-flex;align-items:center;gap:.9rem;min-height:58px;
+  padding:.5rem 1.1rem .5rem .85rem;border:1px solid rgba(250,247,242,.16);border-radius:3px;
+  background:rgba(250,247,242,.045);
+  transition:border-color var(--t-fast) ease,background var(--t-fast) ease,transform var(--t-ui) var(--ease);
+}
+.rating__score{font-family:var(--ff-display);font-size:2.3rem;line-height:.85;letter-spacing:.02em;color:var(--copper);padding-right:.9rem;border-right:1px solid rgba(250,247,242,.16)}
+.rating__col{display:flex;flex-direction:column;gap:.28rem}
+.rating__meta{font-size:.76rem;font-weight:500;letter-spacing:.02em;color:rgba(250,247,242,.78);line-height:1.3}
+.rating__meta b{color:var(--cream);font-weight:600}
+
+/* Estrellas (4.4 de 5 = 88% de relleno) */
+.stars{position:relative;display:inline-block;width:max-content;align-self:flex-start;line-height:0;white-space:nowrap;flex:none}
+.stars__base,.stars__fill{display:inline-flex;gap:2px}
+.stars .ico-star{width:17px;height:17px;flex:none}
+.stars__base{color:rgba(250,247,242,.22)}
+.stars__fill{position:absolute;left:0;top:0;width:88%;overflow:hidden;color:var(--copper)}
+.stars--light .stars__base{color:rgba(17,17,17,.18)}
+.stars--light .stars__fill{color:var(--copper-deep)}
+
+/* Escena / sello del hero */
+.hero__stage{width:100%;max-width:520px;justify-self:end;position:relative}
+.stage{position:relative;width:100%;aspect-ratio:1/1;isolation:isolate}
+.stage__glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(199,123,60,.2),rgba(199,123,60,0) 68%);z-index:-1;filter:blur(8px)}
+.stage__ring{position:absolute;inset:0;width:100%;height:100%;color:var(--copper);animation:spin 38s linear infinite;will-change:transform}
+.stage__ring svg{width:100%;height:100%;overflow:visible}
+.stage__ring text{font-family:var(--ff-display);font-size:37px;letter-spacing:4.2px;fill:currentColor}
+.stage__disc{
+  position:absolute;inset:15.5%;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,#282420 0%,#171513 58%,#100f0e 100%);
+  border:1px solid rgba(199,123,60,.42);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(250,247,242,.08),0 40px 80px -34px rgba(0,0,0,.9);
+  display:grid;place-items:center;
+}
+.stage__disc::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px dashed rgba(250,247,242,.1)}
+.stage__disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(135deg,rgba(250,247,242,.028) 0 3px,transparent 3px 12px);pointer-events:none}
+
+/* Barra de barbero CSS */
+.pole{
+  position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;
+  width:21%;height:62%;font-size:clamp(12px,3.6vw,18px);
+  filter:drop-shadow(0 26px 26px rgba(0,0,0,.55));
+}
+.pole__cap{
+  position:relative;z-index:2;width:116%;height:7.5%;flex:none;border-radius:999px;
+  background:linear-gradient(180deg,#f4f0e8 0%,#b9b3a8 28%,#625e57 60%,#2b2a27 100%);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -2px 2px rgba(0,0,0,.55);
+}
+.pole__glass{
+  position:relative;width:100%;flex:1;min-height:0;border-radius:12px;overflow:hidden;background:#111;
+  box-shadow:inset 0 0 0 2px rgba(250,247,242,.15),inset 12px 0 16px -8px rgba(0,0,0,.65),inset -12px 0 16px -8px rgba(0,0,0,.65);
+}
+.pole__stripes{
+  position:absolute;inset:-12% 0;
+  background:repeating-linear-gradient(135deg,var(--copper) 0 1.7em,var(--cream) 1.7em 3.4em,var(--steel) 3.4em 3.95em,var(--cream) 3.95em 5.5em,var(--ink) 5.5em 6.3em);
+  background-position:0 0;
+  animation:poleMove 1.9s linear infinite;
+  will-change:background-position;
+}
+.pole__shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.08) 18%,rgba(255,255,255,.26) 34%,rgba(255,255,255,.04) 48%,rgba(0,0,0,.12) 66%,rgba(0,0,0,.48) 100%)}
+.stage__dot{position:absolute;border-radius:50%;border:1px solid rgba(199,123,60,.45);z-index:0}
+.stage__dot--a{width:10px;height:10px;left:8%;top:22%;background:rgba(199,123,60,.2)}
+.stage__dot--b{width:6px;height:6px;left:15%;bottom:23%;background:var(--copper);border:0}
+.stage__dot--c{width:7px;height:7px;right:10%;bottom:30%;background:rgba(250,247,242,.55);border:0}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes poleMove{to{background-position:0 -8.909em}}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes heroLine{from{transform:translateY(112%)}to{transform:translateY(0)}}
+@keyframes heroStage{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes lineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+@keyframes cueLine{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Entrada del hero (solo con JS activo): protagonista de 500 ms */
+.js .hero__eyebrow{animation:riseIn var(--t-hero) var(--ease) .04s both}
+.js .hero__line > span{animation:heroLine var(--t-hero) var(--ease) both}
+.js .hero__line--stay > span{animation-delay:.06s}
+.js .hero__line--sharp > span{animation-delay:.13s}
+.js .hero__line--barber > span{animation-delay:.2s}
+.js .hero__slash{transform:scaleX(0);transform-origin:left center;animation:lineGrow var(--t-hero) var(--ease) .24s both}
+.js .hero__lead{animation:riseIn var(--t-hero) var(--ease) .28s both}
+.js .hero__loc{animation:riseIn var(--t-hero) var(--ease) .34s both}
+.js .hero__actions{animation:riseIn var(--t-hero) var(--ease) .4s both}
+.js .hero__rating-row{animation:riseIn var(--t-hero) var(--ease) .46s both}
+.js .hero__stage{animation:heroStage var(--t-hero) var(--ease) .14s both}
+.js .hero__cue{animation:riseIn var(--t-hero) var(--ease) .52s both}
+
+.hero__cue{display:inline-flex;align-items:center;gap:.65rem;margin-top:clamp(.9rem,1.4vw,1.15rem);font-size:.64rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(250,247,242,.58)}
+.hero__cue i{display:block;width:1px;height:34px;background:linear-gradient(180deg,var(--copper),transparent);animation:cueLine 2.2s var(--ease) infinite}
+
+/* ===== CINTA DE SERVICIOS (estática, sin texto cortado) ===== */
+.ribbon{position:relative;background:var(--ink-2);border-top:1px solid rgba(199,123,60,.35);border-bottom:1px solid rgba(199,123,60,.35);padding:1.05rem 0}
+.ribbon__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem 1.5rem}
+.ribbon__item{font-family:var(--ff-display);font-size:clamp(1.3rem,2.2vw,1.65rem);letter-spacing:.1em;line-height:1.05;color:var(--cream);white-space:nowrap}
+.ribbon__item--copper{color:var(--copper)}
+.ribbon__sep{width:10px;height:10px;flex:none;color:var(--copper)}
+@media (max-width:1180px){
+  .ribbon__in{gap:.35rem 1.35rem;padding-inline:1rem}
+  .ribbon__sep{display:none}
+}
+
+/* ===== SERVICIOS ===== */
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
+.svc-wrap{display:flex;min-width:0}
+.svc{
+  position:relative;display:flex;flex-direction:column;flex:1;min-width:0;
+  background:var(--cream);border:1px solid rgba(17,17,17,.13);
+  padding:clamp(1.4rem,2.2vw,1.85rem) clamp(1.25rem,2vw,1.6rem) 1.25rem;
+  overflow:hidden;
+  transition:transform var(--t-card) var(--ease),box-shadow var(--t-card) var(--ease),border-color var(--t-fast) ease;
+}
+.svc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--copper);transform:scaleX(0);transform-origin:left center;transition:transform var(--t-card) var(--ease)}
+.svc:focus-visible{outline-offset:4px}
+.svc__top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.svc__icon{width:62px;height:62px;flex:none;display:grid;place-items:center;background:var(--ink);color:var(--copper);border-radius:2px;transition:background var(--t-ui) ease,color var(--t-ui) ease,transform var(--t-card) var(--ease)}
+.svc__icon .ico{width:32px;height:32px;stroke-width:1.6}
+.svc__num{font-family:var(--ff-display);font-size:1.65rem;line-height:1;letter-spacing:.05em;color:rgba(17,17,17,.24)}
+.svc h3{font-size:clamp(1.95rem,2.35vw,2.4rem);line-height:.95;margin:1.55rem 0 .7rem;color:var(--ink)}
+.svc p{font-size:.94rem;line-height:1.65;color:var(--steel);margin-bottom:1.35rem}
+.svc__link{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:46px;padding-top:1rem;border-top:1px dashed rgba(17,17,17,.22);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);transition:color var(--t-fast) ease}
+.svc__link .ico{width:16px;height:16px;color:var(--copper-deep);transition:transform var(--t-ui) var(--ease)}
+.svc-note{margin-top:1.9rem;display:flex;align-items:center;justify-content:center;gap:.65rem;flex-wrap:wrap;text-align:center;font-size:.86rem;color:var(--steel)}
+.svc-note::before{content:"";width:6px;height:6px;background:var(--copper);transform:rotate(45deg);flex:none}
+.svc-note a{font-weight:700;color:var(--ink);border-bottom:1px solid var(--copper);padding-bottom:1px;transition:color var(--t-fast) ease,border-color var(--t-fast) ease}
+
+/* ===== EL ESTILO ===== */
+.style{position:relative}
+.style::before{
+  content:"";position:absolute;right:-10%;top:-15%;width:56vw;max-width:760px;aspect-ratio:1;pointer-events:none;
+  background:radial-gradient(circle,rgba(199,123,60,.15),rgba(199,123,60,0) 66%);
+}
+.style__grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+.style h2{font-size:clamp(3rem,5.8vw,5.1rem);margin-bottom:1.4rem}
+.style__lead{font-size:1.03rem;line-height:1.65;color:rgba(250,247,242,.74);max-width:60ch;margin-bottom:2rem}
+.pillar{display:grid;grid-template-columns:3.1rem 1fr;gap:.9rem;padding:1.35rem 0;border-top:1px solid var(--line-dark)}
+.pillar:last-child{border-bottom:1px solid var(--line-dark)}
+.pillar__num{font-family:var(--ff-display);font-size:1.55rem;line-height:1.15;letter-spacing:.05em;color:var(--copper)}
+.pillar h3{font-family:var(--ff-body);font-weight:700;font-size:.84rem;letter-spacing:.15em;line-height:1.4;text-transform:uppercase;color:var(--cream);margin-bottom:.4rem}
+.pillar p{font-size:.94rem;line-height:1.65;color:rgba(250,247,242,.68)}
+
+.sign-wrap{position:relative;width:min(100%,430px);margin-inline:auto;padding-bottom:18px}
+.sign-wrap::before{content:"";position:absolute;left:24px;right:-14px;top:22px;bottom:0;border:1px solid rgba(199,123,60,.36);border-radius:999px 999px 8px 8px;pointer-events:none}
+.sign{
+  position:relative;z-index:1;overflow:hidden;text-align:center;
+  background:radial-gradient(120% 85% at 50% 0%,#2a2520 0%,#181513 58%,#100f0e 100%);
+  border:1px solid rgba(199,123,60,.58);
+  border-radius:999px 999px 8px 8px;
+  padding:clamp(2.8rem,5vw,4.1rem) clamp(1.3rem,3vw,2.2rem) clamp(1.6rem,3vw,2.1rem);
+  box-shadow:0 52px 84px -42px rgba(0,0,0,.95),inset 0 0 0 8px rgba(12,11,10,.65),inset 0 0 0 9px rgba(250,247,242,.07);
+}
+.sign::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 42px,rgba(250,247,242,.035) 42px 44px)}
+.sign::after{content:"";position:absolute;left:50%;top:-38%;width:78%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(199,123,60,.24),rgba(199,123,60,0) 68%);pointer-events:none}
+.sign > *{position:relative;z-index:1}
+.sign__kicker{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(250,247,242,.6)}
+.sign__tools{position:relative;width:clamp(150px,15vw,188px);aspect-ratio:1;margin:1.35rem auto .7rem;display:grid;place-items:center}
+.sign__tool{position:absolute;inset:0;width:100%;height:100%;color:var(--copper);stroke-width:1.3;opacity:.95;transform:rotate(-6deg)}
+.sign__mono{
+  position:relative;z-index:2;width:37%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
+  background:var(--ink);border:1px solid rgba(199,123,60,.75);color:var(--cream);
+  font-family:var(--ff-display);font-size:clamp(1.35rem,2vw,1.75rem);line-height:1;letter-spacing:.08em;
+  box-shadow:0 0 0 5px rgba(17,17,17,.85),0 0 0 6px rgba(250,247,242,.1),0 12px 24px -8px rgba(0,0,0,.8);
+}
+.sign__name{font-family:var(--ff-display);font-size:clamp(2.9rem,5vw,4rem);line-height:.86;letter-spacing:.045em;text-transform:uppercase;color:var(--cream);white-space:nowrap}
+.sign__sub{margin-top:.65rem;font-size:.7rem;font-weight:700;letter-spacing:.5em;text-transform:uppercase;color:var(--copper);padding-left:.5em}
+.sign__orn{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:1.35rem 0 1.2rem;color:var(--copper)}
+.sign__orn span{height:1px;width:62px;background:linear-gradient(90deg,transparent,rgba(199,123,60,.65))}
+.sign__orn span:last-child{transform:scaleX(-1)}
+.sign__orn i{font-style:normal;font-size:.55rem;line-height:1;transform:rotate(45deg)}
+.sign__plate{display:inline-block;background:var(--copper);color:var(--ink);font-family:var(--ff-display);font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1;letter-spacing:.17em;padding:.5rem 1.1rem .4rem;border-radius:2px}
+
+/* ===== RESEÑAS ===== */
+.review__grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
+.review h2{font-size:clamp(3rem,6vw,5.2rem);margin-bottom:1.4rem}
+.review__lead{font-size:1.03rem;line-height:1.65;color:var(--steel);max-width:58ch}
+.chips{margin-top:1.8rem}
+.chips__label{display:block;font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);margin-bottom:.7rem}
+.chips__row{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border:1px solid rgba(17,17,17,.22);border-radius:999px;font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(250,247,242,.5);color:var(--ink)}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--copper);flex:none}
+.review__score{margin-top:2rem;padding-top:1.55rem;border-top:1px solid rgba(17,17,17,.16);display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+.review__num{font-family:var(--ff-display);font-size:3.9rem;line-height:.82;letter-spacing:.02em;color:var(--ink)}
+.review__score-col{display:flex;flex-direction:column;gap:.32rem}
+.review__score-col strong{font-size:.86rem;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.review__score-col span{font-size:.76rem;color:var(--steel)}
+
+.quote-card{
+  position:relative;background:var(--ink);color:var(--cream);overflow:hidden;
+  padding:clamp(2.1rem,4.6vw,3.9rem) clamp(1.5rem,3.6vw,3.5rem) clamp(1.7rem,3.2vw,2.5rem);
+  margin:0 18px 18px 0;
+  border:1px solid rgba(17,17,17,.25);
+  box-shadow:18px 18px 0 -1px var(--copper),0 44px 70px -42px rgba(17,17,17,.7);
+}
+.quote-card::before{content:"\201C";position:absolute;top:-.06em;left:.16em;font-family:Georgia,"Times New Roman",serif;font-size:clamp(8rem,13vw,11rem);line-height:1;color:var(--copper);opacity:.92;pointer-events:none}
+.quote-card::after{content:"";position:absolute;right:-20%;top:-30%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(199,123,60,.18),rgba(199,123,60,0) 68%);pointer-events:none}
+.quote-card > *{position:relative;z-index:1}
+.quote-card__kicker{display:inline-flex;align-items:center;gap:.65rem;font-size:.66rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--copper);margin-bottom:clamp(2.4rem,4.6vw,3.8rem)}
+.quote-card__kicker::before{content:"";width:26px;height:1px;background:currentColor}
+.quote-card blockquote{font-family:var(--ff-display);font-size:clamp(1.8rem,3.05vw,2.7rem);line-height:1.1;letter-spacing:.014em;text-transform:uppercase;color:var(--cream)}
+.quote-card blockquote p::before{content:"\201C"}
+.quote-card blockquote p::after{content:"\201D"}
+.quote-card__by{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-top:clamp(1.8rem,3vw,2.5rem);padding-top:1.4rem;border-top:1px solid rgba(250,247,242,.14)}
+.quote-card__avatar{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--copper);color:var(--ink);font-family:var(--ff-display);font-size:1.35rem;line-height:1;letter-spacing:.07em;padding-top:2px}
+.quote-card__who{display:flex;flex-direction:column;min-width:0}
+.quote-card__name{font-size:.95rem;font-weight:700;line-height:1.35;color:var(--cream)}
+.quote-card__meta{font-size:.77rem;line-height:1.45;color:rgba(250,247,242,.6)}
+.quote-card__link{margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--copper);white-space:nowrap;transition:color var(--t-fast) ease}
+.quote-card__link .ico{width:14px;height:14px;transition:transform var(--t-ui) var(--ease)}
+
+/* ===== VISÍTANOS ===== */
+.visit__grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(1.25rem,2.6vw,2rem);align-items:stretch}
+.info{position:relative;display:flex;flex-direction:column;background:var(--arena);border:1px solid rgba(17,17,17,.13);padding:clamp(1.4rem,2.8vw,2.3rem)}
+.info::before{content:"";position:absolute;left:-1px;top:-1px;width:88px;height:4px;background:var(--copper)}
+.info__top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(17,17,17,.14)}
+.label{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:.6rem;font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--steel)}
+.label .ico{width:15px;height:15px;color:var(--copper-deep)}
+.info__addr{font-family:var(--ff-display);font-size:clamp(2rem,2.6vw,2.45rem);line-height:.98;letter-spacing:.025em;text-transform:uppercase;color:var(--ink);margin-bottom:.35rem}
+.info__phone{display:inline-block;font-family:var(--ff-display);font-size:clamp(2.15rem,3vw,2.85rem);line-height:1;letter-spacing:.025em;color:var(--ink);white-space:nowrap;transition:color var(--t-fast) ease}
+.info__note{display:block;margin-top:.2rem;font-size:.8rem;color:var(--steel)}
+.info .textlink{color:var(--copper-deep);margin-top:.1rem}
+.hours{padding-top:1.45rem}
+.hours__head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.6rem}
+.hours__head .label{margin-bottom:0}
+.hours__tz{font-size:.7rem;color:var(--steel);letter-spacing:.02em}
+.hours__list li{position:relative;display:flex;justify-content:space-between;align-items:center;gap:.9rem;padding:.66rem .7rem .66rem .85rem;border-top:1px solid rgba(17,17,17,.1);font-size:.92rem;transition:background var(--t-ui) ease}
+.hours__list li:last-child{border-bottom:1px solid rgba(17,17,17,.1)}
+.hours__day{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.hours__time{color:var(--steel);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.9rem}
+.hours__list li.is-today{background:var(--ink)}
+.hours__list li.is-today .hours__day{color:var(--cream)}
+.hours__list li.is-today .hours__time{color:var(--copper)}
+.hours__list li.is-today::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--copper)}
+.today-flag{display:inline-block;background:var(--copper);color:var(--ink);font-size:.55rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1;padding:.24rem .4rem .2rem;border-radius:2px}
+.info__foot{margin-top:1.15rem;font-size:.79rem;line-height:1.6;color:var(--steel)}
+.info__foot a{font-weight:600;color:var(--ink);border-bottom:1px solid var(--copper);white-space:nowrap;transition:color var(--t-fast) ease,border-color var(--t-fast) ease}
+.info__actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.35rem}
+
+.map{position:relative;display:flex;flex-direction:column;min-height:520px;min-width:0;background:var(--arena);border:1px solid rgba(17,17,17,.13);padding:10px}
+.map__bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;padding:.4rem .45rem .65rem}
+.map__bar > span{display:inline-flex;align-items:center;gap:.55rem;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.pulse{position:relative;width:8px;height:8px;border-radius:50%;background:var(--copper);flex:none}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--copper);animation:pulse 2.4s ease-out infinite}
+.map__bar .textlink{min-height:40px;font-size:.68rem}
+.map__frame{position:relative;flex:1;min-height:420px;overflow:hidden;background:#d8d1c5;border:1px solid rgba(17,17,17,.16)}
+.map__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.04) sepia(.08)}
+
+/* ===== CTA FINAL ===== */
+.cta{position:relative;overflow:hidden;text-align:center;background:var(--ink);color:var(--cream);padding:clamp(5rem,10vw,9rem) 0}
+.cta .accent{color:var(--copper)}
+.cta::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 50% 54%,rgba(199,123,60,.2),rgba(199,123,60,0) 70%)}
+.cta::after{content:"";position:absolute;left:50%;bottom:-42%;width:min(110vw,1100px);aspect-ratio:2/1;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(199,123,60,.16);pointer-events:none}
+.cta__in{position:relative;z-index:2;max-width:920px;margin-inline:auto}
+.cta h2{font-size:clamp(3.6rem,9vw,7.8rem);line-height:.86;margin-bottom:1.3rem}
+.cta h2 span{display:block}
+.cta__lead{max-width:58ch;margin:0 auto 1.7rem;font-size:1.03rem;line-height:1.65;color:rgba(250,247,242,.74)}
+.cta__phone{
+  position:relative;display:inline-block;font-family:var(--ff-display);font-size:clamp(2.65rem,7.4vw,5.6rem);line-height:1;letter-spacing:.035em;
+  color:var(--cream);white-space:nowrap;padding:.02em .12em .1em;transition:color var(--t-ui) ease;
+}
+.cta__phone::after{content:"";position:absolute;left:.12em;right:.12em;bottom:.02em;height:2px;background:linear-gradient(90deg,var(--copper),rgba(199,123,60,.4));transition:height var(--t-ui) ease,background var(--t-ui) ease}
+.cta__actions{display:flex;justify-content:center;flex-wrap:wrap;gap:.85rem;margin-top:1.9rem}
+.cta__meta{margin-top:1.8rem;font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,247,242,.6)}
+.cta__pole{position:absolute;top:50%;z-index:1;display:none;width:44px;height:290px;transform:translateY(-50%);opacity:.92}
+.cta__pole--l{left:5vw}
+.cta__pole--r{right:5vw}
+@media (min-width:1240px){
+  .cta__pole{display:flex;font-size:8px;opacity:.9}
+}
+
+/* ===== FOOTER ===== */
+.footer{position:relative;background:var(--ink-2);color:var(--cream);border-top:1px solid rgba(199,123,60,.3);padding:clamp(3.2rem,6vw,4.8rem) 0 1.6rem;overflow:hidden}
+.footer__top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.65fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+.footer__brand p{margin-top:1.15rem;max-width:31em;font-size:.9rem;line-height:1.7;color:rgba(250,247,242,.64)}
+.footer__rating{display:flex;align-items:center;gap:.55rem;margin-top:1.1rem;font-size:.8rem;font-weight:600;letter-spacing:.02em;color:rgba(250,247,242,.82)}
+.footer__rating .ico-star{width:16px;height:16px;color:var(--copper)}
+.footer__h{font-family:var(--ff-body);font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);margin-bottom:1rem}
+.footer__list{display:flex;flex-direction:column;gap:.1rem}
+.footer__list a{display:inline-flex;align-items:center;min-height:38px;font-size:.88rem;color:rgba(250,247,242,.72);transition:color var(--t-fast) ease,padding-left var(--t-ui) var(--ease)}
+.footer address{font-size:.9rem;line-height:1.75;color:rgba(250,247,242,.72);margin-bottom:.55rem}
+.footer__contact-link{display:inline-flex;align-items:center;min-height:40px;font-family:var(--ff-display);font-size:1.8rem;letter-spacing:.04em;line-height:1;color:var(--cream);transition:color var(--t-fast) ease}
+.footer__bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1.5rem;margin-top:clamp(2.4rem,5vw,3.6rem);padding-top:1.4rem;border-top:1px solid rgba(250,247,242,.1);font-size:.72rem;line-height:1.5;color:rgba(250,247,242,.5)}
+.footer__demo{display:inline-flex;align-items:center;gap:.3rem;padding:.38rem .75rem;border:1px solid rgba(250,247,242,.16);border-radius:2px;color:rgba(250,247,242,.66);letter-spacing:.02em}
+.footer__demo strong{font-weight:600;color:var(--copper)}
+
+/* ===== REVEALS (solo con JS) ===== */
+.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity var(--t-reveal) var(--ease),transform var(--t-reveal) var(--ease);transition-delay:var(--rd,0ms);will-change:opacity,transform}
+.js [data-reveal].is-in{opacity:1;transform:translateY(0)}
+
+/* Barra de conversión móvil (solo <768px) */
+.mobile-bar{display:none}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1080px){
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc h3{font-size:2.35rem}
+  .cta__pole--l{left:2.5vw}
+  .cta__pole--r{right:2.5vw}
+}
+
+@media (max-width:980px){
+  .nav__links{display:none}
+  .nav__cta{display:none}
+  .nav__toggle{display:inline-flex}
+
+  .hero{min-height:auto;padding-top:calc(var(--header-h) + 1.9rem);padding-bottom:clamp(3rem,7vw,4.5rem)}
+  .hero__grid{grid-template-columns:1fr;gap:2.4rem}
+  .hero__copy{max-width:660px}
+  .hero__stage{justify-self:center;max-width:410px;margin-inline:auto}
+  .hero__title{font-size:clamp(6.4rem,17vw,10rem)}
+  .hero__cue{display:none}
+  .style__grid,.review__grid,.visit__grid{grid-template-columns:1fr;gap:clamp(2.5rem,6vw,3.5rem)}
+  .sec-head{grid-template-columns:1fr;align-items:start;gap:1.3rem}
+  .sec-head__aside{max-width:40em}
+  .sign-wrap{width:min(100% - 14px,410px)}
+  .sign__tools{width:170px}
+  .review__grid .quote-card{margin-right:14px;margin-bottom:14px;box-shadow:14px 14px 0 -1px var(--copper),0 40px 60px -40px rgba(17,17,17,.6)}
+  .map{min-height:0}
+  .map__frame{flex:none;height:clamp(300px,52vw,420px);min-height:0}
+  .cta__pole{display:none}
+  .footer__top{grid-template-columns:1fr 1fr}
+  .footer__brand{grid-column:1/-1}
+}
+
+/* Barra fija de conversión en móvil: 2 acciones, 64px + safe area */
+@media (max-width:767px){
+  body{padding-bottom:calc(var(--bar-h) + 1px + env(safe-area-inset-bottom,0px))}
+  .mobile-bar{
+    display:block;position:fixed;left:0;right:0;bottom:0;z-index:95;
+    background:rgba(17,17,17,.96);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid rgba(199,123,60,.42);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    transition:transform var(--t-ui) var(--ease),visibility var(--t-ui);
+  }
+  .mobile-bar__in{display:grid;grid-template-columns:1.06fr .94fr;height:var(--bar-h)}
+  .mobile-bar__btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;touch-action:manipulation;transition:background var(--t-fast) ease,color var(--t-fast) ease,transform var(--t-fast) ease}
+  .mobile-bar__btn .ico{width:19px;height:19px;stroke-width:1.9}
+  .mobile-bar__btn--call{background:var(--copper);color:var(--ink)}
+  .mobile-bar__btn--map{background:transparent;color:var(--cream);border-left:1px solid rgba(250,247,242,.14)}
+  .menu-locked .mobile-bar{transform:translateY(110%);visibility:hidden;pointer-events:none}
+}
+
+@media (max-width:720px){
+  .brand__mark{width:38px;height:38px}
+  .brand__name{font-size:1.38rem}
+  .brand__sub{font-size:.47rem;letter-spacing:.31em}
+  .svc h3{font-size:2.1rem}
+  .sec-head h2{font-size:clamp(2.8rem,11.5vw,4rem)}
+  .style h2,.review h2{font-size:clamp(2.8rem,11.5vw,4rem)}
+}
+
+@media (max-width:640px){
+  .svc-grid{grid-template-columns:1fr}
+  .svc{min-height:0;padding:1.5rem 1.35rem 1.15rem}
+  .svc h3{font-size:2.25rem;margin-top:1.25rem}
+  .svc p{margin-bottom:1.1rem}
+  .info__top{grid-template-columns:1fr;gap:1.35rem;padding-bottom:1.3rem}
+  .info__phone{font-size:2.6rem}
+  .sign-wrap{width:100%;padding-bottom:12px}
+  .sign-wrap::before{left:18px;right:0;top:14px;bottom:0}
+  .sign{border-radius:999px 999px 6px 6px;padding-left:1.1rem;padding-right:1.1rem}
+  .sign__tools{width:150px}
+  .sign__name{font-size:clamp(2.7rem,12.5vw,3.4rem)}
+  .sign__sub{letter-spacing:.4em;font-size:.64rem}
+  .quote-card blockquote{font-size:clamp(1.65rem,7vw,2.1rem)}
+  .quote-card__link{margin-left:0;flex-basis:100%;padding-top:.15rem}
+  .quote-card__by{gap:.75rem .9rem}
+  .footer__top{grid-template-columns:1fr;gap:2rem}
+  .footer__bottom{flex-direction:column;align-items:flex-start;gap:.65rem}
+  .cta__phone{font-size:clamp(2.55rem,12.6vw,4rem)}
+}
+
+@media (max-width:560px){
+  .hours__list li{font-size:.88rem;padding:.62rem .55rem .62rem .7rem}
+  .hours__time{font-size:.86rem}
+  .map__frame{height:310px}
+  .hero__title{font-size:clamp(6.1rem,25.5vw,8.2rem)}
+  .hero__loc-zip{display:none}
+  .hero__actions{flex-direction:column;align-items:stretch}
+  .hero__actions .btn{width:100%}
+  .cta__actions{flex-direction:column;align-items:stretch;max-width:360px;margin-inline:auto}
+  .cta__actions .btn{width:100%}
+}
+
+@media (max-width:400px){
+  .hero__lead{font-size:.98rem}
+  .hero__loc{padding-right:.55rem}
+  .hero__loc-addr{font-size:.77rem}
+  .rating{padding-right:.85rem;gap:.75rem}
+  .rating__score{font-size:2.05rem;padding-right:.75rem}
+  .rating__meta{font-size:.72rem}
+  .info{padding:1.25rem 1.05rem}
+  .hours__list li{gap:.5rem;font-size:.85rem}
+  .hours__time{font-size:.82rem}
+  .map{padding:8px}
+  .footer__demo{font-size:.68rem;padding:.35rem .55rem}
+  .mmenu__link{font-size:1.9rem}
+}
+
+/* ============================================================
+   HOVER (solo dispositivos con cursor) + ESTADOS ACTIVOS
+   ============================================================ */
+@media (hover:hover){
+  .btn:hover{transform:translateY(-2px)}
+  .btn--copper:hover{background:var(--copper-hi);box-shadow:0 20px 36px -16px rgba(199,123,60,.85)}
+  .btn--copper:hover .ico{transform:translateX(3px)}
+  .btn--ghost:hover{border-color:var(--copper);color:var(--copper-hi);background:rgba(199,123,60,.08)}
+  .btn--ghost:hover .ico{transform:translateY(-2px)}
+  .btn--outline-dark:hover{border-color:var(--copper-deep);color:var(--copper-deep);background:rgba(199,123,60,.08)}
+  .btn--outline-dark:hover .ico{transform:translateY(-2px)}
+  .textlink:hover{color:var(--ink)}
+  .textlink:hover .ico{transform:translate(3px,-3px)}
+  .brand:hover .brand__mark{transform:rotate(-8deg)}
+  .nav__link:hover{color:var(--cream)}
+  .nav__link:hover::after{transform:scaleX(1)}
+  .nav__toggle:hover{border-color:var(--copper);background:rgba(199,123,60,.12)}
+  .mmenu__link:hover{color:var(--copper);padding-left:.5rem}
+  .mmenu__call:hover{background:var(--copper-hi)}
+  .rating:hover{border-color:rgba(199,123,60,.65);background:rgba(199,123,60,.08);transform:translateY(-2px)}
+  .svc:hover{transform:translateY(-4px);box-shadow:0 24px 40px -30px rgba(17,17,17,.5);border-color:rgba(199,123,60,.55)}
+  .svc:hover::before{transform:scaleX(1)}
+  .svc:hover .svc__icon{background:var(--copper);color:var(--ink);transform:rotate(-5deg)}
+  .svc:hover .svc__link{color:var(--copper-deep)}
+  .svc:hover .svc__link .ico{transform:translateX(5px)}
+  .svc-note a:hover{color:var(--copper-deep);border-color:var(--ink)}
+  .quote-card__link:hover{color:var(--copper-hi)}
+  .quote-card__link:hover .ico{transform:translate(3px,-3px)}
+  .info__phone:hover{color:var(--copper-deep)}
+  .info__foot a:hover{color:var(--copper-deep);border-color:var(--ink)}
+  .cta__phone:hover{color:var(--copper-hi)}
+  .cta__phone:hover::after{height:3px;background:var(--copper-hi)}
+  .footer__list a:hover{color:var(--copper-hi);padding-left:.3rem}
+  .footer__contact-link:hover{color:var(--copper-hi)}
+  .mobile-bar__btn--call:hover{background:var(--copper-hi)}
+  .mobile-bar__btn--map:hover{color:var(--copper-hi)}
+}
+/* Respuesta al pulsar (cursor y táctil) */
+.btn:active{transform:translateY(0) scale(.98)}
+.rating:active{transform:scale(.99)}
+.svc:active{transform:translateY(-1px) scale(.99)}
+.mobile-bar__btn:active{transform:scale(.98)}
+
+/* ===== MOVIMIENTO REDUCIDO ===== */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;animation-delay:0s !important;transition-duration:.001ms !important;transition-delay:0ms !important;scroll-behavior:auto !important}
+  .js [data-reveal]{opacity:1 !important;transform:none !important}
+  .js .eyebrow i{transform:scaleX(1) !important}
+  .stage__ring,.pole__stripes{animation:none !important}
+  .btn:hover,.btn:active,.rating:hover,.rating:active,.svc:hover,.svc:active,.svc:hover .svc__icon,.brand:hover .brand__mark{transform:none}
+  .btn:hover .ico,.textlink:hover .ico,.quote-card__link:hover .ico,.svc:hover .svc__link .ico{transform:none}
+}
+</style>
+<noscript>
+<style>
+  /* Sin JS: el menú móvil queda siempre accesible como lista desplegable estática */
+  @media (max-width:980px){
+    .nav{position:relative}
+    .nav__links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:#111;padding:.25rem var(--gutter) .75rem;border-bottom:1px solid rgba(199,123,60,.4)}
+    .nav__link{width:100%;min-height:46px;border-bottom:1px solid rgba(250,247,242,.1)}
+    .nav__toggle{display:none}
+    .mmenu{display:none}
+  }
+</style>
+</noscript>
+</head>
+<body>
+
+<!-- Sprite de iconos SVG -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.4l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.36l-5.87 3.08 1.12-6.53-4.74-4.62 6.56-.95L12 2.4z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="38" r="6.5"/><circle cx="35" cy="38" r="6.5"/><path d="M17.2 33.2 39 7M30.8 33.2 9 7"/><circle cx="24" cy="25" r="1.7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-clipper" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="17" width="16" height="25" rx="5"/><path d="M24 24v8"/><rect x="11" y="11" width="26" height="6" rx="2"/><path d="M14 11V7M19 11V7M24 11V7M29 11V7M34 11V7"/><circle cx="24" cy="36.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-razor" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-36 24 24)"><rect x="2" y="25" width="22" height="8" rx="4"/><path d="M22 19 43 15c3-.5 4 .2 3.5 4l-1 9c-.4 2-1.8 3-4 3H22z"/><circle cx="24" cy="29" r="1.7" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-line" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="34" height="7" rx="3.5"/><path d="M11 20v14M16.5 20v14M22 20v14M27.5 20v14M33 20v14M38.5 20v14"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header" id="site-header">
+  <div class="nav">
+    <div class="container nav__in">
+      <a class="brand" href="#inicio" aria-label="Stay Sharp Barbershop — ir al inicio">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22.5" fill="#111111" stroke="#C77B3C" stroke-width="1.5"/>
+          <circle cx="24" cy="24" r="18" fill="none" stroke="#FAF7F2" stroke-opacity=".28" stroke-width="1"/>
+          <text x="24" y="30.5" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="20" letter-spacing="1" fill="#FAF7F2">SS</text>
+          <circle cx="24" cy="7.6" r="1.5" fill="#C77B3C"/>
+        </svg>
+        <span class="brand__txt">
+          <span class="brand__name">Stay Sharp</span>
+          <span class="brand__sub">Barbershop</span>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Navegación principal">
+        <a class="nav__link" href="#servicios" data-nav="servicios">Servicios</a>
+        <a class="nav__link" href="#estilo" data-nav="estilo">El estilo</a>
+        <a class="nav__link" href="#resenas" data-nav="resenas">Reseña</a>
+        <a class="nav__link" href="#visitanos" data-nav="visitanos">Visítanos</a>
+      </nav>
+
+      <a class="btn btn--copper btn--sm nav__cta" href="tel:+18402557250">
+        <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
+        <span>Llamar para tu cita</span>
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+        <svg class="ico ico-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+        <svg class="ico ico-close" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <nav class="mmenu" id="mobile-menu" aria-label="Menú móvil">
+    <a class="mmenu__link" href="#servicios" data-nav="servicios"><small>01</small>Servicios</a>
+    <a class="mmenu__link" href="#estilo" data-nav="estilo"><small>02</small>El estilo</a>
+    <a class="mmenu__link" href="#resenas" data-nav="resenas"><small>03</small>Reseña</a>
+    <a class="mmenu__link" href="#visitanos" data-nav="visitanos"><small>04</small>Visítanos</a>
+    <div class="mmenu__foot">
+      <a class="mmenu__call" href="tel:+18402557250">
+        <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
+        Llamar para tu cita · (840) 255-7250
+      </a>
+      <p class="mmenu__addr">
+        <strong>Stay Sharp Barbershop</strong>
+        108 8th St, Redlands, CA 92373
+      </p>
+    </div>
+  </nav>
+</header>
+
+<main id="contenido">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow"><i></i>Barbería en Redlands, California</p>
+
+        <h1 class="hero__title" id="hero-title" aria-label="Stay Sharp Barbershop">
+          <span class="hero__line hero__line--stay"><span class="hero__stay" aria-hidden="true">Stay</span></span>
+          <span class="hero__line hero__line--sharp"><span class="hero__sharp" aria-hidden="true">Sharp</span></span>
+          <span class="hero__line hero__line--barber"><span class="hero__barber" aria-hidden="true"><i></i>Barbershop<i></i></span></span>
+        </h1>
+        <span class="hero__slash" aria-hidden="true"></span>
+
+        <p class="hero__lead">Corte de cabello, fade y barba con acabado limpio y atención al detalle. Estamos en el 108 8th St, en Redlands, California.</p>
+
+        <p class="hero__loc">
+          <span class="hero__loc-tag"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>Nueva ubicación</span>
+          <span class="hero__loc-addr">108 8th St, Redlands, CA<span class="hero__loc-zip"> 92373</span></span>
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--copper" href="tel:+18402557250">
+            <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
+            <span>Llamar para tu cita</span>
+          </a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Stay+Sharp+Barbershop+108+8th+St+Redlands+CA+92373" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>
+            <span>Cómo llegar</span>
+          </a>
+        </div>
+
+        <div class="hero__rating-row">
+          <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=Stay+Sharp+Barbershop+108+8th+St+Redlands+CA+92373" target="_blank" rel="noopener" aria-label="4.4 de 5 estrellas, 143 reseñas en Google. Abrir en Google Maps">
+            <span class="rating__score" aria-hidden="true">4.4</span>
+            <span class="rating__col">
+              <span class="stars" aria-hidden="true">
+                <span class="stars__base">
+                  <svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg>
+                </span>
+                <span class="stars__fill">
+                  <svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg>
+                </span>
+              </span>
+              <span class="rating__meta"><b>143 reseñas</b> en Google</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="stage" aria-hidden="true">
+          <div class="stage__glow"></div>
+          <span class="stage__dot stage__dot--a"></span>
+          <span class="stage__dot stage__dot--b"></span>
+          <span class="stage__dot stage__dot--c"></span>
+
+          <div class="stage__ring">
+            <svg viewBox="0 0 500 500" aria-hidden="true">
+              <defs>
+                <path id="seal-circle" d="M250,250 m-214,0 a214,214 0 1,1 428,0 a214,214 0 1,1 -428,0"/>
+              </defs>
+              <circle cx="250" cy="250" r="240" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1"/>
+              <text><textPath href="#seal-circle" startOffset="0">STAY SHARP BARBERSHOP &#8226; REDLANDS CALIFORNIA &#8226; 108 8TH ST &#8226; </textPath></text>
+            </svg>
+          </div>
+
+          <div class="stage__disc">
+            <div class="pole">
+              <span class="pole__cap"></span>
+              <span class="pole__glass">
+                <span class="pole__stripes"></span>
+                <span class="pole__shine"></span>
+              </span>
+              <span class="pole__cap"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <span class="hero__cue" aria-hidden="true"><i></i>Desliza</span>
+    </div>
+  </section>
+
+  <!-- ===== CINTA DE SERVICIOS ===== -->
+  <div class="ribbon" role="region" aria-label="Servicios y ubicación">
+    <div class="container ribbon__in">
+      <span class="ribbon__item">Corte de cabello</span>
+      <svg class="ribbon__sep" aria-hidden="true"><use href="#i-star"></use></svg>
+      <span class="ribbon__item ribbon__item--copper">Fade / degradado</span>
+      <svg class="ribbon__sep" aria-hidden="true"><use href="#i-star"></use></svg>
+      <span class="ribbon__item">Arreglo de barba</span>
+      <svg class="ribbon__sep" aria-hidden="true"><use href="#i-star"></use></svg>
+      <span class="ribbon__item ribbon__item--copper">Diseño de línea</span>
+      <svg class="ribbon__sep" aria-hidden="true"><use href="#i-star"></use></svg>
+      <span class="ribbon__item">Redlands, California</span>
+    </div>
+  </div>
+
+  <!-- ===== SERVICIOS ===== -->
+  <section class="sec sec--light grainy" id="servicios" aria-labelledby="servicios-title">
+    <div class="container">
+      <div class="sec-head">
+        <div data-reveal>
+          <p class="eyebrow"><b>01</b><i></i>Servicios</p>
+          <h2 id="servicios-title">Corte, fade y barba <span class="accent">bien hechos.</span></h2>
+        </div>
+        <div class="sec-head__aside" data-reveal>
+          <p>Cuatro servicios de barbería para traer tu estilo al día. Llegas, platícamos lo que buscas y nos ponemos a trabajar.</p>
+        </div>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-wrap" data-reveal>
+          <a class="svc" href="#agenda" aria-label="Corte de cabello — ir a agendar tu cita">
+            <div class="svc__top">
+              <span class="svc__icon" aria-hidden="true"><svg class="ico"><use href="#i-scissors"></use></svg></span>
+              <span class="svc__num" aria-hidden="true">01</span>
+            </div>
+            <h3>Corte de cabello</h3>
+            <p>Un corte limpio y bien terminado, hecho a tu medida. Te escuchamos primero y trabajamos el estilo que buscas.</p>
+            <span class="svc__link">
+              <span>Agendar cita</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="svc-wrap" data-reveal>
+          <a class="svc" href="#agenda" aria-label="Fade o degradado — ir a agendar tu cita">
+            <div class="svc__top">
+              <span class="svc__icon" aria-hidden="true"><svg class="ico"><use href="#i-clipper"></use></svg></span>
+              <span class="svc__num" aria-hidden="true">02</span>
+            </div>
+            <h3>Fade / degradado</h3>
+            <p>Degradado parejo y bien difuminado, con transiciones limpias que se ven bien de cerca y aguantan la semana.</p>
+            <span class="svc__link">
+              <span>Agendar cita</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="svc-wrap" data-reveal>
+          <a class="svc" href="#agenda" aria-label="Arreglo de barba — ir a agendar tu cita">
+            <div class="svc__top">
+              <span class="svc__icon" aria-hidden="true"><svg class="ico"><use href="#i-razor"></use></svg></span>
+              <span class="svc__num" aria-hidden="true">03</span>
+            </div>
+            <h3>Arreglo de barba</h3>
+            <p>Perfilado y arreglo de barba para dejar el rostro limpio y la barba con forma. El complemento ideal para un buen corte.</p>
+            <span class="svc__link">
+              <span>Agendar cita</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="svc-wrap" data-reveal>
+          <a class="svc" href="#agenda" aria-label="Diseño de línea — ir a agendar tu cita">
+            <div class="svc__top">
+              <span class="svc__icon" aria-hidden="true"><svg class="ico"><use href="#i-line"></use></svg></span>
+              <span class="svc__num" aria-hidden="true">04</span>
+            </div>
+            <h3>Diseño de línea</h3>
+            <p>Líneas y contornos definidos para cerrar el corte con intención. Es el detalle que separa un buen corte de uno impecable.</p>
+            <span class="svc__link">
+              <span>Agendar cita</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <p class="svc-note" data-reveal>Precios y disponibilidad: confírmalos al <a href="tel:+18402557250">(840) 255-7250</a></p>
+    </div>
+  </section>
+
+  <!-- ===== EL ESTILO ===== -->
+  <section class="sec sec--dark grainy style" id="estilo" aria-labelledby="estilo-title">
+    <div class="container style__grid">
+      <div data-reveal>
+        <p class="eyebrow"><b>02</b><i></i>El estilo Stay Sharp</p>
+        <h2 id="estilo-title">Oficio de barrio, <span class="accent">hecho con calma.</span></h2>
+        <p class="style__lead">Stay Sharp es una barbería en Redlands, California. Aquí lo importante es que salgas conforme con tu corte: te escuchamos, cuidamos cada terminación y le damos su tiempo a cada cabeza.</p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <span class="pillar__num" aria-hidden="true">01</span>
+            <div>
+              <h3>Corte a tu medida</h3>
+              <p>Hablamos claro antes de cortar: qué te gusta, qué no y qué tanto quieres cambiar. El corte se trabaja a partir de ahí, no de una plantilla.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar__num" aria-hidden="true">02</span>
+            <div>
+              <h3>Detalle en cada pasada</h3>
+              <p>Fade, barba y líneas se revisan hasta quedar parejos. El acabado es lo que se nota al día siguiente, no solo al salir de la silla.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar__num" aria-hidden="true">03</span>
+            <div>
+              <h3>Buen ambiente</h3>
+              <p>Un espacio tranquilo y buena conversación. Así lo describen quienes ya se sentaron en la silla: amables, divertidos y buenos para lo que hacen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sign-wrap" data-reveal aria-hidden="true">
+        <div class="sign">
+          <span class="sign__kicker">Barbershop · Redlands, CA</span>
+          <div class="sign__tools">
+            <svg class="sign__tool"><use href="#i-scissors"></use></svg>
+            <span class="sign__mono">SS</span>
+          </div>
+          <p class="sign__name">Stay Sharp</p>
+          <p class="sign__sub">Barbershop</p>
+          <div class="sign__orn"><span></span><i>◆</i><span></span></div>
+          <p class="sign__plate">108 8th St · Redlands, CA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESEÑA ===== -->
+  <section class="sec sec--light grainy review" id="resenas" aria-labelledby="resenas-title">
+    <div class="container review__grid">
+      <div data-reveal>
+        <p class="eyebrow"><b>03</b><i></i>Reseñas</p>
+        <h2 id="resenas-title">Buen corte, <span class="accent">buena plática.</span></h2>
+        <p class="review__lead">En Google, quienes ya pasaron por Stay Sharp destacan tres cosas: los cortes, el precio y el trabajo. Y de paso, la nueva ubicación en 108 8th St.</p>
+
+        <div class="chips">
+          <span class="chips__label">Temas que se repiten en las reseñas</span>
+          <div class="chips__row">
+            <span class="chip">Cortes</span>
+            <span class="chip">Precio</span>
+            <span class="chip">Trabajo</span>
+          </div>
+        </div>
+
+        <div class="review__score">
+          <span class="review__num" aria-hidden="true">4.4</span>
+          <div class="review__score-col">
+            <span class="stars stars--light" aria-hidden="true">
+              <span class="stars__base">
+                <svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg>
+              </span>
+              <span class="stars__fill">
+                <svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg><svg class="ico ico-star"><use href="#i-star"></use></svg>
+              </span>
+            </span>
+            <strong>4.4 de 5 estrellas · 143 reseñas en Google</strong>
+            <span>Datos públicos de Google Maps al 19 dic 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="quote-card" data-reveal>
+        <span class="quote-card__kicker">Reseña en Google</span>
+        <blockquote>
+          <p>Todos los chicos son amables, divertidos y saben lo que hacen. La nueva ubicación es mucho mejor que la anterior.</p>
+        </blockquote>
+        <figcaption class="quote-card__by">
+          <span class="quote-card__avatar" aria-hidden="true">GK</span>
+          <span class="quote-card__who">
+            <span class="quote-card__name">Glenn K. · reseña en Google</span>
+            <span class="quote-card__meta">Texto traducido por Google</span>
+          </span>
+          <a class="quote-card__link" href="https://www.google.com/maps/search/?api=1&amp;query=Stay+Sharp+Barbershop+108+8th+St+Redlands+CA+92373" target="_blank" rel="noopener">
+            Ver en Google
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== VISÍTANOS ===== -->
+  <section class="sec sec--cream grainy" id="visitanos" aria-labelledby="visitanos-title">
+    <div class="container">
+      <div class="sec-head">
+        <div data-reveal>
+          <p class="eyebrow"><b>04</b><i></i>Visítanos</p>
+          <h2 id="visitanos-title">Nos encuentras <span class="accent">en 8th St.</span></h2>
+        </div>
+        <div class="sec-head__aside" data-reveal>
+          <p>Nueva ubicación en el 108 8th St, Redlands, California. Llámanos para tu cita y revisa el horario antes de venir.</p>
+        </div>
+      </div>
+
+      <div class="visit__grid">
+        <div class="info" data-reveal>
+          <div class="info__top">
+            <div>
+              <span class="label"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>Dirección</span>
+              <p class="info__addr">108 8th St<br>Redlands, CA 92373</p>
+              <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=Stay+Sharp+Barbershop+108+8th+St+Redlands+CA+92373" target="_blank" rel="noopener">
+                Cómo llegar
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
+              </a>
+            </div>
+            <div>
+              <span class="label"><svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>Teléfono</span>
+              <a class="info__phone" href="tel:+18402557250">(840) 255-7250</a>
+              <span class="info__note">Llámanos para tu cita.</span>
+            </div>
+          </div>
+
+          <div class="hours">
+            <div class="hours__head">
+              <span class="label"><svg class="ico" aria-hidden="true"><use href="#i-clock"></use></svg>Horario</span>
+              <span class="hours__tz">Hora local de Redlands, CA</span>
+            </div>
+            <ul class="hours__list" aria-label="Horario de atención">
+              <li data-day="1"><span class="hours__day">Lunes</span><span class="hours__time">9:00 a.m. – 5:00 p.m.</span></li>
+              <li data-day="2"><span class="hours__day">Martes</span><span class="hours__time">9:00 a.m. – 6:00 p.m.</span></li>
+              <li data-day="3"><span class="hours__day">Miércoles</span><span class="hours__time">9:00 a.m. – 6:00 p.m.</span></li>
+              <li data-day="4"><span class="hours__day">Jueves</span><span class="hours__time">9:00 a.m. – 6:00 p.m.</span></li>
+              <li data-day="5"><span class="hours__day">Viernes</span><span class="hours__time">9:00 a.m. – 6:00 p.m.</span></li>
+              <li data-day="6"><span class="hours__day">Sábado</span><span class="hours__time">9:00 a.m. – 5:00 p.m.</span></li>
+              <li data-day="0"><span class="hours__day">Domingo</span><span class="hours__time">10:00 a.m. – 4:00 p.m.</span></li>
+            </ul>
+            <p class="info__foot">¿Quieres confirmar lugar hoy? Llámanos al <a href="tel:+18402557250">(840) 255-7250</a>.</p>
+          </div>
+
+          <div class="info__actions">
+            <a class="btn btn--copper btn--sm" href="tel:+18402557250">
+              <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
+              <span>Llamar para tu cita</span>
+            </a>
+            <a class="btn btn--outline-dark btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Stay+Sharp+Barbershop+108+8th+St+Redlands+CA+92373" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>
+              <span>Cómo llegar</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="map" data-reveal>
+          <div class="map__bar">
+            <span><i class="pulse" aria-hidden="true"></i>108 8th St, Redlands, CA</span>
+            <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=Stay+Sharp+Barbershop+108+8th+St+Redlands+CA+92373" target="_blank" rel="noopener">
+              Abrir en Google Maps
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
+            </a>
+          </div>
+          <div class="map__frame">
+            <iframe
+              title="Mapa de Stay Sharp Barbershop en 108 8th St, Redlands, CA 92373"
+              src="https://www.google.com/maps?q=Stay+Sharp+Barbershop+108+8th+St+Redlands+CA+92373&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA FINAL ===== -->
+  <section class="cta grainy" id="agenda" aria-labelledby="cta-title">
+    <div class="cta__pole cta__pole--l pole" aria-hidden="true">
+      <span class="pole__cap"></span>
+      <span class="pole__glass"><span class="pole__stripes"></span><span class="pole__shine"></span></span>
+      <span class="pole__cap"></span>
+    </div>
+    <div class="cta__pole cta__pole--r pole" aria-hidden="true">
+      <span class="pole__cap"></span>
+      <span class="pole__glass"><span class="pole__stripes"></span><span class="pole__shine"></span></span>
+      <span class="pole__cap"></span>
+    </div>
+
+    <div class="container cta__in">
+      <p class="eyebrow" data-reveal><b>05</b><i></i>Agenda tu corte</p>
+      <h2 id="cta-title" data-reveal>
+        <span>¿Nos vemos</span>
+        <span class="accent">en la silla?</span>
+      </h2>
+      <p class="cta__lead" data-reveal>Llama y agenda tu cita en Stay Sharp Barbershop. Estamos en el 108 8th St, Redlands, California.</p>
+      <div data-reveal>
+        <a class="cta__phone" href="tel:+18402557250" aria-label="Llamar al (840) 255-7250 para agendar tu cita">(840) 255-7250</a>
+      </div>
+      <div class="cta__actions" data-reveal>
+        <a class="btn btn--copper" href="tel:+18402557250">
+          <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
+          <span>Llamar para tu cita</span>
+        </a>
+        <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Stay+Sharp+Barbershop+108+8th+St+Redlands+CA+92373" target="_blank" rel="noopener">
+          <svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>
+          <span>Cómo llegar</span>
+        </a>
+      </div>
+      <p class="cta__meta" data-reveal>Lun–Dom · 108 8th St, Redlands, CA</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer grainy">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="#inicio" aria-label="Stay Sharp Barbershop — ir al inicio">
+          <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22.5" fill="#111111" stroke="#C77B3C" stroke-width="1.5"/>
+            <circle cx="24" cy="24" r="18" fill="none" stroke="#FAF7F2" stroke-opacity=".28" stroke-width="1"/>
+            <text x="24" y="30.5" text-anchor="middle" font-family="'Bebas Neue',Impact,sans-serif" font-size="20" letter-spacing="1" fill="#FAF7F2">SS</text>
+            <circle cx="24" cy="7.6" r="1.5" fill="#C77B3C"/>
+          </svg>
+          <span class="brand__txt">
+            <span class="brand__name">Stay Sharp</span>
+            <span class="brand__sub">Barbershop</span>
+          </span>
+        </a>
+        <p>Barbería en Redlands, California. Corte de cabello, fade / degradado, arreglo de barba y diseño de línea.</p>
+        <p class="footer__rating">
+          <svg class="ico ico-star" aria-hidden="true"><use href="#i-star"></use></svg>
+          4.4 de 5 · 143 reseñas en Google
+        </p>
+      </div>
+
+      <nav class="footer__col" aria-label="Enlaces del pie">
+        <h2 class="footer__h">Explora</h2>
+        <div class="footer__list">
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#estilo">El estilo</a>
+          <a href="#resenas">Reseña</a>
+          <a href="#visitanos">Visítanos</a>
+          <a href="#agenda">Agenda tu corte</a>
+        </div>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__h">Contacto</h2>
+        <address>108 8th St<br>Redlands, CA 92373</address>
+        <a class="footer__contact-link" href="tel:+18402557250">(840) 255-7250</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2026 Stay Sharp Barbershop</p>
+      <p class="footer__demo">Vista previa de demostración · Diseño: <strong>LYM Villeda</strong></p>
+      <p>Información pública de Google Maps al 19 dic 2026</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Barra fija de conversión en móvil (<768px) -->
+<nav class="mobile-bar" aria-label="Acciones rápidas">
+  <div class="mobile-bar__in">
+    <a class="mobile-bar__btn mobile-bar__btn--call" href="tel:+18402557250" aria-label="Llamar al (840) 255-7250 para agendar tu cita">
+      <svg class="ico" aria-hidden="true"><use href="#i-phone"></use></svg>
+      <span>Llamar</span>
+    </a>
+    <a class="mobile-bar__btn mobile-bar__btn--map" href="https://www.google.com/maps/search/?api=1&amp;query=Stay+Sharp+Barbershop+108+8th+St+Redlands+CA+92373" target="_blank" rel="noopener">
+      <svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>
+      <span>Cómo llegar</span>
+    </a>
+  </div>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "@id": "https://demo-stay-sharp-barbershop.villeda.com.mx/#barbershop",
+  "name": "Stay Sharp Barbershop",
+  "description": "Barbería en Redlands, California. Corte de cabello, fade / degradado, arreglo de barba y diseño de línea.",
+  "url": "https://demo-stay-sharp-barbershop.villeda.com.mx/",
+  "telephone": "+1-840-255-7250",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "108 8th St",
+    "addressLocality": "Redlands",
+    "addressRegion": "CA",
+    "postalCode": "92373",
+    "addressCountry": "US"
+  },
+  "areaServed": "Redlands, California",
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Stay+Sharp+Barbershop+108+8th+St+Redlands+CA+92373",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Sunday"],
+      "opens": "10:00",
+      "closes": "16:00"
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var toArray = function (list) { return Array.prototype.slice.call(list); };
+
+  try {
+    var header = document.getElementById('site-header');
+    var toggle = header ? header.querySelector('.nav__toggle') : null;
+    var menu = document.getElementById('mobile-menu');
+    var mobileQuery = window.matchMedia('(max-width: 980px)');
+
+    /* 1. Nav: 76px arriba → 64px tras scroll > 80px */
+    var onScroll = function () {
+      if (!header) return;
+      header.classList.toggle('is-scrolled', window.scrollY > 80);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* 2. Menú móvil: teclado, Escape y foco contenido */
+    var setMenu = function (open, returnFocus) {
+      if (!header || !toggle || !menu) return;
+      var wasOpen = header.classList.contains('menu-open');
+      header.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      root.style.overflow = open ? 'hidden' : '';
+      root.classList.toggle('menu-locked', open);
+      if (open && !wasOpen) {
+        var first = menu.querySelector('a[href]');
+        if (first) window.setTimeout(function () {
+          if (header.classList.contains('menu-open')) first.focus();
+        }, 70);
+      }
+      if (!open && returnFocus) toggle.focus();
+    };
+
+    if (header && toggle && menu) {
+      toggle.addEventListener('click', function () {
+        setMenu(!header.classList.contains('menu-open'), false);
+      });
+      menu.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setMenu(false, false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!header.classList.contains('menu-open')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setMenu(false, true);
+          return;
+        }
+        if (e.key === 'Tab') {
+          var focusables = [toggle].concat(toArray(menu.querySelectorAll('a[href], button')));
+          var firstEl = focusables[0];
+          var lastEl = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === firstEl) {
+            e.preventDefault();
+            lastEl.focus();
+          } else if (!e.shiftKey && document.activeElement === lastEl) {
+            e.preventDefault();
+            firstEl.focus();
+          }
+        }
+      });
+      var closeOnDesktop = function (e) {
+        if (e.matches && header.classList.contains('menu-open')) setMenu(false, false);
+      };
+      if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', closeOnDesktop);
+      else if (mobileQuery.addListener) mobileQuery.addListener(closeOnDesktop);
+    }
+
+    /* 3. Reveals: IO threshold .12, rootMargin -40px, Y 18px, stagger 60ms (máx. 240ms), una sola vez */
+    var revealEls = toArray(document.querySelectorAll('[data-reveal]'));
+    var revealOnce = function (el) {
+      var siblings = el.parentElement ? toArray(el.parentElement.children).filter(function (c) {
+        return c.hasAttribute('data-reveal');
+      }) : [el];
+      var idx = Math.max(0, siblings.indexOf(el));
+      var delay = Math.min(idx * 60, 240);
+      el.style.transitionDelay = delay + 'ms';
+      el.classList.add('is-in');
+      window.setTimeout(function () { el.style.transitionDelay = ''; }, 980);
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          revealOnce(entry.target);
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    }
+
+    /* 4. Sección activa en la navegación (franja central del viewport) */
+    var navLinks = toArray(document.querySelectorAll('[data-nav]'));
+    var setActive = function (id) {
+      navLinks.forEach(function (link) {
+        var active = !!id && link.getAttribute('data-nav') === id;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    if ('IntersectionObserver' in window && navLinks.length) {
+      var navIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var id = entry.target.id;
+          setActive(id === 'inicio' || id === 'agenda' ? '' : id);
+        });
+      }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
+      ['inicio', 'servicios', 'estilo', 'resenas', 'visitanos', 'agenda'].forEach(function (id) {
+        var sec = document.getElementById(id);
+        if (sec) navIO.observe(sec);
+      });
+    }
+
+    /* 5. Resaltar el día de hoy (hora del Pacífico) en el horario */
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short' }).format(new Date());
+      var dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      var today = dayMap[parts];
+      var row = document.querySelector('.hours__list li[data-day="' + today + '"]');
+      if (row) {
+        row.classList.add('is-today');
+        var flag = document.createElement('span');
+        flag.className = 'today-flag';
+        flag.textContent = 'Hoy';
+        var day = row.querySelector('.hours__day');
+        if (day) day.appendChild(flag);
+      }
+    } catch (errDay) { /* Sin resaltado si el navegador no soporta zonas horarias */ }
+  } catch (err) {
+    /* Si algo falla, todo el contenido queda visible */
+    root.classList.remove('js');
+    root.classList.remove('menu-locked');
+    if (typeof console !== 'undefined' && console.warn) console.warn('Stay Sharp: modo sin animaciones', err);
+  }
+})();
+</script>
+<div style="background:#111;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:18px 16px 90px">Demostración de diseño por VILLEDA. No es un sitio oficial.<br><a href="/aviso-demo" style="color:#fff;text-decoration:underline">Aviso legal</a> · <a href="/aviso-de-privacidad" style="color:#fff;text-decoration:underline">Privacidad</a> · <a href="/terminos" style="color:#fff;text-decoration:underline">Términos</a> · <a href="/cookies" style="color:#fff;text-decoration:underline">Cookies</a></div></body>
+</html>
