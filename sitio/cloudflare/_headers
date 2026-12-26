@@ -16,3 +16,6 @@
 
 /brite*
   X-Robots-Tag: noindex, nofollow
+
+/happysmiles*
+  X-Robots-Tag: noindex, nofollow
