@@ -371,6 +371,11 @@ function legales(ctx) {
   const s = ctx.sitio, L = s.legal;
   const resp = esc(L.responsable), dom = esc(L.domicilio), mail = esc(L.email_privacidad);
   return [
+    { ruta: '/aviso-sitios', titulo: 'Aviso legal de sitios desarrollados', descripcion: 'Aviso legal de los sitios, propuestas y demos desarrollados por VILLEDA para negocios.', html: `
+<h2>Quién hace qué</h2><p>VILLEDA desarrolla sitios, propuestas y demos para negocios. Cada negocio es responsable de sus productos, servicios, precios, publicidad y de los datos personales que reciba. Los nombres y marcas pertenecen a sus titulares.</p>
+<h2>Información y responsabilidad</h2><p>El contenido es informativo, puede cambiar o ser ilustrativo y debe confirmarse con el negocio. No constituye consejo médico, legal ni financiero y no garantiza resultados. En la medida que la ley lo permita, VILLEDA no responde por daños derivados de su uso ni de servicios de terceros enlazados. Nada de esto limita tus derechos como consumidor.</p>
+<h2>Datos personales</h2><p>No envíes datos sensibles. Los formularios, llamadas, WhatsApp y mapas usan servicios de terceros con sus propias políticas.</p>
+<h2>Correcciones o retiro</h2><p>Si eres titular de una marca, foto o reseña y quieres que se corrija o retire, escribe a <a href="mailto:lmvdmex@gmail.com">lmvdmex@gmail.com</a>.</p>` },
     { ruta: '/aviso-demo', titulo: 'Aviso sobre demos y propuestas', descripcion: `Aviso legal de las demostraciones y propuestas de diseño de ${s.nombre}. Legal notice for design concepts and demos.`, html: `
 <h2>Demostración, no sitio oficial</h2><p>Las demos y propuestas publicadas por VILLEDA son conceptos de diseño. No son páginas oficiales de los negocios que aparecen mientras cada negocio no las apruebe. Los nombres, logotipos y marcas pertenecen a sus titulares.</p>
 <h2>Sin garantías ni consejo profesional</h2><p>El contenido es ilustrativo y puede contener errores; confirma precios, servicios y horarios con el negocio. No es consejo médico, dental ni legal, no crea relación médico-paciente y no garantiza resultados. En la medida que la ley lo permita, VILLEDA no responde por decisiones tomadas con base en una demo.</p>
