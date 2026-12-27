@@ -64,7 +64,7 @@ const hoursList = (o) => `<dl class="hours">${o.hoursText.map(([d, h]) => `<div>
 const ratingLine = (o) => `<a class="rating" href="${mapSearch(o)}" rel="noopener" target="_blank">${icon('star', 'ic star')}<strong>${o.rating}</strong> <span>${tx(`${o.reviews} Google reviews`, `${o.reviews} reseñas en Google`)}</span></a>`;
 
 function mapCard(o, { heading = 'h3', link = true } = {}) {
-  return `<article class="place">
+  return `<article class="place" data-office="${o.id}" data-mine="${tx('Your office', 'Tu oficina')}">
   <div class="frame"><iframe src="${esc(mapEmbed(o))}" title="${tx('Map of Happy Smiles in', 'Mapa de Happy Smiles en')} ${o.city}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
   <div class="address">
     <${heading}>${t(o.name)}</${heading}>
@@ -81,7 +81,12 @@ function mapCard(o, { heading = 'h3', link = true } = {}) {
 </article>`;
 }
 
-const smile = () => `<svg class="smile" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 14C360 96 1080 96 1440 14V90H0Z"/><path class="line" pathLength="1" d="M0 14C360 96 1080 96 1440 14"/></svg>`;
+// Título palabra por palabra, el gesto de VILLEDA: cada palabra sube desde una máscara.
+const h1 = (text) => `<h1 aria-label="${esc(text)}">${text.split(' ').map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ')}</h1>`;
+
+// La curva amarilla va en su propia capa para poder dibujarse sola.
+const curve = (cls, d) => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 1440 90" preserveAspectRatio="none" focusable="false"><path class="${d.endsWith('Z') ? 'fill' : 'line'}" d="${d}"/></svg>`;
+const smile = () => `<div class="smile" aria-hidden="true">${curve('', 'M0 14C360 96 1080 96 1440 14V90H0Z')}${curve('draw', 'M0 14C360 96 1080 96 1440 14')}</div>`;
 
 const serviceOptions = () => [['checkup', tx('Checkup or cleaning', 'Revisión o limpieza')], ...TREATMENTS.map((x) => [x.slug, t(x.name)]), ['not-sure', tx('Not sure yet', 'Todavía no sé')]];
 
@@ -139,10 +144,12 @@ function booking({ only, service = '' } = {}) {
 </section>`;
 }
 
-function header(page) {
+function header(page, noindex) {
+  const cur = (p) => (p === page && !noindex ? ' aria-current="page"' : '');
+  const here = (dir) => (page.startsWith(dir) ? ' here' : '');
   const home = url('');
   const other = url(page, L ? 'en' : 'es');
-  const links = `<a href="${url('team/')}">${tx('Our team', 'Equipo')}</a>
+  const links = `<a href="${url('team/')}"${cur('team/')}>${tx('Our team', 'Equipo')}</a>
       <a href="${home}#visit">${tx('New patients', 'Pacientes nuevos')}</a>
       <a href="${home}#financing">${tx('Financing', 'Financiamiento')}</a>`;
   const branches = OFFICES.map((o) => `<a href="${url(`locations/${o.id}/`)}">${o.city}</a>`).join('') + `<a href="${home}#locations">${tx('All locations', 'Todas las sucursales')}</a>`;
@@ -151,10 +158,10 @@ function header(page) {
   <div class="wrap bar">
     <a class="logo" href="${home}"><img src="${asset('logo.png')}" width="396" height="185" alt="Happy Smiles"></a>
     <nav class="desk" aria-label="${tx('Main', 'Principal')}">
-      <a href="${home}">${tx('Home', 'Inicio')}</a>
-      <details class="drop"><summary>${tx('Treatments', 'Tratamientos')}</summary><div>${treatments}</div></details>
+      <a href="${home}"${cur('')}>${tx('Home', 'Inicio')}</a>
+      <details class="drop${here('treatments/')}"><summary>${tx('Treatments', 'Tratamientos')}</summary><div>${treatments}</div></details>
       ${links}
-      <details class="drop end"><summary>${tx('Locations', 'Sucursales')}</summary><div>${branches}</div></details>
+      <details class="drop end${here('locations/')}"><summary>${tx('Locations', 'Sucursales')}</summary><div>${branches}</div></details>
     </nav>
     <a class="lang" href="${other}" hreflang="${L ? 'en' : 'es'}" lang="${L ? 'en' : 'es'}">${L ? 'English' : 'Español'}</a>
     <a class="btn btn-sun desk-book" href="#book">${tx('Book', 'Agendar')}</a>
@@ -168,7 +175,7 @@ function header(page) {
 function footer(branch) {
   return `<footer class="foot">
   <div class="wrap foot-grid">
-    <div><p class="foot-brand">Happy Smiles Dental</p><p>${tx('Your smile is our goal.', 'Tu sonrisa es nuestra meta.')}</p>
+    <div><svg class="grin" viewBox="0 0 104 30" aria-hidden="true" focusable="false"><path d="M6 6c20 24 72 24 92 0"/></svg><p class="foot-brand">Happy Smiles Dental</p><p>${tx('Your smile is our goal.', 'Tu sonrisa es nuestra meta.')}</p>
       <p><a href="mailto:${BRAND.email}">${BRAND.email}</a></p>
       <p><a href="${BRAND.instagram}" target="_blank" rel="noopener">Instagram</a> <a href="${BRAND.facebook}" target="_blank" rel="noopener">Facebook</a></p></div>
     ${(branch ? [branch] : OFFICES).map((o) => `<div data-office="${o.id}" data-city="${o.city}"><p><strong><a href="${url(`locations/${o.id}/`)}">${o.city}</a></strong></p><p>${o.street}<br>${o.locality}, CA ${o.zip}</p><p>${tel(o, 'footer', '', o.phone)}</p></div>`).join('')}
@@ -226,14 +233,14 @@ ${noindex ? '' : `<link rel="canonical" href="${ORIGIN + url(page)}">
 <link rel="preload" href="${asset('inter.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://happysmilesla.com">
 <link rel="stylesheet" href="${asset('site.css')}">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(performance.getEntriesByType('navigation')[0].type==='back_forward')document.documentElement.classList.add('still')}catch(e){}</script>
 ${lang === 'en' && !noindex ? autoLang(url(page, 'es')) : ''}
 ${tagScript()}<script src="${asset('site.js')}" defer></script>
 ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body${branch ? ` data-office="${branch.id}"` : ''}>
 <a class="skip" href="#main">${tx('Skip to content', 'Saltar al contenido')}</a>
-${PROD ? '' : `<p class="banner">${tx('Redesign proposal by VILLEDA. This is not the official website.', 'Propuesta de rediseño de VILLEDA. No es el sitio oficial.')}</p>`}
-${header(page)}
+${PROD ? '' : `<p class="banner">${tx('Redesign proposal by VILLEDA. This is not the official website.', 'Propuesta de rediseño de VILLEDA. No es el sitio oficial.')} <button type="button" class="replay">${tx('Replay animations', 'Repetir animaciones')}</button></p>`}
+${header(page, noindex)}
 <main id="main">
 ${body}
 </main>
@@ -263,7 +270,7 @@ function home() {
   <div class="wrap hero-grid">
     <div>
       <p class="kicker">${tx('Family dentistry in Los Angeles, Lynwood and Whittier', 'Dentista familiar en Los Ángeles, Lynwood y Whittier')}</p>
-      <h1>${tx('A healthier smile starts with feeling comfortable.', 'Una sonrisa saludable comienza con confianza.')}</h1>
+      ${h1(tx('A healthier smile starts with feeling comfortable.', 'Una sonrisa saludable comienza con confianza.'))}
       <p class="lead">${tx('Personalized dental care for every member of your family, in English and Spanish.', 'Atención dental personalizada para toda tu familia, en inglés y español.')}</p>
       <p class="actions"><a class="btn btn-sun" href="#book">${tx('Request an appointment', 'Solicitar una cita')}</a>${tel(MAIN, 'hero', 'btn btn-ghost', `${icon('phone')}<span>${tx('Call', 'Llamar')} ${MAIN.phone}</span>`)}</p>
     </div>
@@ -274,7 +281,7 @@ function home() {
 
 <section class="ratings" aria-label="${tx('Google ratings', 'Calificaciones en Google')}">
   <div class="wrap ratings-grid">
-    ${OFFICES.map((o) => `<a href="${url(`locations/${o.id}/`)}"><strong>${o.rating}</strong><span>${icon('star', 'ic star')}${o.city}<small>${tx(`${o.reviews} Google reviews`, `${o.reviews} reseñas en Google`)}</small></span></a>`).join('')}
+    ${OFFICES.map((o) => `<a href="${url(`locations/${o.id}/`)}"><strong>${o.rating}</strong><span>${icon('star', 'ic star')}${o.city}<small>${tx(`<b data-count>${o.reviews}</b> Google reviews`, `<b data-count>${o.reviews}</b> reseñas en Google`)}</small></span></a>`).join('')}
   </div>
   <p class="wrap fine">${tx('Ratings as shown on Google Maps in December 2026.', 'Calificaciones de Google Maps en diciembre de 2026.')}</p>
 </section>
@@ -309,7 +316,7 @@ function home() {
 
 <section class="about" aria-labelledby="about-title">
   <div class="wrap split">
-    <figure class="founders">${pic(PHOTOS.founders)}<figcaption>${tx('The founders of Happy Smiles Dental', 'Los fundadores de Happy Smiles Dental')}</figcaption></figure>
+    <figure class="founders"><div class="mask">${pic(PHOTOS.founders)}</div><figcaption>${tx('The founders of Happy Smiles Dental', 'Los fundadores de Happy Smiles Dental')}</figcaption></figure>
     <div>
       <h2 id="about-title">${tx('Twelve dentists, one front door', 'Doce dentistas en un mismo equipo')}</h2>
       <blockquote><p>${tx('“Every smile tells a story, and our mission is to make yours one you are proud to share.”', '“Cada sonrisa cuenta una historia, y nuestra misión es que la tuya sea una que compartas con orgullo.”')}</p><footer>Dr. Rachel Juarez Dardon</footer></blockquote>
@@ -367,7 +374,7 @@ function team() {
   const person = (p, id) => `<li${id ? ` id="${id}"` : ''}>${pic({ src: p.photo, w: 349, h: 431 }, { alt: `${p.name}, ${t(p.role)}` })}<h3>${p.name}</h3><p>${t(p.role)}</p></li>`;
   const crumbs = [[tx('Home', 'Inicio'), ''], [tx('Our team', 'Equipo'), 'team/']];
   const body = `
-<section class="page-head"><div class="wrap">${crumbsHtml(crumbs)}<h1>${tx('The people who take care of you', 'Las personas que te atienden')}</h1><p class="lead">${tx('Twelve dentists and the team behind the front desk and the chair.', 'Doce dentistas y el equipo de la recepción y el consultorio.')}</p></div>${smile()}</section>
+<section class="page-head"><div class="wrap">${crumbsHtml(crumbs)}${h1(tx('The people who take care of you', 'Las personas que te atienden'))}<p class="lead">${tx('Twelve dentists and the team behind the front desk and the chair.', 'Doce dentistas y el equipo de la recepción y el consultorio.')}</p></div>${smile()}</section>
 <section class="founder" id="${founder.id}"><div class="wrap split">
   <div class="portrait">${pic({ src: founder.photo, w: 349, h: 431 }, { alt: `${founder.name}, ${t(founder.role)}` })}</div>
   <div><h2>${founder.name}</h2><p class="role">${t(founder.role)}</p><p>${tx('Dedicated to personalized, compassionate care.', 'Dedicada a una atención personalizada y con compasión.')}</p><blockquote><p>${tx('“Every smile tells a story, and our mission is to make yours one you are proud to share.”', '“Cada sonrisa cuenta una historia, y nuestra misión es que la tuya sea una que compartas con orgullo.”')}</p></blockquote></div>
@@ -389,7 +396,7 @@ function treatment(x) {
   const related = TREATMENTS.filter((y) => y !== x).sort((a, b) => (a.team.some((i) => x.team.includes(i)) ? -1 : 0) - (b.team.some((i) => x.team.includes(i)) ? -1 : 0)).slice(0, 3);
   const body = `
 <section class="page-head t-head"><div class="wrap hero-grid">
-  <div>${crumbsHtml(crumbs)}<h1>${t(x.name)}</h1><p class="lead">${t(x.line)}</p>
+  <div>${crumbsHtml(crumbs)}${h1(t(x.name))}<p class="lead">${t(x.line)}</p>
     <p class="actions"><a class="btn btn-sun" href="#book">${tx('Request an appointment', 'Solicitar una cita')}</a>${tel(MAIN, 'hero', 'btn btn-ghost', `${icon('phone')}<span>${tx('Call', 'Llamar')} ${MAIN.phone}</span>`)}</p></div>
   <div class="shot">${pic(x.image, { eager: true })}</div>
 </div>${smile()}</section>
@@ -419,7 +426,7 @@ function location(o) {
   const page = `locations/${o.id}/`;
   const crumbs = [[tx('Home', 'Inicio'), ''], [t(o.name), page]];
   const body = `
-<section class="page-head"><div class="wrap">${crumbsHtml(crumbs)}<h1>${tx(`Dentist in ${o.city}`, `Dentista en ${o.city === 'Los Angeles' ? 'Los Ángeles' : o.city}`)}</h1><p class="lead">${o.street}. ${t(o.place)}.</p>
+<section class="page-head"><div class="wrap">${crumbsHtml(crumbs)}${h1(tx(`Dentist in ${o.city}`, `Dentista en ${o.city === 'Los Angeles' ? 'Los Ángeles' : o.city}`))}<p class="lead">${o.street}. ${t(o.place)}.</p>
 <p class="actions"><a class="btn btn-sun" href="#book">${tx('Request an appointment', 'Solicitar una cita')}</a>${tel(o, 'hero', 'btn btn-ghost', `${icon('phone')}<span>${tx('Call', 'Llamar')} ${o.phone}</span>`)}</p></div>${smile()}</section>
 <section class="office"><div class="wrap office-grid">
   ${mapCard(o, { heading: 'h2', link: false })}
@@ -445,7 +452,7 @@ const clips = () => (CLIPS.length ? `<ul class="clips">${CLIPS.map((v) => `<li><
 function legal(page, title, lead, desc, sections) {
   const crumbs = [[tx('Home', 'Inicio'), ''], [title, page]];
   const body = `
-<section class="page-head"><div class="wrap">${crumbsHtml(crumbs)}<h1>${title}</h1><p class="lead">${lead}</p></div>${smile()}</section>
+<section class="page-head"><div class="wrap">${crumbsHtml(crumbs)}${h1(title)}<p class="lead">${lead}</p></div>${smile()}</section>
 <section><div class="wrap narrow policy">
 <p class="fine">${tx('Last updated December 27, 2026.', 'Última actualización: 27 de diciembre de 2026.')}${PROD ? '' : ` ${tx('Draft for Happy Smiles to review with its lawyer before it goes on the official website.', 'Borrador para que Happy Smiles lo revise con su abogado antes de publicarlo en su sitio oficial.')}`}</p>
 ${sections.map(([h, ps]) => `<h2>${t(h)}</h2>${ps.map((p) => `<p>${t(p)}</p>`).join('')}`).join('\n')}
@@ -464,7 +471,7 @@ const terms = () => legal('terms/', tx('Terms and conditions', 'Términos y cond
 
 function notFound() {
   const body = `
-<section class="page-head"><div class="wrap"><h1>${tx('We could not find that page', 'No encontramos esa página')}</h1><p class="lead">${tx('It may have moved. Start from the home page or call us.', 'Puede que haya cambiado de lugar. Entra al inicio o llámanos.')}</p><p class="actions"><a class="btn btn-sun" href="${url('')}">${tx('Go to the home page', 'Ir al inicio')}</a></p></div>${smile()}</section>
+<section class="page-head"><div class="wrap">${h1(tx('We could not find that page', 'No encontramos esa página'))}<p class="lead">${tx('It may have moved. Start from the home page or call us.', 'Puede que haya cambiado de lugar. Entra al inicio o llámanos.')}</p><p class="actions"><a class="btn btn-sun" href="${url('')}">${tx('Go to the home page', 'Ir al inicio')}</a></p></div>${smile()}</section>
 ${booking()}`;
   return shell('', { title: tx('Page not found | Happy Smiles', 'Página no encontrada | Happy Smiles'), desc: tx('This page does not exist.', 'Esta página no existe.'), body, noindex: true });
 }

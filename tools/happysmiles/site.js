@@ -41,7 +41,12 @@
   };
 
   // El idioma que elija la persona manda sobre el del dispositivo.
-  d.querySelector('a.lang')?.addEventListener('click', (e) => mem('localStorage', 'hs-lang', e.currentTarget.lang));
+  d.querySelector('a.lang')?.addEventListener('click', (e) => {
+    mem('localStorage', 'hs-lang', e.currentTarget.lang);
+    // Al cambiar de idioma se sigue en la misma sección.
+    const at = scrollY > 200 && [...d.querySelectorAll('main section[id]')].filter((x) => x.getBoundingClientRect().top <= 160).pop();
+    e.currentTarget.hash = at ? at.id : '';
+  });
 
   const cookies = d.querySelector('.cookies');
   if (cookies) {
@@ -62,6 +67,7 @@
   const here = d.body.dataset.office;
   if (here) mem('sessionStorage', 'hs-office', here);
   const mine = !here && mem('sessionStorage', 'hs-office');
+  if (mine) d.querySelectorAll(`.place[data-office="${CSS.escape(mine)}"]`).forEach((p) => p.classList.add('mine'));
   const branch = mine && [...d.querySelectorAll('.foot [data-office]')].find((x) => x.dataset.office === mine);
   if (branch) {
     const bar = d.querySelector('.mobile-bar');
@@ -90,6 +96,11 @@
   const now = new Date();
   form.elements.day.min = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
   let i = 0;
+  let from = 0;
+  // Cada paso entra desde el lado hacia el que avanzas.
+  const slide = (el, dir) => {
+    if (dir && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate?.([{ opacity: 0, transform: `translateX(${dir > 0 ? 12 : -12}px)` }, { opacity: 1, transform: 'none' }], { duration: 250, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  };
 
   const shown = (name) => {
     const el = form.elements[name];
@@ -148,7 +159,8 @@
       load();
       draw();
     }
-    if (focus) steps[i].querySelector('input, select')?.focus({ preventScroll: true });
+    if (focus) { slide(steps[i], i - from); steps[i].querySelector('input, select')?.focus({ preventScroll: true }); }
+    from = i;
   };
   const valid = () => [...steps[i].querySelectorAll('input, select')].every((el) => el.reportValidity());
   const advance = () => { if (i < steps.length - 1 && valid()) { i += 1; render(true); } };
@@ -170,6 +182,7 @@
     }
     chrome().forEach((x) => { x.hidden = true; });
     done.hidden = false;
+    slide(done, 1);
     done.focus();
   });
   form.querySelector('[data-restart]').addEventListener('click', () => {
@@ -181,4 +194,166 @@
     render(true);
   });
   render(false);
+})();
+
+// Movimiento estilo VILLEDA. La página se ve completa sin esto; aquí solo se agrega.
+(() => {
+  const d = document;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const all = (s, root = d) => [...root.querySelectorAll(s)];
+
+  // Volver a ver la secuencia (solo en la demo).
+  d.querySelector('.replay')?.addEventListener('click', () => { history.scrollRestoration = 'manual'; scrollTo(0, 0); location.reload(); });
+
+  // Menú: la marca amarilla sigue al cursor y descansa en la página actual.
+  const desk = d.querySelector('.desk');
+  if (desk) {
+    const ink = d.createElement('span');
+    ink.className = 'ink';
+    ink.setAttribute('aria-hidden', 'true');
+    desk.append(ink);
+    const home = () => desk.querySelector(':scope > a[aria-current], :scope > .here > summary');
+    const move = (el) => {
+      if (!el?.offsetWidth) { ink.style.opacity = '0'; return; }
+      ink.style.width = `${el.offsetWidth}px`;
+      ink.style.transform = `translateX(${el.getBoundingClientRect().left - desk.getBoundingClientRect().left}px)`;
+      ink.style.opacity = '1';
+    };
+    all(':scope > a, :scope > details > summary', desk).forEach((el) => ['pointerenter', 'focus'].forEach((ev) => el.addEventListener(ev, () => move(el))));
+    desk.addEventListener('pointerleave', () => move(home()));
+    desk.addEventListener('focusout', (e) => { if (!desk.contains(e.relatedTarget)) move(home()); });
+    addEventListener('resize', () => move(home()));
+    d.fonts?.ready.then(() => move(home()));
+  }
+
+  // Luz que sigue al cursor en las tarjetas.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    d.addEventListener('pointermove', (e) => {
+      const card = e.target.closest?.('.feature, .address');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
+
+  const watch = 'IntersectionObserver' in window;
+
+  // El paso que estás leyendo se resalta.
+  if (watch) {
+    const middle = new IntersectionObserver((list) => list.forEach((x) => x.target.classList.toggle('now', x.isIntersecting)), { rootMargin: '-45% 0px -45% 0px' });
+    all('.steps li').forEach((li) => middle.observe(li));
+  }
+
+  // Entradas al hacer scroll. Solo se esconde lo que todavía no está en pantalla.
+  const KINDS = [
+    ['main section:not(.hero):not(.page-head) h2:not(.address h2)', 'wipe'],
+    ['.features .feature', 'mask'],
+    ['.side .shot, .founders .mask, .founder .portrait', 'photo'],
+    ['.zero, .gallery img', 'zoom'],
+    ['.ratings a, .chip, .benefits li, .index li, .steps li, .about blockquote, .directory > div, .about .actions, .financing .split > div > p, .social .wrap > p, .clips li, .place, .faq h3, .qa, .book-intro > p, .phones li, .booking, .call-card li, .detail .wrap > div > p, .checks li, .who li, .related li, .people li, .founder .split > div > p, .founder blockquote, .grin, .foot-grid > div', 'up'],
+  ];
+  const pending = new Map();
+  const nav = performance.getEntriesByType?.('navigation')[0];
+  const target = location.hash.length > 1 ? d.getElementById(location.hash.slice(1)) : null;
+  // Al volver atrás se muestra todo como se dejó.
+  if (watch && !still.matches && nav?.type !== 'back_forward') {
+    const limit = innerHeight * 0.94;
+    const found = KINDS.flatMap(([selector, kind]) => all(selector).map((el) => ({ el, kind, box: el.getBoundingClientRect() })));
+    for (const { el, kind, box } of found) {
+      if (!box.height || box.top < limit) continue;
+      // Con enlace directo a una sección, esa sección y lo anterior ya se ven.
+      if (target && (target.contains(el) || el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+      let item = el;
+      if (kind === 'wipe') {
+        item = d.createElement('span');
+        item.append(...el.childNodes);
+        el.append(item);
+      }
+      item.classList.add('rv', ...(kind === 'up' ? [] : [`rv-${kind}`]));
+      // Lo que empieza recortado se vigila desde su contenedor.
+      const trigger = kind === 'mask' || el.matches('.grin') ? el.parentElement : el;
+      pending.set(trigger, [...(pending.get(trigger) ?? []), item]);
+    }
+  }
+
+  const count = (el, delay) => {
+    const num = el.querySelector('[data-count]');
+    if (!num) return;
+    const final = num.textContent;
+    const to = Number(final.replace(/\D/g, ''));
+    const start = performance.now() + delay;
+    const tick = (now) => {
+      const p = Math.min(1, Math.max(0, (now - start) / 1400));
+      num.textContent = p < 1 ? Math.round(to * (1 - (1 - p) ** 3)).toLocaleString('en-US') : final;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    num.textContent = '0';
+    requestAnimationFrame(tick);
+  };
+
+  let observer = null;
+  const take = (trigger) => {
+    const items = pending.get(trigger) ?? [];
+    pending.delete(trigger);
+    observer?.unobserve(trigger);
+    return items;
+  };
+  // Lo que entra junto lo hace en orden de lectura, con hasta 240 ms de diferencia.
+  const show = (items, instant) => {
+    const gap = matchMedia('(max-width: 767px)').matches ? 45 : 60;
+    items.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)).forEach((el, k) => {
+      const delay = instant ? 0 : Math.min(k, 4) * gap;
+      el.style.setProperty('--d', `${delay}ms`);
+      if (instant) el.classList.add('snap');
+      else count(el, delay);
+      el.classList.add('in');
+      // Al terminar se quitan las clases para que la pieza quede como si nada.
+      setTimeout(() => { el.classList.remove('rv', 'rv-wipe', 'rv-mask', 'rv-photo', 'rv-zoom', 'in', 'snap'); el.style.removeProperty('--d'); }, instant ? 50 : delay + 1400);
+    });
+  };
+  const showAll = (match) => show([...pending.keys()].filter(match).flatMap(take), true);
+
+  if (pending.size) {
+    observer = new IntersectionObserver((list) => show(list.filter((x) => x.isIntersecting).flatMap((x) => take(x.target))), { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+    pending.forEach((_, trigger) => observer.observe(trigger));
+  }
+  // Enlaces internos, teclado y ajustes de movimiento muestran el destino de inmediato.
+  const reveal = (node) => { if (node && pending.size) showAll((t) => node.contains(t) || t.contains(node)); };
+  d.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href*="#"]');
+    if (a && a.pathname === location.pathname && a.hash.length > 1) reveal(d.getElementById(a.hash.slice(1)));
+  });
+  addEventListener('hashchange', () => reveal(d.getElementById(location.hash.slice(1))));
+  d.addEventListener('focusin', (e) => {
+    // Lo que recibe el foco del teclado no espera su turno.
+    e.target.closest('.rv')?.classList.add('snap', 'in');
+    reveal(e.target);
+  });
+  still.addEventListener?.('change', () => { if (still.matches) showAll(() => true); });
+
+  // Sombra del encabezado, avance de lectura y lo que se saltó con un scroll rápido.
+  const top = d.querySelector('.top');
+  const read = d.createElement('span');
+  read.className = 'read';
+  read.setAttribute('aria-hidden', 'true');
+  top.append(read);
+  let queued = false;
+  const onScroll = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      const max = d.documentElement.scrollHeight - innerHeight;
+      const y = scrollY;
+      if (pending.size) {
+        showAll((t) => t.getBoundingClientRect().bottom < 0);
+        if (y >= max - 4) show([...pending.keys()].flatMap(take));
+      }
+      read.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      top.classList.toggle('scrolled', y > 8);
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();
