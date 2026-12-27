@@ -4,8 +4,9 @@
   "description": "VILLEDA INC: sitio público (villeda.com.mx) + sistema privado (/app). Sin dependencias de ejecución.",
   "scripts": {
     "build": "node sitio/build.mjs",
+    "build:happysmiles": "node tools/happysmiles/build.mjs",
     "preview": "node sitio/build.mjs --serve 8080",
-    "test": "node tests/calc.test.js && node tests/store.test.js && node tests/sitio.test.mjs && node tests/servidor.test.mjs"
+    "test": "node tests/calc.test.js && node tests/store.test.js && node tests/sitio.test.mjs && node tests/servidor.test.mjs && node tools/happysmiles/check.mjs"
   },
   "engines": { "node": ">=20" }
 }
