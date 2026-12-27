@@ -209,6 +209,8 @@ const autoLang = (es) => `<script>(function(){var s;try{s=localStorage.getItem('
 
 function shell(page, { title, desc, body, ld = [], branch, ogImage = PHOTOS.hero.src, noindex = false }) {
   const lang = LANGS[L];
+  // La demo se comparte con su propia tarjeta (dice que es propuesta); la versión final usa la foto de cada página.
+  const share = PROD ? ogImage : ORIGIN + asset(`og-${lang}.jpg`);
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -226,7 +228,15 @@ ${noindex ? '' : `<link rel="canonical" href="${ORIGIN + url(page)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${ORIGIN + url(page)}">
-<meta property="og:image" content="${ogImage}">
+<meta property="og:image" content="${share}">
+${PROD ? '' : `<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${tx('Happy Smiles design proposal by VILLEDA', 'Propuesta de diseño de Happy Smiles por VILLEDA')}">
+`}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${share}">
 <meta property="og:locale" content="${L ? 'es_US' : 'en_US'}">
 <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="${asset('manrope.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -363,7 +373,7 @@ function home() {
 </section>
 ${booking()}`;
   return shell('', {
-    title: tx('Happy Smiles | Family dentist in Los Angeles, Lynwood and Whittier', 'Happy Smiles | Dentista familiar en Los Ángeles, Lynwood y Whittier'),
+    title: tx('Happy Smiles | Family dentist in LA, Lynwood & Whittier', 'Happy Smiles | Dentista en Los Ángeles, Lynwood y Whittier'),
     desc: tx('Family dental care in English and Spanish. Braces, implants, whitening and more. 0% financing up to 24 months. Three offices.', 'Atención dental familiar en inglés y español. Frenos, implantes, blanqueamiento y más. Financiamiento 0% hasta 24 meses. Tres oficinas.'),
     body, ld: [...OFFICES.map(officeLd), faqLd(faqItems)],
   });
