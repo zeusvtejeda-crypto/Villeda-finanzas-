@@ -281,3 +281,15 @@
   window.addEventListener('resize', tick);
   tick();
 })();
+
+/* Aviso de cookies: se muestra una vez por navegador. */
+(() => {
+  const aviso = document.querySelector('[data-cookies]');
+  if (!aviso) return;
+  try { if (localStorage.getItem('villeda-aviso-cookies') === '1') return; } catch {}
+  aviso.hidden = false;
+  aviso.querySelector('button').addEventListener('click', () => {
+    try { localStorage.setItem('villeda-aviso-cookies', '1'); } catch {}
+    aviso.hidden = true;
+  });
+})();

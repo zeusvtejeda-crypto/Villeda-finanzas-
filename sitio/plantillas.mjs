@@ -114,6 +114,7 @@ ${cuerpo}
   </div>
   <div class="contenedor pie-legal"><small>© ${ctx.anio} ${esc(s.nombre)}. Marcas y logotipos de clientes se muestran con su autorización.</small></div>
 </footer>
+<aside class="aviso-cookies" data-cookies hidden aria-label="Cookies"><p>No usamos cookies de publicidad ni de rastreo. <a href="/cookies">Política de cookies</a></p><button type="button" class="btn">Entendido</button></aside>
 </body>
 </html>
 `;
@@ -400,7 +401,7 @@ function legales(ctx) {
 <h2>6. Legislación aplicable</h2><p>Estos términos se rigen por las leyes de los Estados Unidos Mexicanos.</p>
 <h2>7. Contacto</h2><p>Dudas sobre estos términos: ${mail}.</p>` },
     { ruta: '/cookies', titulo: 'Política de cookies', descripcion: `Cómo usa ${s.nombre} las cookies y tecnologías similares.`, html: `
-<h2>Qué usamos</h2><p>El sitio público <strong>no instala cookies de publicidad, analítica ni rastreo</strong>. Por eso no mostramos un banner de consentimiento.</p>
+<h2>Qué usamos</h2><p>El sitio público <strong>no instala cookies de publicidad, analítica ni rastreo</strong>. Por eso no pedimos consentimiento: el aviso que ves al entrar es solo informativo y, al cerrarlo, tu navegador recuerda que ya lo viste.</p>
 <h2>Áreas privadas</h2><p>Las secciones privadas (<code>/app</code> y <code>/admin</code>) usan cookies técnicas estrictamente necesarias para mantener la sesión segura de usuarios autorizados.</p>
 <h2>Cambios</h2><p>Si en el futuro incorporamos analítica o publicidad, lo haremos sólo con tu consentimiento previo y actualizaremos esta política.</p>` },
   ];

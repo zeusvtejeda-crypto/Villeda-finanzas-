@@ -708,3 +708,11 @@ h2{font-size:clamp(1.9rem,4.2vw,3.2rem);letter-spacing:-.03em;line-height:1.05}
 @media (prefers-reduced-motion:reduce){.hv,.tarjeta{transition:none}}
 .encabezado{padding:clamp(40px,6vw,76px) 0 4px}
 .encabezado h1{font-size:clamp(2.2rem,5.4vw,4rem);letter-spacing:-.035em;margin-bottom:.35em}
+
+/* Aviso de cookies (informativo) */
+.aviso-cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:430px;display:flex;gap:14px;align-items:center;padding:14px 16px;background:#fffdf8;color:#241c10;border:1px solid rgba(140,108,40,.35);border-radius:14px;box-shadow:0 14px 40px rgba(60,44,10,.18);font-size:.875rem;line-height:1.5}
+.aviso-cookies[hidden]{display:none}
+.aviso-cookies p{margin:0}
+.aviso-cookies a{color:inherit;text-decoration:underline}
+.aviso-cookies .btn{flex-shrink:0;padding:.55rem 1rem;font-size:.85rem}
+@media print{.aviso-cookies{display:none}}
