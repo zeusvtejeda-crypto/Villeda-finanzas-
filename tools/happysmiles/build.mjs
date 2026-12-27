@@ -53,6 +53,7 @@ function pic(p, { cls = '', eager = false, alt } = {}) {
 }
 
 const tel = (o, src, cls = '', label) => `<a${cls ? ` class="${cls}"` : ''} href="tel:${o.tel}" data-src="${src}">${label ?? `${icon('phone')}<span>${o.phone}</span>`}</a>`;
+const cityName = (o) => (L && o.id === 'los-angeles' ? 'Los Ángeles' : o.city);
 const fullAddress = (o) => `${o.gname}, ${o.street}, ${o.locality}, CA ${o.zip}`;
 const mapSearch = (o) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress(o))}`;
 function mapEmbed(o) {
@@ -65,7 +66,7 @@ const ratingLine = (o) => `<a class="rating" href="${mapSearch(o)}" rel="noopene
 
 function mapCard(o, { heading = 'h3', link = true } = {}) {
   return `<article class="place" data-office="${o.id}" data-mine="${tx('Your office', 'Tu oficina')}">
-  <div class="frame"><iframe src="${esc(mapEmbed(o))}" title="${tx('Map of Happy Smiles in', 'Mapa de Happy Smiles en')} ${o.city}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <div class="frame"><iframe src="${esc(mapEmbed(o))}" title="${tx('Map of Happy Smiles in', 'Mapa de Happy Smiles en')} ${cityName(o)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
   <div class="address">
     <${heading}>${t(o.name)}</${heading}>
     ${ratingLine(o)}
@@ -92,12 +93,12 @@ const serviceOptions = () => [['checkup', tx('Checkup or cleaning', 'Revisión o
 
 function booking({ only, service = '' } = {}) {
   const list = only ? [only] : OFFICES;
-  const title = `<h2 id="book-title">${tx('Request an appointment', 'Solicita una cita')}</h2>`;
+  const title = `<h2 id="book-title">${only ? tx(`Request an appointment in ${only.city}`, `Solicita una cita en ${cityName(only)}`) : tx('Request an appointment', 'Solicita una cita')}</h2>`;
   // La versión final no muestra formulario hasta definir a dónde llegan las solicitudes: solo llamada.
   if (PROD) return `<section class="book" id="book" aria-labelledby="book-title">
 <div class="wrap book-grid">
   <div class="book-intro">${title}<p>${tx('Call your office to agree on a day and time.', 'Llama a tu oficina para acordar día y hora.')}</p></div>
-  <ul class="call-card">${list.map((o) => `<li><p><strong>${o.city}</strong><br>${o.street}</p>${tel(o, 'form', 'btn btn-royal')}</li>`).join('')}</ul>
+  <ul class="call-card">${list.map((o) => `<li><p><strong>${cityName(o)}</strong><br>${o.street}</p>${tel(o, 'form', 'btn btn-royal')}</li>`).join('')}</ul>
 </div>
 </section>`;
   const radio = (name, value, label, extra = '', checked = false) => `<label class="choice"><input type="radio" name="${name}" value="${value}" required${checked ? ' checked' : ''}><span><strong>${label}</strong>${extra ? `<small>${extra}</small>` : ''}</span></label>`;
@@ -107,15 +108,15 @@ function booking({ only, service = '' } = {}) {
   <div class="book-intro">
     ${title}
     <p>${only ? tx('Three short steps. The office calls or texts you to confirm the day and time.', 'Tres pasos cortos. La oficina te llama o te escribe para confirmar día y hora.') : tx('Four short steps. The office calls or texts you to confirm the day and time.', 'Cuatro pasos cortos. La oficina te llama o te escribe para confirmar día y hora.')}</p>
-    <ul class="phones">${list.map((o) => `<li><span>${o.city}</span>${tel(o, 'form')}</li>`).join('')}</ul>
+    <ul class="phones">${list.map((o) => `<li><span>${cityName(o)}</span>${tel(o, 'form')}</li>`).join('')}</ul>
   </div>
   <form class="booking" method="post" action="#book">
     <p class="demo-note">${tx('Demo form: your details are not sent or saved.', 'Formulario de muestra: tus datos no se envían ni se guardan.')}</p>
     <noscript><p class="demo-note">${tx('To request a visit, please call one of our offices.', 'Para pedir cita, llama a una de nuestras oficinas.')}</p></noscript>
-    ${only ? `<p class="your-office">${tx('Your office', 'Tu oficina')}: <strong>${only.city}</strong>, ${only.street}</p><input type="hidden" name="office" value="${only.city}">` : ''}
+    ${only ? `<p class="your-office">${tx('Your office', 'Tu oficina')}: <strong>${cityName(only)}</strong>, ${only.street}</p><input type="hidden" name="office" value="${only.id}" data-label="${cityName(only)}">` : ''}
     <p class="progress" aria-live="polite" data-label="${tx(`Step {n} of ${total}`, `Paso {n} de ${total}`)}"></p>
     ${only ? '' : `<fieldset data-step="1"><legend>${tx('Which office?', '¿Qué oficina?')}</legend>
-      ${OFFICES.map((o) => radio('office', o.id, o.city, o.street)).join('')}
+      ${OFFICES.map((o) => radio('office', o.id, cityName(o), o.street)).join('')}
     </fieldset>`}
     <fieldset data-step="2"><legend>${tx('How should we reach you?', '¿Cómo te contactamos?')}</legend>
       <div class="pair">${radio('contact', 'call', tx('Phone call', 'Llamada'), '', true)}${radio('contact', 'text', tx('Text message', 'Mensaje de texto'))}</div>
@@ -136,7 +137,7 @@ function booking({ only, service = '' } = {}) {
     <div class="nav-steps"><button type="button" class="btn btn-line" data-back>${tx('Back', 'Atrás')}</button><button type="button" class="btn btn-royal" data-next>${tx('Continue', 'Continuar')}</button><button type="submit" class="btn btn-sun" data-send>${tx('Send request', 'Enviar solicitud')}</button></div>
     <div class="done" role="status" tabindex="-1" hidden>
       <h3>${tx('That is the whole flow', 'Ese es todo el proceso')}</h3>
-      <p>${tx('This is a demo, so your request was not sent. On the live site the office would call you to confirm. To book today, call us.', 'Es una muestra, así que tu solicitud no se envió. En el sitio real la oficina te llama para confirmar. Para agendar hoy, llámanos.')}</p>
+      <p>${only ? tx(`This is a demo, so your request for ${only.city} was not sent. On the live site the office would call you to confirm. To book today, call us.`, `Es una muestra, así que tu solicitud para ${cityName(only)} no se envió. En el sitio real la oficina te llama para confirmar. Para hacer tu cita hoy, llámanos.`) : tx('This is a demo, so your request was not sent. On the live site the office would call you to confirm. To book today, call us.', 'Es una muestra, así que tu solicitud no se envió. En el sitio real la oficina te llama para confirmar. Para hacer tu cita hoy, llámanos.')}</p>
       <p class="actions">${tel(only || MAIN, 'form', 'btn btn-royal')}<button type="button" class="btn btn-line" data-restart>${tx('Start over', 'Empezar de nuevo')}</button></p>
     </div>
   </form>
@@ -152,7 +153,7 @@ function header(page, noindex) {
   const links = `<a href="${url('team/')}"${cur('team/')}>${tx('Our team', 'Equipo')}</a>
       <a href="${home}#visit">${tx('New patients', 'Pacientes nuevos')}</a>
       <a href="${home}#financing">${tx('Financing', 'Financiamiento')}</a>`;
-  const branches = OFFICES.map((o) => `<a href="${url(`locations/${o.id}/`)}">${o.city}</a>`).join('') + `<a href="${home}#locations">${tx('All locations', 'Todas las sucursales')}</a>`;
+  const branches = OFFICES.map((o) => `<a href="${url(`locations/${o.id}/`)}">${cityName(o)}</a>`).join('') + `<a href="${home}#locations">${tx('All locations', 'Todas las oficinas')}</a>`;
   const treatments = TREATMENTS.map((x) => `<a href="${url(`treatments/${x.slug}/`)}">${t(x.name)}</a>`).join('');
   return `<header class="top">
   <div class="wrap bar">
@@ -161,12 +162,12 @@ function header(page, noindex) {
       <a href="${home}"${cur('')}>${tx('Home', 'Inicio')}</a>
       <details class="drop${here('treatments/')}"><summary>${tx('Treatments', 'Tratamientos')}</summary><div>${treatments}</div></details>
       ${links}
-      <details class="drop end${here('locations/')}"><summary>${tx('Locations', 'Sucursales')}</summary><div>${branches}</div></details>
+      <details class="drop end${here('locations/')}"><summary>${tx('Locations', 'Oficinas')}</summary><div>${branches}</div></details>
     </nav>
     <a class="lang" href="${other}" hreflang="${L ? 'en' : 'es'}" lang="${L ? 'en' : 'es'}">${L ? 'English' : 'Español'}</a>
-    <a class="btn btn-sun desk-book" href="#book">${tx('Book', 'Agendar')}</a>
+    <a class="btn btn-sun desk-book" href="#book">${tx('Book', 'Pedir cita')}</a>
     <details class="burger"><summary aria-label="${tx('Menu', 'Menú')}"><i></i></summary>
-      <nav aria-label="${tx('Menu', 'Menú')}"><a href="${home}">${tx('Home', 'Inicio')}</a>${links}<p>${tx('Locations', 'Sucursales')}</p>${branches}<p>${tx('Treatments', 'Tratamientos')}</p>${treatments}</nav>
+      <nav aria-label="${tx('Menu', 'Menú')}"><a href="${home}">${tx('Home', 'Inicio')}</a>${links}<p>${tx('Locations', 'Oficinas')}</p>${branches}<p>${tx('Treatments', 'Tratamientos')}</p>${treatments}</nav>
     </details>
   </div>
 </header>`;
@@ -178,8 +179,8 @@ function footer(branch) {
     <div><svg class="grin" viewBox="0 0 104 30" aria-hidden="true" focusable="false"><path d="M6 6c20 24 72 24 92 0"/></svg><p class="foot-brand">Happy Smiles Dental</p><p>${tx('Your smile is our goal.', 'Tu sonrisa es nuestra meta.')}</p>
       <p><a href="mailto:${BRAND.email}">${BRAND.email}</a></p>
       <p><a href="${BRAND.instagram}" target="_blank" rel="noopener">Instagram</a> <a href="${BRAND.facebook}" target="_blank" rel="noopener">Facebook</a></p></div>
-    ${(branch ? [branch] : OFFICES).map((o) => `<div data-office="${o.id}" data-city="${o.city}"><p><strong><a href="${url(`locations/${o.id}/`)}">${o.city}</a></strong></p><p>${o.street}<br>${o.locality}, CA ${o.zip}</p><p>${tel(o, 'footer', '', o.phone)}</p></div>`).join('')}
-    ${branch ? `<div><p><a href="${url('')}#locations">${tx('See other locations', 'Ver otras sucursales')}</a></p></div>` : ''}
+    ${(branch ? [branch] : OFFICES).map((o) => `<div data-office="${o.id}" data-city="${cityName(o)}"><p><strong><a href="${url(`locations/${o.id}/`)}">${cityName(o)}</a></strong></p><p>${o.street}<br>${o.locality}, CA ${o.zip}</p><p>${tel(o, 'footer', '', o.phone)}</p></div>`).join('')}
+    ${branch ? `<div><p><a href="${url('')}#locations">${tx('See other locations', 'Ver otras oficinas')}</a></p></div>` : ''}
   </div>
   <div class="wrap legal">
     <p>© 2026 Happy Smiles. ${t(BRAND.verse)}</p>
@@ -190,7 +191,8 @@ function footer(branch) {
 }
 
 const officeLd = (o) => ({
-  '@type': 'Dentist', '@id': `${ORIGIN}${url(`locations/${o.id}/`, 'en')}#office`, name: `Happy Smiles ${o.city}`,
+  '@type': 'Dentist', '@id': `${ORIGIN}${url(`locations/${o.id}/`)}#office`, name: `Happy Smiles ${o.city}`,
+  logo: ORIGIN + asset('logo.png'), ...(o.photos.length ? { image: o.photos.map((p) => p.src) } : {}), knowsLanguage: ['en', 'es'],
   url: ORIGIN + url(`locations/${o.id}/`), telephone: o.tel, email: BRAND.email,
   address: { '@type': 'PostalAddress', streetAddress: o.street, addressLocality: o.locality, addressRegion: 'CA', postalCode: o.zip, addressCountry: 'US' },
   geo: { '@type': 'GeoCoordinates', latitude: o.lat, longitude: o.lng },
@@ -244,7 +246,7 @@ ${PROD ? '' : `<meta property="og:image:type" content="image/jpeg">
 <link rel="preconnect" href="https://happysmilesla.com">
 <link rel="stylesheet" href="${asset('site.css')}">
 <script>document.documentElement.classList.add('js');try{if(performance.getEntriesByType('navigation')[0].type==='back_forward')document.documentElement.classList.add('still')}catch(e){}</script>
-${lang === 'en' && !noindex ? autoLang(url(page, 'es')) : ''}
+${lang === 'en' && !noindex && !branch ? autoLang(url(page, 'es')) : ''}
 ${tagScript()}<script src="${asset('site.js')}" defer></script>
 ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body${branch ? ` data-office="${branch.id}"` : ''}>
@@ -256,7 +258,7 @@ ${body}
 </main>
 ${footer(branch)}
 <aside class="cookies" hidden aria-label="Cookies"><p>${tx('This website uses cookies in your browser, for example for the Google maps.', 'Este sitio usa cookies en tu navegador, por ejemplo para los mapas de Google.')} <a href="${url('privacy/')}">${tx('Privacy policy', 'Política de privacidad')}</a></p><button type="button" class="btn btn-royal">${tx('Got it', 'Entendido')}</button></aside>
-<div class="mobile-bar" data-verb="${tx('Call', 'Llamar a')}">${tel(branch || MAIN, 'floating', 'btn btn-line', `${icon('phone')}<span>${branch ? `${tx('Call', 'Llamar a')} ${branch.city}` : tx('Call', 'Llamar')}</span>`)}<a class="btn btn-royal" href="#book">${tx('Book a visit', 'Agendar cita')}</a></div>
+<div class="mobile-bar" data-verb="${tx('Call', 'Llamar a')}">${tel(branch || MAIN, 'floating', 'btn btn-line', `${icon('phone')}<span>${branch ? `${tx('Call', 'Llamar a')} ${cityName(branch)}` : tx('Call', 'Llamar')}</span>`)}<a class="btn btn-royal" href="#book">${tx('Book a visit', 'Pedir cita')}</a></div>
 </body>
 </html>
 `;
@@ -265,11 +267,11 @@ ${footer(branch)}
 // ---------- Páginas ----------
 function home() {
   const directory = [
-    [tx('Founder and cosmetic dentistry', 'Fundadora y estética dental'), ['rachel-dardon']],
+    [tx('Founder and cosmetic dentistry', 'Fundadora y odontología cosmética'), ['rachel-dardon']],
     [tx('Orthodontics', 'Ortodoncia'), ['ellen-lee', 'methab-warya']],
-    [tx('Children’s dentistry', 'Dentista infantil'), ['lilian-yousefian']],
+    [tx('Children’s dentistry', 'Dentista para niños'), ['lilian-yousefian']],
     [tx('Implants and surgery', 'Implantes y cirugía'), ['alan-lavian']],
-    [tx('Root canals', 'Endodoncia'), ['craig-nakamatsu']],
+    [tx('Root canals', 'Tratamiento de canal'), ['craig-nakamatsu']],
     [tx('General and family dentistry', 'Odontología general y familiar'), ['zena-saklawi', 'alan-toscano', 'chris-cheong', 'keane-young', 'melika-haghighi', 'victoria-chiu']],
   ];
   const nameOf = (id) => DOCTORS.find((d) => d.id === id).name;
@@ -291,7 +293,7 @@ function home() {
 
 <section class="ratings" aria-label="${tx('Google ratings', 'Calificaciones en Google')}">
   <div class="wrap ratings-grid">
-    ${OFFICES.map((o) => `<a href="${url(`locations/${o.id}/`)}"><strong>${o.rating}</strong><span>${icon('star', 'ic star')}${o.city}<small>${tx(`<b data-count>${o.reviews}</b> Google reviews`, `<b data-count>${o.reviews}</b> reseñas en Google`)}</small></span></a>`).join('')}
+    ${OFFICES.map((o) => `<a href="${url(`locations/${o.id}/`)}"><strong>${o.rating}</strong><span>${icon('star', 'ic star')}${cityName(o)}<small>${tx(`<b data-count>${o.reviews}</b> Google reviews`, `<b data-count>${o.reviews}</b> reseñas en Google`)}</small></span></a>`).join('')}
   </div>
   <p class="wrap fine">${tx('Ratings as shown on Google Maps in December 2026.', 'Calificaciones de Google Maps en diciembre de 2026.')}</p>
 </section>
@@ -300,7 +302,7 @@ function home() {
   <div class="wrap">
     <h2 id="needs-title">${tx('How can we help you today?', '¿Cómo podemos ayudarte hoy?')}</h2>
     <div class="chips">${NEEDS.map((n, i) => `<a class="chip" href="${n.href ?? (TREATMENTS.some((x) => x.slug === n.service) ? url(`treatments/${n.service}/`) : '#book')}" data-need="${i}">${t(n.t)}</a>`).join('')}</div>
-    ${NEEDS.map((n, i) => `<div class="need" id="need-${i}" hidden><p>${t(n.d)}</p><p class="actions">${n.service ? `<a class="btn btn-royal" href="#book" data-service="${n.service}">${tx('Request a visit', 'Pedir cita')}</a>` : `<a class="btn btn-royal" href="#financing">${tx('See payment options', 'Ver formas de pago')}</a>`}${TREATMENTS.some((x) => x.slug === n.service) ? `<a class="btn btn-line" href="${url(`treatments/${n.service}/`)}">${t(TREATMENTS.find((x) => x.slug === n.service).name)}</a>` : ''}${n.also ? `<a class="btn btn-line" href="${url(`treatments/${n.also}/`)}">${t(TREATMENTS.find((x) => x.slug === n.also).name)}</a>` : ''}</p></div>`).join('')}
+    ${NEEDS.map((n, i) => `<div class="need" id="need-${i}" hidden><p>${t(n.d)}</p><p class="actions">${n.service ? `<a class="btn btn-royal" href="#book" data-service="${n.service}">${tx('Request a visit', 'Pedir cita')}</a>` : `<a class="btn btn-royal" href="#financing">${tx('See payment options', 'Ver opciones de pago')}</a>`}${TREATMENTS.some((x) => x.slug === n.service) ? `<a class="btn btn-line" href="${url(`treatments/${n.service}/`)}">${t(TREATMENTS.find((x) => x.slug === n.service).name)}</a>` : ''}${n.also ? `<a class="btn btn-line" href="${url(`treatments/${n.also}/`)}">${t(TREATMENTS.find((x) => x.slug === n.also).name)}</a>` : ''}</p></div>`).join('')}
     <ul class="benefits">${BENEFITS.map(([h, s]) => `<li><strong>${t(h)}</strong><span>${t(s)}</span></li>`).join('')}</ul>
     <p class="fine">${tx('Offers as published by Happy Smiles. Terms are confirmed at the office.', 'Promociones publicadas por Happy Smiles. Las condiciones se confirman en la oficina.')}</p>
   </div>
@@ -341,7 +343,7 @@ function home() {
     <p class="zero" aria-hidden="true">0%</p>
     <div>
       <h2 id="fin-title">${tx('Interest-free financing for up to 24 months', 'Financiamiento sin intereses hasta 24 meses')}</h2>
-      <p>${tx('Spread the cost of your treatment. No insurance? You are welcome too: costs are explained before anything starts.', 'Reparte el costo de tu tratamiento. ¿Sin seguro? También te atendemos: antes de empezar te explican los costos.')}</p>
+      <p>${tx('Spread the cost of your treatment. No insurance? You are welcome too: costs are explained before anything starts.', 'Reparte el costo de tu tratamiento. ¿Sin seguro dental? También te atendemos: antes de empezar te explican los costos.')}</p>
       <p class="actions"><a class="btn btn-sun" href="#book">${tx('Ask about your options', 'Pregunta por tus opciones')}</a></p>
       <p class="fine">${tx('Subject to approval. Terms are confirmed at the office.', 'Sujeto a aprobación. Las condiciones se confirman en la oficina.')}</p>
     </div>
@@ -394,7 +396,7 @@ function team() {
 ${booking()}`;
   return shell('team/', {
     title: tx('Our team | Happy Smiles dentists', 'Equipo | Dentistas de Happy Smiles'),
-    desc: tx('Meet the orthodontists, implant dentist, endodontist, children’s dentist and general dentists of Happy Smiles.', 'Conoce a los ortodoncistas, implantólogo, endodoncista, dentista infantil y dentistas generales de Happy Smiles.'),
+    desc: tx('Meet the orthodontists, implant dentist, endodontist, children’s dentist and general dentists of Happy Smiles.', 'Conoce a los ortodoncistas, implantólogo, endodoncista, dentista para niños y dentistas generales de Happy Smiles.'),
     body, ld: [crumbsLd(crumbs)], ogImage: founder.photo,
   });
 }
@@ -419,7 +421,7 @@ function treatment(x) {
   <div><h2>${tx('What to expect', 'Qué esperar')}</h2><p>${t(x.expect)}</p>
     <h2>${tx('Who treats you', 'Quién te atiende')}</h2>
     ${team_.length ? `<ul class="who">${team_.map((d) => `<li><a href="${url('team/')}#${d.id}">${d.name}</a><span>${t(d.role)}</span></li>`).join('')}</ul>` : `<p>${tx('Your office assigns the dentist for this treatment.', 'Tu oficina asigna al dentista para este tratamiento.')} <a href="${url('team/')}">${tx('See the team', 'Ver el equipo')}</a></p>`}
-    <h2>${tx('Paying for it', 'Cómo pagarlo')}</h2><p>${tx('Free first consultation, 0% interest for up to 24 months, and patients without insurance are welcome. Terms are confirmed at the office.', 'Primera consulta gratis, 0% de interés hasta 24 meses y atención sin seguro. Las condiciones se confirman en la oficina.')}</p></div>
+    <h2>${tx('Paying for it', 'Cómo pagarlo')}</h2><p>${tx('Free first consultation, 0% interest for up to 24 months, and patients without insurance are welcome. Terms are confirmed at the office.', 'Primera consulta gratis, 0% de interés hasta 24 meses y atención sin seguro dental. Las condiciones se confirman en la oficina.')}</p></div>
   <div><h2>${tx('Questions', 'Preguntas')}</h2>${faqHtml(x.faq)}
     <p class="fine">${tx('General information. Your dentist confirms what applies to you.', 'Información general. Tu dentista confirma lo que aplica en tu caso.')}</p>
     <h2>${tx('Related treatments', 'Otros tratamientos')}</h2><ul class="related">${related.map((y) => `<li><a href="${url(`treatments/${y.slug}/`)}">${t(y.name)}</a></li>`).join('')}</ul></div>
@@ -436,7 +438,7 @@ function location(o) {
   const page = `locations/${o.id}/`;
   const crumbs = [[tx('Home', 'Inicio'), ''], [t(o.name), page]];
   const body = `
-<section class="page-head"><div class="wrap">${crumbsHtml(crumbs)}${h1(tx(`Dentist in ${o.city}`, `Dentista en ${o.city === 'Los Angeles' ? 'Los Ángeles' : o.city}`))}<p class="lead">${o.street}. ${t(o.place)}.</p>
+<section class="page-head"><div class="wrap">${crumbsHtml(crumbs)}${h1(tx(`Dentist in ${o.city}`, `Dentista en ${cityName(o)}`))}<p class="lead">${o.street}. ${t(o.place)}.</p>
 <p class="actions"><a class="btn btn-sun" href="#book">${tx('Request an appointment', 'Solicitar una cita')}</a>${tel(o, 'hero', 'btn btn-ghost', `${icon('phone')}<span>${tx('Call', 'Llamar')} ${o.phone}</span>`)}</p></div>${smile()}</section>
 <section class="office"><div class="wrap office-grid">
   ${mapCard(o, { heading: 'h2', link: false })}
@@ -451,7 +453,7 @@ function location(o) {
 </div></section>
 ${booking({ only: o })}`;
   return shell(page, {
-    title: tx(`Dentist in ${o.city} | Happy Smiles`, `Dentista en ${o.city === 'Los Angeles' ? 'Los Ángeles' : o.city} | Happy Smiles`),
+    title: tx(`Dentist in ${o.city} | Happy Smiles`, `Dentista en ${cityName(o)} | Happy Smiles`),
     desc: tx(`Happy Smiles at ${o.street}, ${o.locality}. Rated ${o.rating} on Google. Call ${o.phone}.`, `Happy Smiles en ${o.street}, ${o.locality}. Calificación ${o.rating} en Google. Llama al ${o.phone}.`),
     body, branch: o, ld: [officeLd(o), crumbsLd(crumbs)],
   });
@@ -487,6 +489,12 @@ ${booking()}`;
 }
 
 // ---------- Escritura ----------
+// Cada sucursal tiene sus propios datos: si falta uno, se detiene en vez de tomar el de otra oficina.
+for (const o of OFFICES) {
+  for (const k of ['id', 'city', 'name', 'gname', 'street', 'locality', 'zip', 'place', 'phone', 'tel', 'rating', 'reviews', 'hours', 'hoursText', 'lat', 'lng', 'cid', 'photos']) {
+    if (o[k] === undefined || o[k] === '') throw new Error(`FALTA ${k} en la sucursal ${o.id}`);
+  }
+}
 // Direcciones del sitio actual (WordPress) hacia las nuevas, para no perder visitas de Google.
 const REDIRECTS = [['/en', '/'], ['/en/*', '/']];
 const PAGES = [['', home], ['team/', team],

@@ -106,7 +106,7 @@
     const el = form.elements[name];
     if (el instanceof RadioNodeList) return [...el].find((r) => r.checked)?.closest('label').querySelector('strong').textContent ?? '';
     if (el.tagName === 'SELECT') return el.selectedOptions[0].textContent;
-    return el.value.trim();
+    return el.type === 'hidden' ? el.dataset.label : el.value.trim();
   };
   // Verificación de Cloudflare (Turnstile): solo en el formulario y solo cuando alguien lo usa.
   const check = form.querySelector('.check');
