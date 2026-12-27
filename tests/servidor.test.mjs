@@ -4,6 +4,7 @@
  */
 import { autorizar, middlewareZona, verificarJwt, _limpiarCacheLlaves } from '../servidor/acceso.mjs';
 import { recibirContacto, listarContactos } from '../servidor/contactos.mjs';
+import { verificar } from '../servidor/verificar.mjs';
 import { completarOAuth, iniciarOAuth, paginaResultado } from '../servidor/decap-oauth.mjs';
 
 let n = 0, fallas = 0;
@@ -116,6 +117,19 @@ const cuerpo = await res.text();
 ok(res.status === 200 && cuerpo.includes('tok_123') && res.headers.get('Cache-Control') === 'no-store', 'OAuth: entrega token sin caché');
 ok(!/postMessage\([^)]*,\s*['"]\*['"]\)/.test(cuerpo) && cuerpo.includes('e.origin!==o'), 'OAuth: token sólo a la ventana del mismo origen');
 ok(!paginaResultado('success', { token: '</script><script>alert(1)' }).includes('</script><script>alert'), 'OAuth: token escapado en el script');
+
+// ---------------------------------------------------------------- Verificación Turnstile del formulario
+const pide = (token, origen = 'https://villeda.com.mx') => new Request('https://villeda.com.mx/api/verificar', { method: 'POST', headers: { Origin: origen, 'Content-Type': 'application/json', 'CF-Connecting-IP': '1.2.3.4' }, body: JSON.stringify({ token }) });
+const responde = (success) => async () => new Response(JSON.stringify({ success }));
+let enviado;
+res = await verificar(pide('XXXX.DUMMY.TOKEN.XXXX'), {}, { pedir: async (u, o) => { enviado = [u, o.body.get('secret'), o.body.get('remoteip')]; return responde(true)(); } });
+ok(res.status === 200 && (await res.json()).ok === true && enviado[0].endsWith('/siteverify') && enviado[1].startsWith('1x000') && enviado[2] === '1.2.3.4', 'Turnstile demo: código de prueba aprobado con la llave de prueba');
+ok((await verificar(pide('codigo-real'), {}, { pedir: responde(true) })).status === 503, 'Turnstile sin llave secreta: un código real se rechaza');
+res = await verificar(pide('codigo-real'), { TURNSTILE_SECRET: 's3' }, { pedir: responde(false) });
+ok(res.status === 200 && (await res.json()).ok === false, 'Turnstile: Cloudflare dice que no, ok false');
+ok((await verificar(pide('t', 'https://otro.com'), {})).status === 403, 'Turnstile: origen ajeno 403');
+ok((await verificar(pide(''), {})).status === 400, 'Turnstile: sin código 400');
+ok((await verificar(pide('t'), { TURNSTILE_SECRET: 's3' }, { pedir: async () => { throw new Error('caído'); } })).status === 502, 'Turnstile: si Cloudflare no responde, no aprueba');
 
 console.log(fallas ? `FALLAN ${fallas} de ${n} pruebas` : `OK ${n} pruebas`);
 process.exit(fallas ? 1 : 0);

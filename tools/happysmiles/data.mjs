@@ -9,6 +9,9 @@ export const BRAND = {
   facebook: 'https://www.facebook.com/HappysmilesLA/',
   verse: ['John 3:16', 'Juan 3:16'],
   googleTag: '', // ID de Google (G-... o GTM-...) cuando la clínica lo entregue
+  // Verificación de Cloudflare (Turnstile) del formulario. Llave PÚBLICA: esta es la de prueba (siempre aprueba).
+  // Para la real: crear el widget en Cloudflare, ponerla aquí y guardar la secreta en Cloudflare como TURNSTILE_SECRET.
+  turnstile: '1x00000000000000000000AA',
 };
 
 const semana = (d, o, c) => ({ d, o, c });
@@ -230,4 +233,67 @@ export const FAQ = [
   [['Treatments', 'Tratamientos'], [
     [['Do you see children?', '¿Atienden niños?'], ['Yes. There is pediatric dentistry and orthodontics for children and adults.', 'Sí. Hay dentista infantil y ortodoncia para niños y adultos.']],
   ]],
+];
+
+// Videos propios de la clínica (en Cloudflare R2, con dominio propio; r2.dev es solo para pruebas). Vacío = no se muestra nada.
+// Formato: { src: 'https://media.su-dominio.com/recorrido.mp4', poster: 'https://…/recorrido.jpg', title: ['Office tour', 'Recorrido'] }
+export const VIDEOS = [];
+
+// Textos legales: cada sección es [título, párrafos] y cada texto va como [inglés, español].
+const who = (office, email) => [['Who we are', 'Quiénes somos'], [
+  [`Happy Smiles Dental has offices in Los Angeles, Lynwood and Whittier, California. Reach us at ${email}, ${office.phone} or ${office.street}, ${office.locality}, CA ${office.zip}.`,
+    `Happy Smiles Dental tiene oficinas en Los Ángeles, Lynwood y Whittier, California. Contáctanos en ${email}, ${office.phone} o ${office.street}, ${office.locality}, CA ${office.zip}.`]]];
+
+export const PRIVACY = ({ demo, form, check, analytics, office, email }) => [
+  who(office, email),
+  [['What you give us', 'Qué datos nos das'], [
+    form ? ['If you request an appointment: the office, how and when to reach you, your name, your phone number and the reason for your visit. Please leave medical details out.',
+      'Si pides una cita: la oficina, cómo y cuándo contactarte, tu nombre, tu teléfono y el motivo de la visita. No escribas detalles médicos.']
+      : ['This website has no forms. If you call, the office takes your details then.', 'Este sitio no tiene formularios. Si llamas, la oficina toma tus datos en ese momento.'],
+    ...(demo ? [['In this demo your details are not sent or saved.', 'En esta demo tus datos no se envían ni se guardan.']] : []),
+    ['We use what you give us to arrange your appointment and reply to you.', 'Usamos lo que nos das para agendar tu cita y responderte.']]],
+  ...(check ? [[['Security check', 'Verificación de seguridad'], [
+    ['To stop bots and abuse, the appointment form uses Cloudflare Turnstile. While you use the form, Cloudflare checks technical signals from your browser and device; see the <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Turnstile Privacy Addendum</a>. When you press send, the check code is sent to our server to confirm it.',
+      'Para frenar bots y abusos, el formulario de citas usa Cloudflare Turnstile. Mientras usas el formulario, Cloudflare revisa señales técnicas de tu navegador y dispositivo; consulta el <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">anexo de privacidad de Turnstile</a>. Al enviar, el código de la verificación llega a nuestro servidor para confirmarlo.']]]] : []),
+  [['Cookies', 'Cookies'], [
+    ['This website uses cookies and similar storage in your browser.', 'Este sitio usa cookies y almacenamiento similar en tu navegador.'],
+    ['The Google map of each office may set Google cookies when it loads, and Google may use them to recognize your visits across sites.', 'El mapa de Google de cada oficina puede poner cookies de Google al cargar, y Google puede usarlas para reconocer tus visitas en distintos sitios.'],
+    ['Your browser also saves your language choice, that you closed the cookie notice and, until you close the tab, the office you are viewing. Our hosting and security provider may use cookies needed for security.', 'Tu navegador también guarda el idioma que elegiste, que cerraste el aviso de cookies y, hasta que cierres la pestaña, la sucursal que estás viendo. Nuestro proveedor de alojamiento y seguridad puede usar cookies necesarias para la seguridad.'],
+    ...(analytics ? [['We also use Google measurement tools, which set cookies to count visits.', 'También usamos herramientas de medición de Google, que ponen cookies para contar visitas.']] : []),
+    ['You can delete or block cookies in your browser settings. Some map features may then stop working. This website does not change its behavior for Do Not Track signals.', 'Puedes borrar o bloquear las cookies en la configuración de tu navegador; algunas funciones de los mapas podrían dejar de servir. Este sitio no cambia su comportamiento con la señal “No rastrear”.']]],
+  [['Other companies', 'Otras empresas'], [
+    ['Maps and directions come from Google and Apple. News and videos are on Instagram and Facebook. Their own privacy policies apply when you use them.', 'Los mapas y las rutas son de Google y Apple. Las novedades y videos están en Instagram y Facebook. Al usarlos aplican sus propias políticas.']]],
+  ...(demo ? [[['Counting in this demo', 'Conteo en esta demo'], [
+    ['This demo counts taps on call buttons: which button, language, phone or computer, and the time, kept for one year. It stores no names or phone numbers. Your IP address is kept for up to one hour to prevent abuse.', 'Esta demo cuenta los toques en los botones de llamar: qué botón, idioma, celular o computadora y la hora, y lo guarda un año. No guarda nombres ni teléfonos. Tu dirección IP se conserva hasta una hora para evitar abusos.'],
+    ['The hosting of this demo also counts visits with Cloudflare Web Analytics, which does not use cookies.', 'El alojamiento de esta demo también cuenta visitas con Cloudflare Web Analytics, que no usa cookies.']]]] : []),
+  [['Health information', 'Información de salud'], [
+    ['This website is not for sharing medical information. To learn how the office handles your health information, ask for its Notice of Privacy Practices.', 'Este sitio no es para compartir información médica. Para saber cómo maneja la oficina tu información de salud, pide su Aviso de Prácticas de Privacidad.']]],
+  [['Your choices', 'Tus opciones'], [
+    [`To see, correct or delete what you sent through this website, write to ${email} or call ${office.phone}. A parent or guardian should request visits for children.`,
+      `Para ver, corregir o borrar lo que enviaste por este sitio, escribe a ${email} o llama al ${office.phone}. Las citas de menores las pide su padre, madre o tutor.`],
+    ['If this policy changes, the new date appears on this page.', 'Si esta política cambia, la nueva fecha aparece en esta página.']]],
+];
+
+export const TERMS = ({ demo, office, email }) => [
+  [['About these terms', 'Sobre estos términos'], [
+    ['This website shares information about Happy Smiles Dental. By using it you accept these terms. If you do not agree, please do not use it.', 'Este sitio comparte información de Happy Smiles Dental. Al usarlo aceptas estos términos. Si no estás de acuerdo, no lo uses.']]],
+  [['Not medical advice', 'No es consejo médico'], [
+    ['The content is general information, not a diagnosis or a treatment recommendation. Using this website does not make you a patient. A dentist needs to examine you.', 'El contenido es información general, no un diagnóstico ni una recomendación de tratamiento. Usar este sitio no te hace paciente. Un dentista necesita revisarte.']]],
+  [['Emergencies', 'Urgencias'], [
+    ['Do not use this website for emergencies. If you have trouble breathing or swallowing, heavy bleeding or a serious injury, call 911.', 'No uses este sitio para urgencias. Si te cuesta respirar o tragar, tienes sangrado abundante o un golpe serio, llama al 911.']]],
+  [['Appointments', 'Citas'], [
+    ['A request is not a confirmed appointment until the office confirms the day and time with you.', 'Una solicitud no es una cita confirmada hasta que la oficina confirme contigo día y hora.'],
+    ...(demo ? [['In this demo no request reaches the office.', 'En esta demo ninguna solicitud llega a la oficina.']] : [])]],
+  [['Prices, offers and insurance', 'Precios, promociones y seguros'], [
+    ['The office confirms prices, offers, insurance and financing. Nothing on this website is a quote or a promise of coverage or results.', 'La oficina confirma precios, promociones, seguros y financiamiento. Nada de este sitio es una cotización ni una promesa de cobertura o resultados.']]],
+  [['Accuracy', 'Exactitud'], [
+    ['Hours, ratings, services and staff can change. Ratings appear as Google Maps showed them on the date noted. Please confirm with the office.', 'Los horarios, calificaciones, servicios y personal pueden cambiar. Las calificaciones aparecen como las mostraba Google Maps en la fecha indicada. Confírmalo con la oficina.']]],
+  [['Content and use', 'Contenido y uso'], [
+    ['Texts, photos and logos belong to Happy Smiles or their owners; do not copy or reuse them without written permission. Do not misuse the website or try to disrupt it.', 'Los textos, fotos y logotipos son de Happy Smiles o de sus dueños; no los copies ni reutilices sin permiso por escrito. No hagas mal uso del sitio ni intentes dañarlo.']]],
+  [['Other websites', 'Otros sitios'], [
+    ['Links to maps and social networks have their own terms.', 'Los enlaces a mapas y redes sociales tienen sus propios términos.']]],
+  [['Changes and law', 'Cambios y ley aplicable'], [
+    ['We may update these terms; the new date appears on this page. California law applies.', 'Podemos actualizar estos términos; la nueva fecha aparece en esta página. Se aplican las leyes de California.']]],
+  [['Contact', 'Contacto'], [
+    [`${email}, ${office.phone}, ${office.street}, ${office.locality}, CA ${office.zip}.`, `${email}, ${office.phone}, ${office.street}, ${office.locality}, CA ${office.zip}.`]]],
 ];

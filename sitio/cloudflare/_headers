@@ -33,3 +33,14 @@
   X-Robots-Tag: noindex, nofollow
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-src https:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+
+# Demo de Happy Smiles: además permite la verificación de Cloudflare (Turnstile) en su formulario
+# y el medidor de visitas sin cookies de Cloudflare, que se inserta solo y antes quedaba bloqueado.
+/demos/happysmiles/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; media-src 'self' https:; connect-src 'self' https://cloudflareinsights.com; frame-src https:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+
+# Sus archivos llevan versión en la dirección, así que el navegador los puede guardar un año.
+/demos/happysmiles/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+

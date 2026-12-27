@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node sitio/build.mjs",
     "build:happysmiles": "node tools/happysmiles/build.mjs",
+    "build:happysmiles:prod": "HS_PROD=1 node tools/happysmiles/build.mjs && HS_PROD=1 node tools/happysmiles/check.mjs",
     "preview": "node sitio/build.mjs --serve 8080",
     "test": "node tests/calc.test.js && node tests/store.test.js && node tests/sitio.test.mjs && node tests/servidor.test.mjs && node tools/happysmiles/check.mjs"
   },

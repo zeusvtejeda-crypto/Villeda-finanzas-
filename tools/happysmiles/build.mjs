@@ -3,16 +3,18 @@
 //   node tools/happysmiles/build.mjs        -> demo en sitio/demos/happysmiles/
 //   HS_PROD=1 node tools/happysmiles/build.mjs -> versión para happysmilesla.com en dist-happysmiles/
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRAND, OFFICES, PHOTOS, DOCTORS, STAFF, TREATMENTS, NEEDS, VISIT, BENEFITS, FAQ } from './data.mjs';
+import { BRAND, OFFICES, PHOTOS, DOCTORS, STAFF, TREATMENTS, NEEDS, VISIT, BENEFITS, FAQ, VIDEOS, PRIVACY, TERMS } from './data.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, '..', '..');
 const PROD = process.env.HS_PROD === '1';
 const BASE = PROD ? '/' : '/demos/happysmiles/';
 const ORIGIN = PROD ? 'https://happysmilesla.com' : 'https://villeda.com.mx';
-const OUT = PROD ? path.join(ROOT, 'dist-happysmiles') : path.join(ROOT, 'sitio', 'demos', 'happysmiles');
+const OUT = process.env.HS_OUT || (PROD ? path.join(ROOT, 'dist-happysmiles') : path.join(ROOT, 'sitio', 'demos', 'happysmiles'));
+const CLIPS = process.env.HS_VIDEOS ? JSON.parse(process.env.HS_VIDEOS) : VIDEOS; // HS_VIDEOS solo para pruebas
 const LANGS = ['en', 'es'];
 const MAIN = OFFICES[0];
 
@@ -21,7 +23,12 @@ const t = (pair) => pair[L];
 const tx = (en, es) => (L ? es : en);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const url = (page, lang = LANGS[L]) => BASE + (lang === 'es' ? 'es/' : '') + page;
-const asset = (file) => BASE + 'assets/' + file;
+const versions = new Map();
+const asset = (file) => {
+  if (file.endsWith('.woff2')) return BASE + 'assets/' + file; // la hoja de estilos las pide con esta misma dirección
+  if (!versions.has(file)) versions.set(file, createHash('sha1').update(fs.readFileSync(path.join(HERE, file.startsWith('site.') ? '' : 'assets', file))).digest('hex').slice(0, 8));
+  return `${BASE}assets/${file}?v=${versions.get(file)}`;
+};
 
 const ICONS = {
   tooth: 'M7.2 3C4.7 3 3 5 3 7.6c0 2 .9 3.2 1.5 4.8.6 1.700.6 3.600 1.200 5.500.4 1.400 1 3.100 2 3.100 1.400 0 1.100-2.600 2.100-4.600.5-1 1.300-1.500 2.200-1.500s1.700.5 2.200 1.500c1 2 .7 4.600 2.100 4.600 1 0 1.600-1.700 2-3.100.6-1.900.6-3.800 1.200-5.500.6-1.600 1.500-2.800 1.500-4.800C21 5 19.300 3 16.800 3c-2 0-2.900 1.100-4.800 1.100S9.200 3 7.200 3Z',
@@ -78,22 +85,33 @@ const smile = () => `<svg class="smile" viewBox="0 0 1440 90" preserveAspectRati
 
 const serviceOptions = () => [['checkup', tx('Checkup or cleaning', 'Revisión o limpieza')], ...TREATMENTS.map((x) => [x.slug, t(x.name)]), ['not-sure', tx('Not sure yet', 'Todavía no sé')]];
 
-function booking({ office = '', service = '' } = {}) {
+function booking({ only, service = '' } = {}) {
+  const list = only ? [only] : OFFICES;
+  const title = `<h2 id="book-title">${tx('Request an appointment', 'Solicita una cita')}</h2>`;
+  // La versión final no muestra formulario hasta definir a dónde llegan las solicitudes: solo llamada.
+  if (PROD) return `<section class="book" id="book" aria-labelledby="book-title">
+<div class="wrap book-grid">
+  <div class="book-intro">${title}<p>${tx('Call your office to agree on a day and time.', 'Llama a tu oficina para acordar día y hora.')}</p></div>
+  <ul class="call-card">${list.map((o) => `<li><p><strong>${o.city}</strong><br>${o.street}</p>${tel(o, 'form', 'btn btn-royal')}</li>`).join('')}</ul>
+</div>
+</section>`;
   const radio = (name, value, label, extra = '', checked = false) => `<label class="choice"><input type="radio" name="${name}" value="${value}" required${checked ? ' checked' : ''}><span><strong>${label}</strong>${extra ? `<small>${extra}</small>` : ''}</span></label>`;
+  const total = only ? 3 : 4;
   return `<section class="book" id="book" aria-labelledby="book-title">
 <div class="wrap book-grid">
   <div class="book-intro">
-    <h2 id="book-title">${tx('Request an appointment', 'Solicita una cita')}</h2>
-    <p>${tx('Four short steps. The office calls or texts you to confirm the day and time.', 'Cuatro pasos cortos. La oficina te llama o te escribe para confirmar día y hora.')}</p>
-    <ul class="phones">${OFFICES.map((o) => `<li><span>${o.city}</span>${tel(o, 'form')}</li>`).join('')}</ul>
+    ${title}
+    <p>${only ? tx('Three short steps. The office calls or texts you to confirm the day and time.', 'Tres pasos cortos. La oficina te llama o te escribe para confirmar día y hora.') : tx('Four short steps. The office calls or texts you to confirm the day and time.', 'Cuatro pasos cortos. La oficina te llama o te escribe para confirmar día y hora.')}</p>
+    <ul class="phones">${list.map((o) => `<li><span>${o.city}</span>${tel(o, 'form')}</li>`).join('')}</ul>
   </div>
   <form class="booking" method="post" action="#book">
-    <p class="demo-note">${tx('Demo form: nothing is sent or saved.', 'Formulario de muestra: no se envía ni se guarda nada.')}</p>
+    <p class="demo-note">${tx('Demo form: your details are not sent or saved.', 'Formulario de muestra: tus datos no se envían ni se guardan.')}</p>
     <noscript><p class="demo-note">${tx('To request a visit, please call one of our offices.', 'Para pedir cita, llama a una de nuestras oficinas.')}</p></noscript>
-    <p class="progress" aria-live="polite" data-label="${tx('Step {n} of 4', 'Paso {n} de 4')}"></p>
-    <fieldset data-step="1"><legend>${tx('Which office?', '¿Qué oficina?')}</legend>
-      ${OFFICES.map((o) => radio('office', o.id, o.city, o.street, o.id === office)).join('')}
-    </fieldset>
+    ${only ? `<p class="your-office">${tx('Your office', 'Tu oficina')}: <strong>${only.city}</strong>, ${only.street}</p><input type="hidden" name="office" value="${only.city}">` : ''}
+    <p class="progress" aria-live="polite" data-label="${tx(`Step {n} of ${total}`, `Paso {n} de ${total}`)}"></p>
+    ${only ? '' : `<fieldset data-step="1"><legend>${tx('Which office?', '¿Qué oficina?')}</legend>
+      ${OFFICES.map((o) => radio('office', o.id, o.city, o.street)).join('')}
+    </fieldset>`}
     <fieldset data-step="2"><legend>${tx('How should we reach you?', '¿Cómo te contactamos?')}</legend>
       <div class="pair">${radio('contact', 'call', tx('Phone call', 'Llamada'), '', true)}${radio('contact', 'text', tx('Text message', 'Mensaje de texto'))}</div>
       <label>${tx('Best time of day', 'Mejor horario')}<select name="time"><option value="any">${tx('Any time', 'Cualquiera')}</option><option value="am">${tx('Morning', 'Mañana')}</option><option value="pm">${tx('Afternoon', 'Tarde')}</option></select></label>
@@ -107,12 +125,14 @@ function booking({ office = '', service = '' } = {}) {
     </fieldset>
     <fieldset data-step="4"><legend>${tx('Check and send', 'Revisa y envía')}</legend>
       <dl class="review" data-labels="${esc(JSON.stringify({ office: tx('Office', 'Oficina'), contact: tx('Contact by', 'Contacto'), time: tx('Time', 'Horario'), day: tx('Day', 'Día'), name: tx('Name', 'Nombre'), phone: tx('Phone', 'Teléfono'), service: tx('Help with', 'Motivo') }))}"></dl>
+      ${BRAND.turnstile ? `<div class="check" data-sitekey="${BRAND.turnstile}" data-wait="${tx('Complete the security check first.', 'Primero completa la verificación de seguridad.')}" data-fail="${tx('We could not verify you. Try again or call us.', 'No pudimos verificarte. Intenta otra vez o llámanos.')}"></div><p class="check-msg" role="alert" hidden></p>` : ''}
+      <p class="muted">${tx('By sending, you accept the', 'Al enviar, aceptas los')} <a href="${url('terms/')}">${tx('terms', 'términos')}</a> ${tx('and the', 'y la')} <a href="${url('privacy/')}">${tx('privacy policy', 'política de privacidad')}</a>.</p>
     </fieldset>
     <div class="nav-steps"><button type="button" class="btn btn-line" data-back>${tx('Back', 'Atrás')}</button><button type="button" class="btn btn-royal" data-next>${tx('Continue', 'Continuar')}</button><button type="submit" class="btn btn-sun" data-send>${tx('Send request', 'Enviar solicitud')}</button></div>
     <div class="done" role="status" tabindex="-1" hidden>
       <h3>${tx('That is the whole flow', 'Ese es todo el proceso')}</h3>
-      <p>${tx('This is a demo, so nothing was sent. On the live site the office would call you to confirm. To book today, call us.', 'Es una muestra, así que no se envió nada. En el sitio real la oficina te llama para confirmar. Para agendar hoy, llámanos.')}</p>
-      <p class="actions">${tel(MAIN, 'form', 'btn btn-royal')}<button type="button" class="btn btn-line" data-restart>${tx('Start over', 'Empezar de nuevo')}</button></p>
+      <p>${tx('This is a demo, so your request was not sent. On the live site the office would call you to confirm. To book today, call us.', 'Es una muestra, así que tu solicitud no se envió. En el sitio real la oficina te llama para confirmar. Para agendar hoy, llámanos.')}</p>
+      <p class="actions">${tel(only || MAIN, 'form', 'btn btn-royal')}<button type="button" class="btn btn-line" data-restart>${tx('Start over', 'Empezar de nuevo')}</button></p>
     </div>
   </form>
 </div>
@@ -124,8 +144,8 @@ function header(page) {
   const other = url(page, L ? 'en' : 'es');
   const links = `<a href="${url('team/')}">${tx('Our team', 'Equipo')}</a>
       <a href="${home}#visit">${tx('New patients', 'Pacientes nuevos')}</a>
-      <a href="${home}#financing">${tx('Financing', 'Financiamiento')}</a>
-      <a href="${home}#locations">${tx('Locations', 'Sucursales')}</a>`;
+      <a href="${home}#financing">${tx('Financing', 'Financiamiento')}</a>`;
+  const branches = OFFICES.map((o) => `<a href="${url(`locations/${o.id}/`)}">${o.city}</a>`).join('') + `<a href="${home}#locations">${tx('All locations', 'Todas las sucursales')}</a>`;
   const treatments = TREATMENTS.map((x) => `<a href="${url(`treatments/${x.slug}/`)}">${t(x.name)}</a>`).join('');
   return `<header class="top">
   <div class="wrap bar">
@@ -134,28 +154,30 @@ function header(page) {
       <a href="${home}">${tx('Home', 'Inicio')}</a>
       <details class="drop"><summary>${tx('Treatments', 'Tratamientos')}</summary><div>${treatments}</div></details>
       ${links}
+      <details class="drop end"><summary>${tx('Locations', 'Sucursales')}</summary><div>${branches}</div></details>
     </nav>
     <a class="lang" href="${other}" hreflang="${L ? 'en' : 'es'}" lang="${L ? 'en' : 'es'}">${L ? 'English' : 'Español'}</a>
     <a class="btn btn-sun desk-book" href="#book">${tx('Book', 'Agendar')}</a>
     <details class="burger"><summary aria-label="${tx('Menu', 'Menú')}"><i></i></summary>
-      <nav aria-label="${tx('Menu', 'Menú')}"><a href="${home}">${tx('Home', 'Inicio')}</a>${links}<p>${tx('Treatments', 'Tratamientos')}</p>${treatments}</nav>
+      <nav aria-label="${tx('Menu', 'Menú')}"><a href="${home}">${tx('Home', 'Inicio')}</a>${links}<p>${tx('Locations', 'Sucursales')}</p>${branches}<p>${tx('Treatments', 'Tratamientos')}</p>${treatments}</nav>
     </details>
   </div>
 </header>`;
 }
 
-function footer() {
+function footer(branch) {
   return `<footer class="foot">
   <div class="wrap foot-grid">
     <div><p class="foot-brand">Happy Smiles Dental</p><p>${tx('Your smile is our goal.', 'Tu sonrisa es nuestra meta.')}</p>
       <p><a href="mailto:${BRAND.email}">${BRAND.email}</a></p>
       <p><a href="${BRAND.instagram}" target="_blank" rel="noopener">Instagram</a> <a href="${BRAND.facebook}" target="_blank" rel="noopener">Facebook</a></p></div>
-    ${OFFICES.map((o) => `<div><p><strong>${o.city}</strong></p><p>${o.street}<br>${o.locality}, CA ${o.zip}</p><p>${tel(o, 'footer', '', o.phone)}</p></div>`).join('')}
+    ${(branch ? [branch] : OFFICES).map((o) => `<div data-office="${o.id}" data-city="${o.city}"><p><strong><a href="${url(`locations/${o.id}/`)}">${o.city}</a></strong></p><p>${o.street}<br>${o.locality}, CA ${o.zip}</p><p>${tel(o, 'footer', '', o.phone)}</p></div>`).join('')}
+    ${branch ? `<div><p><a href="${url('')}#locations">${tx('See other locations', 'Ver otras sucursales')}</a></p></div>` : ''}
   </div>
   <div class="wrap legal">
     <p>© 2026 Happy Smiles. ${t(BRAND.verse)}</p>
-    ${PROD ? '' : `<p>${tx('Design proposal by VILLEDA. This is not the official website.', 'Propuesta de diseño de VILLEDA. No es el sitio oficial.')}</p>
-    <p><a href="/aviso-demo">${tx('Demo notice', 'Aviso de demo')}</a> <a href="/aviso-de-privacidad">${tx('Privacy', 'Privacidad')}</a> <a href="/terminos">${tx('Terms', 'Términos')}</a> <a href="/cookies">Cookies</a></p>`}
+    ${PROD ? '' : `<p>${tx('Design proposal by VILLEDA. This is not the official website.', 'Propuesta de diseño de VILLEDA. No es el sitio oficial.')}</p>`}
+    <p><a href="${url('privacy/')}">${tx('Privacy policy', 'Política de privacidad')}</a> <a href="${url('terms/')}">${tx('Terms and conditions', 'Términos y condiciones')}</a>${PROD ? '' : ` <a href="/aviso-demo">${tx('Demo notice', 'Aviso de demo')}</a>`}</p>
   </div>
 </footer>`;
 }
@@ -175,7 +197,10 @@ const crumbsHtml = (crumbs) => `<nav class="crumbs" aria-label="${tx('Breadcrumb
 
 const tagScript = () => BRAND.googleTag ? `<script>(function(){var ID=${JSON.stringify(BRAND.googleTag)};if(!/(^|\\.)happysmilesla\\.com$/.test(location.hostname))return;window.dataLayer=window.dataLayer||[];var s=document.createElement('script');s.async=true;if(ID.indexOf('GTM-')===0){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});s.src='https://www.googletagmanager.com/gtm.js?id='+ID}else{window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',ID);s.src='https://www.googletagmanager.com/gtag/js?id='+ID}document.head.appendChild(s)})();</script>` : '';
 
-function shell(page, { title, desc, body, ld = [], office = MAIN, ogImage = PHOTOS.hero.src }) {
+// La primera vez, un navegador en español ve la versión en español; el botón de idioma manda después.
+const autoLang = (es) => `<script>(function(){var s;try{s=localStorage.getItem('hs-lang')}catch(e){}var n=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(s==='es'||(!s&&/^es\\b/i.test(n)&&document.referrer.indexOf(location.origin+${JSON.stringify(BASE)})!==0))location.replace(${JSON.stringify(es)}+location.search+location.hash)})()</script>\n`;
+
+function shell(page, { title, desc, body, ld = [], branch, ogImage = PHOTOS.hero.src, noindex = false }) {
   const lang = LANGS[L];
   return `<!doctype html>
 <html lang="${lang}">
@@ -184,12 +209,12 @@ function shell(page, { title, desc, body, ld = [], office = MAIN, ogImage = PHOT
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${PROD ? '' : '<meta name="robots" content="noindex,nofollow">\n'}<meta name="theme-color" content="#0b2a8c">
-<link rel="canonical" href="${ORIGIN + url(page)}">
+${PROD && !noindex ? '' : '<meta name="robots" content="noindex,nofollow">\n'}<meta name="theme-color" content="#0b2a8c">
+${noindex ? '' : `<link rel="canonical" href="${ORIGIN + url(page)}">
 <link rel="alternate" hreflang="en" href="${ORIGIN + url(page, 'en')}">
 <link rel="alternate" hreflang="es" href="${ORIGIN + url(page, 'es')}">
 <link rel="alternate" hreflang="x-default" href="${ORIGIN + url(page, 'en')}">
-<meta property="og:type" content="website">
+`}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Happy Smiles">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -202,17 +227,19 @@ ${PROD ? '' : '<meta name="robots" content="noindex,nofollow">\n'}<meta name="th
 <link rel="preconnect" href="https://happysmilesla.com">
 <link rel="stylesheet" href="${asset('site.css')}">
 <script>document.documentElement.classList.add('js')</script>
+${lang === 'en' && !noindex ? autoLang(url(page, 'es')) : ''}
 ${tagScript()}<script src="${asset('site.js')}" defer></script>
 ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
-<body>
+<body${branch ? ` data-office="${branch.id}"` : ''}>
 <a class="skip" href="#main">${tx('Skip to content', 'Saltar al contenido')}</a>
 ${PROD ? '' : `<p class="banner">${tx('Redesign proposal by VILLEDA. This is not the official website.', 'Propuesta de rediseño de VILLEDA. No es el sitio oficial.')}</p>`}
 ${header(page)}
 <main id="main">
 ${body}
 </main>
-${footer()}
-<div class="mobile-bar">${tel(office, 'floating', 'btn btn-line', `${icon('phone')}<span>${tx('Call', 'Llamar')}</span>`)}<a class="btn btn-royal" href="#book">${tx('Book a visit', 'Agendar cita')}</a></div>
+${footer(branch)}
+<aside class="cookies" hidden aria-label="Cookies"><p>${tx('This website uses cookies in your browser, for example for the Google maps.', 'Este sitio usa cookies en tu navegador, por ejemplo para los mapas de Google.')} <a href="${url('privacy/')}">${tx('Privacy policy', 'Política de privacidad')}</a></p><button type="button" class="btn btn-royal">${tx('Got it', 'Entendido')}</button></aside>
+<div class="mobile-bar" data-verb="${tx('Call', 'Llamar a')}">${tel(branch || MAIN, 'floating', 'btn btn-line', `${icon('phone')}<span>${branch ? `${tx('Call', 'Llamar a')} ${branch.city}` : tx('Call', 'Llamar')}</span>`)}<a class="btn btn-royal" href="#book">${tx('Book a visit', 'Agendar cita')}</a></div>
 </body>
 </html>
 `;
@@ -309,6 +336,7 @@ function home() {
     <h2 id="social-title">${tx('See the team at work', 'Mira al equipo en acción')}</h2>
     <p>${tx('Videos and news are on our social pages.', 'Los videos y novedades están en nuestras redes.')}</p>
     <p class="actions"><a class="btn btn-royal" href="${BRAND.instagram}" target="_blank" rel="noopener">${tx('Watch on Instagram', 'Ver en Instagram')}</a><a class="btn btn-line" href="${BRAND.facebook}" target="_blank" rel="noopener">${tx('Follow on Facebook', 'Seguir en Facebook')}</a></p>
+    ${clips()}
   </div>
 </section>
 
@@ -404,18 +432,50 @@ function location(o) {
     <ul class="checks"><li>${tx('Wheelchair-accessible entrance, as listed on Google', 'Entrada accesible para silla de ruedas, según Google')}</li><li>${tx('English and Spanish', 'Inglés y español')}</li><li>${tx('Holiday hours can differ, so call first', 'En festivos el horario puede cambiar; llama antes')}</li></ul>
   </div>
 </div></section>
-${booking({ office: o.id })}`;
+${booking({ only: o })}`;
   return shell(page, {
     title: tx(`Dentist in ${o.city} | Happy Smiles`, `Dentista en ${o.city === 'Los Angeles' ? 'Los Ángeles' : o.city} | Happy Smiles`),
     desc: tx(`Happy Smiles at ${o.street}, ${o.locality}. Rated ${o.rating} on Google. Call ${o.phone}.`, `Happy Smiles en ${o.street}, ${o.locality}. Calificación ${o.rating} en Google. Llama al ${o.phone}.`),
-    body, office: o, ld: [officeLd(o), crumbsLd(crumbs)],
+    body, branch: o, ld: [officeLd(o), crumbsLd(crumbs)],
   });
 }
 
+const clips = () => (CLIPS.length ? `<ul class="clips">${CLIPS.map((v) => `<li><figure><video controls preload="none" playsinline width="1280" height="720" data-poster="${v.poster}" src="${v.src}"></video><figcaption>${t(v.title)}</figcaption></figure></li>`).join('')}</ul>` : '');
+
+function legal(page, title, lead, desc, sections) {
+  const crumbs = [[tx('Home', 'Inicio'), ''], [title, page]];
+  const body = `
+<section class="page-head"><div class="wrap">${crumbsHtml(crumbs)}<h1>${title}</h1><p class="lead">${lead}</p></div>${smile()}</section>
+<section><div class="wrap narrow policy">
+<p class="fine">${tx('Last updated December 27, 2026.', 'Última actualización: 27 de diciembre de 2026.')}${PROD ? '' : ` ${tx('Draft for Happy Smiles to review with its lawyer before it goes on the official website.', 'Borrador para que Happy Smiles lo revise con su abogado antes de publicarlo en su sitio oficial.')}`}</p>
+${sections.map(([h, ps]) => `<h2>${t(h)}</h2>${ps.map((p) => `<p>${t(p)}</p>`).join('')}`).join('\n')}
+</div></section>
+${booking()}`;
+  return shell(page, { title: `${title} | Happy Smiles`, desc, body, ld: [crumbsLd(crumbs)] });
+}
+const privacy = () => legal('privacy/', tx('Privacy policy', 'Política de privacidad'),
+  tx('What this website collects, why, and your choices.', 'Qué datos usa este sitio, para qué y qué puedes decidir.'),
+  tx('How the Happy Smiles website handles your information and cookies.', 'Cómo trata el sitio de Happy Smiles tus datos y las cookies.'),
+  PRIVACY({ demo: !PROD, form: !PROD, check: !PROD && Boolean(BRAND.turnstile), analytics: Boolean(BRAND.googleTag), office: MAIN, email: BRAND.email }));
+const terms = () => legal('terms/', tx('Terms and conditions', 'Términos y condiciones'),
+  tx('The rules for using this website.', 'Las reglas para usar este sitio.'),
+  tx('Terms and conditions for using the Happy Smiles dental website.', 'Términos y condiciones para usar el sitio dental de Happy Smiles.'),
+  TERMS({ demo: !PROD, office: MAIN, email: BRAND.email }));
+
+function notFound() {
+  const body = `
+<section class="page-head"><div class="wrap"><h1>${tx('We could not find that page', 'No encontramos esa página')}</h1><p class="lead">${tx('It may have moved. Start from the home page or call us.', 'Puede que haya cambiado de lugar. Entra al inicio o llámanos.')}</p><p class="actions"><a class="btn btn-sun" href="${url('')}">${tx('Go to the home page', 'Ir al inicio')}</a></p></div>${smile()}</section>
+${booking()}`;
+  return shell('', { title: tx('Page not found | Happy Smiles', 'Página no encontrada | Happy Smiles'), desc: tx('This page does not exist.', 'Esta página no existe.'), body, noindex: true });
+}
+
 // ---------- Escritura ----------
+// Direcciones del sitio actual (WordPress) hacia las nuevas, para no perder visitas de Google.
+const REDIRECTS = [['/en', '/'], ['/en/*', '/']];
 const PAGES = [['', home], ['team/', team],
   ...TREATMENTS.map((x) => [`treatments/${x.slug}/`, () => treatment(x)]),
-  ...OFFICES.map((o) => [`locations/${o.id}/`, () => location(o)])];
+  ...OFFICES.map((o) => [`locations/${o.id}/`, () => location(o)]),
+  ['privacy/', privacy], ['terms/', terms]];
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
@@ -427,6 +487,7 @@ for (L = 0; L < 2; L++) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), render());
   }
+  if (PROD) fs.writeFileSync(path.join(OUT, L ? 'es' : '', '404.html'), notFound());
 }
 
 // Cada foto debe salir una sola vez en todo el sitio (por idioma).
@@ -439,5 +500,33 @@ if (PROD) {
   const locs = PAGES.flatMap(([p]) => LANGS.map((l) => `<url><loc>${ORIGIN + url(p, l)}</loc></url>`)).join('\n');
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locs}\n</urlset>\n`);
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+  // Cloudflare Pages: seguridad y caché. Los archivos de assets/ llevan versión en su dirección, por eso se guardan un año.
+  fs.writeFileSync(path.join(OUT, '_headers'), `/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/wp-content/uploads/*
+  Cache-Control: public, max-age=2592000
+`);
+  fs.writeFileSync(path.join(OUT, '_redirects'), REDIRECTS.map(([from, to]) => `${from} ${to} 301`).join('\n') + '\n');
+  // Las fotos hoy salen de happysmilesla.com. Al mover el dominio deben vivir aquí: copiarlas en
+  // tools/happysmiles/fotos/ con la misma estructura que wp-content/uploads.
+  const UP = 'https://happysmilesla.com/wp-content/uploads/';
+  const missing = used.en.filter((src) => src.startsWith(UP)).filter((src) => {
+    const rel = decodeURIComponent(src.slice(UP.length));
+    const from = path.join(HERE, 'fotos', rel);
+    if (!fs.existsSync(from)) return true;
+    fs.mkdirSync(path.dirname(path.join(OUT, 'wp-content', 'uploads', rel)), { recursive: true });
+    fs.copyFileSync(from, path.join(OUT, 'wp-content', 'uploads', rel));
+    return false;
+  });
+  if (missing.length) console.warn(`AVISO: faltan ${missing.length} fotos en tools/happysmiles/fotos/. No muevas el dominio sin ellas.`);
 }
 console.log(`${PAGES.length * 2} páginas, ${used.en.length} fotos sin repetir -> ${path.relative(ROOT, OUT)}`);

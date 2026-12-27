@@ -4,5 +4,6 @@ tests/tmp-*
 
 # Salida del sitio (Cloudflare Pages la genera en cada despliegue)
 dist/
+dist-happysmiles/
 node_modules/
 .wrangler/
