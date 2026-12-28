@@ -45,12 +45,30 @@ const ICONS = {
 };
 const icon = (name, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS[name]}"/></svg>`;
 
+// Las fotos de la clínica se guardan ya reducidas en assets/fotos/ (nombre-ancho.webp): pesan menos
+// y la página no depende del servidor anterior. data.mjs conserva la dirección original de cada una.
+const FOTOS = fs.readdirSync(path.join(HERE, 'assets', 'fotos'));
+function sizesOf(src) {
+  const name = path.basename(src).replace(/\.\w+$/, '').toLowerCase();
+  const list = FOTOS.map((f) => [f, f.match(/^(.*)-(\d+)\.webp$/)]).filter(([, m]) => m && m[1] === name).map(([f, m]) => [Number(m[2]), `fotos/${f}`]).sort((a, b) => a[0] - b[0]);
+  if (!list.length) throw new Error(`Falta la foto optimizada de ${src} en tools/happysmiles/assets/fotos/`);
+  return list;
+}
+const fullPhoto = (src) => ORIGIN + asset(sizesOf(src).at(-1)[1]);
+
 const used = { en: [], es: [] };
-function pic(p, { cls = '', eager = false, alt } = {}) {
+function pic(p, { cls = '', eager = false, alt, sizes } = {}) {
   used[LANGS[L]].push(p.src);
   const pos = p.pos ? ` style="object-position:${p.pos}"` : '';
-  return `<img${cls ? ` class="${cls}"` : ''} src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(alt ?? t(p.alt))}"${pos} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  const list = sizesOf(p.src);
+  // Las panorámicas se recortan a 16:10, así que necesitan más ancho del que ocupan.
+  const show = sizes ?? (p.w / p.h > 2 ? '(min-width:900px) 910px, 167vw' : '(min-width:900px) 544px, calc(100vw - 50px)');
+  const set = list.length > 1 ? ` srcset="${list.map(([w, f]) => `${asset(f)} ${w}w`).join(', ')}" sizes="${show}"` : '';
+  return `<img${cls ? ` class="${cls}"` : ''} src="${asset(list[Math.min(1, list.length - 1)][1])}"${set} width="${p.w}" height="${p.h}" alt="${esc(alt ?? t(p.alt))}"${pos} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
+
+// La hoja de estilos va dentro de cada página: así el navegador dibuja sin esperar otro archivo.
+const CSS = fs.readFileSync(path.join(HERE, 'site.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, ' ').replace(/url\((manrope|inter)\.woff2\)/g, `url(${BASE}assets/$1.woff2)`).trim();
 
 const tel = (o, src, cls = '', label) => `<a${cls ? ` class="${cls}"` : ''} href="tel:${o.tel}" data-src="${src}">${label ?? `${icon('phone')}<span>${o.phone}</span>`}</a>`;
 const cityName = (o) => (L && o.id === 'los-angeles' ? 'Los Ángeles' : o.city);
@@ -157,7 +175,7 @@ function header(page, noindex) {
   const treatments = TREATMENTS.map((x) => `<a href="${url(`treatments/${x.slug}/`)}">${t(x.name)}</a>`).join('');
   return `<header class="top">
   <div class="wrap bar">
-    <a class="logo" href="${home}"><img src="${asset('logo.png')}" width="396" height="185" alt="Happy Smiles"></a>
+    <a class="logo" href="${home}"><img src="${asset('logo.webp')}" width="248" height="116" alt="Happy Smiles"></a>
     <nav class="desk" aria-label="${tx('Main', 'Principal')}">
       <a href="${home}"${cur('')}>${tx('Home', 'Inicio')}</a>
       <details class="drop${here('treatments/')}"><summary>${tx('Treatments', 'Tratamientos')}</summary><div>${treatments}</div></details>
@@ -192,7 +210,7 @@ function footer(branch) {
 
 const officeLd = (o) => ({
   '@type': 'Dentist', '@id': `${ORIGIN}${url(`locations/${o.id}/`)}#office`, name: `Happy Smiles ${o.city}`,
-  logo: ORIGIN + asset('logo.png'), ...(o.photos.length ? { image: o.photos.map((p) => p.src) } : {}), knowsLanguage: ['en', 'es'],
+  logo: ORIGIN + asset('logo.png'), ...(o.photos.length ? { image: o.photos.map((p) => fullPhoto(p.src)) } : {}), knowsLanguage: ['en', 'es'],
   url: ORIGIN + url(`locations/${o.id}/`), telephone: o.tel, email: BRAND.email,
   address: { '@type': 'PostalAddress', streetAddress: o.street, addressLocality: o.locality, addressRegion: 'CA', postalCode: o.zip, addressCountry: 'US' },
   geo: { '@type': 'GeoCoordinates', latitude: o.lat, longitude: o.lng },
@@ -212,7 +230,7 @@ const autoLang = (es) => `<script>(function(){var s;try{s=localStorage.getItem('
 function shell(page, { title, desc, body, ld = [], branch, ogImage = PHOTOS.hero.src, noindex = false }) {
   const lang = LANGS[L];
   // La demo se comparte con su propia tarjeta (dice que es propuesta); la versión final usa la foto de cada página.
-  const share = PROD ? ogImage : ORIGIN + asset(`og-${lang}.jpg`);
+  const share = PROD ? fullPhoto(ogImage) : ORIGIN + asset(`og-${lang}.jpg`);
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -243,8 +261,7 @@ ${PROD ? '' : `<meta property="og:image:type" content="image/jpeg">
 <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="${asset('manrope.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${asset('inter.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://happysmilesla.com">
-<link rel="stylesheet" href="${asset('site.css')}">
+<style>${CSS}</style>
 <script>document.documentElement.classList.add('js');try{if(performance.getEntriesByType('navigation')[0].type==='back_forward')document.documentElement.classList.add('still')}catch(e){}</script>
 ${lang === 'en' && !noindex && !branch ? autoLang(url(page, 'es')) : ''}
 ${tagScript()}<script src="${asset('site.js')}" defer></script>
@@ -443,7 +460,7 @@ function location(o) {
 <section class="office"><div class="wrap office-grid">
   ${mapCard(o, { heading: 'h2', link: false })}
   <div>
-    ${o.photos.length ? `<h2>${tx('Inside the office', 'Por dentro')}</h2><div class="gallery">${o.photos.map((p) => pic(p)).join('')}</div>` : ''}
+    ${o.photos.length ? `<h2>${tx('Inside the office', 'Por dentro')}</h2><div class="gallery">${o.photos.map((p) => pic(p, { sizes: '(min-width:900px) 340px, 45vw' })).join('')}</div>` : ''}
     <h2>${tx('Treatments', 'Tratamientos')}</h2>
     <ul class="index">${TREATMENTS.map((x) => `<li><a href="${url(`treatments/${x.slug}/`)}">${icon(x.icon)}<span><strong>${t(x.name)}</strong></span></a></li>`).join('')}</ul>
     <p class="fine">${tx('Ask this office which treatments and dentists are available on your day.', 'Pregunta en esta oficina qué tratamientos y dentistas hay el día que vayas.')}</p>
@@ -504,8 +521,8 @@ const PAGES = [['', home], ['team/', team],
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
-for (const f of fs.readdirSync(path.join(HERE, 'assets'))) fs.copyFileSync(path.join(HERE, 'assets', f), path.join(OUT, 'assets', f));
-for (const f of ['site.css', 'site.js']) fs.copyFileSync(path.join(HERE, f), path.join(OUT, 'assets', f));
+fs.cpSync(path.join(HERE, 'assets'), path.join(OUT, 'assets'), { recursive: true });
+fs.copyFileSync(path.join(HERE, 'site.js'), path.join(OUT, 'assets', 'site.js'));
 for (L = 0; L < 2; L++) {
   for (const [page, render] of PAGES) {
     const dir = path.join(OUT, L ? 'es' : '', page);
@@ -536,22 +553,7 @@ if (PROD) {
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
-
-/wp-content/uploads/*
-  Cache-Control: public, max-age=2592000
 `);
   fs.writeFileSync(path.join(OUT, '_redirects'), REDIRECTS.map(([from, to]) => `${from} ${to} 301`).join('\n') + '\n');
-  // Las fotos hoy salen de happysmilesla.com. Al mover el dominio deben vivir aquí: copiarlas en
-  // tools/happysmiles/fotos/ con la misma estructura que wp-content/uploads.
-  const UP = 'https://happysmilesla.com/wp-content/uploads/';
-  const missing = used.en.filter((src) => src.startsWith(UP)).filter((src) => {
-    const rel = decodeURIComponent(src.slice(UP.length));
-    const from = path.join(HERE, 'fotos', rel);
-    if (!fs.existsSync(from)) return true;
-    fs.mkdirSync(path.dirname(path.join(OUT, 'wp-content', 'uploads', rel)), { recursive: true });
-    fs.copyFileSync(from, path.join(OUT, 'wp-content', 'uploads', rel));
-    return false;
-  });
-  if (missing.length) console.warn(`AVISO: faltan ${missing.length} fotos en tools/happysmiles/fotos/. No muevas el dominio sin ellas.`);
 }
 console.log(`${PAGES.length * 2} páginas, ${used.en.length} fotos sin repetir -> ${path.relative(ROOT, OUT)}`);

@@ -213,7 +213,7 @@ input,select{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5
 .who span{color:var(--muted);font-size:.9rem}
 .related li{padding:5px 0}
 
-.portrait{max-width:380px;width:100%;margin:0 auto}
+.portrait{max-width:232px;width:100%;margin:0 auto}
 .role{color:var(--royal);font-weight:700}
 .founder .split{align-items:center}
 .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
@@ -350,7 +350,9 @@ input,select{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1.5
   html:not(.still) .desk>a,html:not(.still) .desk>details,html:not(.still) .bar>.lang,html:not(.still) .desk-book{animation:v-fall .32s var(--ease-v) backwards}
   html:not(.still) .kicker,html:not(.still) .crumbs{--from:10px;animation:v-rise .35s var(--ease-v) .05s backwards}
   html:not(.still) .w>span{animation:v-word var(--t-word) var(--ease-v) calc(.09s + var(--i) * var(--gap)) backwards}
-  html:not(.still) .hero .lead,html:not(.still) .page-head .lead{animation:v-rise .43s var(--ease-v) .22s backwards}
+  /* El párrafo solo se desliza, sin partir de invisible: es lo más grande de la primera pantalla y Google mide cuándo aparece */
+  html:not(.still) .hero .lead,html:not(.still) .page-head .lead{animation:v-lift .43s var(--ease-v) .22s}
+  @keyframes v-lift{from{translate:0 12px}}
   html:not(.still) .hero .actions,html:not(.still) .page-head .actions{--from:8px;animation:v-rise .32s var(--ease-v) .26s backwards}
   html:not(.still) .hero .shot img,html:not(.still) .t-head .shot img{animation:v-settle .95s var(--ease-v) backwards}
   html:not(.still) .smile .draw{animation:v-draw .8s var(--ease-v) .42s backwards}

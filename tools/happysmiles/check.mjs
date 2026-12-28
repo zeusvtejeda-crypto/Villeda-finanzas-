@@ -23,7 +23,7 @@ for (const file of pages) {
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     assert.match(tag, /\salt="[^"]+"/, `${file}: imagen sin texto alternativo`);
     const src = tag.match(/\ssrc="([^"]+)"/)[1];
-    if (!src.split('?')[0].endsWith('assets/logo.png')) photos[lang].push(src);
+    if (!src.split('?')[0].endsWith('assets/logo.webp')) photos[lang].push(src);
   }
   for (const [, href] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     if (!href.startsWith(BASE) && !href.startsWith('#')) continue;
