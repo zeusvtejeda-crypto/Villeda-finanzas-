@@ -1,0 +1,165 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Barbería De Reyes · Demo de propuesta</title><meta name="description" content="Demo de propuesta web para Barbería De Reyes, Tepic."><meta property="og:title" content="Barbería De Reyes · Demo de propuesta"><meta property="og:image" content="https://villeda.com.mx/demos/barberia-de-reyes/img/bar-hero.jpg"><meta name="theme-color" content="#17140f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script><style>:root{--dark:#17140f;--panel:#17140f;--light:#faf7f1;--ink:#17140f;--ac:#c2a24e;--ac2:#eadcae;--hf:'Playfair Display';--bf:'Inter';--hw:700;--navy:#17140f;--main:#c2a24e;--main2:#dcbd6a;--on:#17140f;--pop:#eadcae;--paper:#faf7f1;--tint:#f1ebdd;--shape:18px;--dark:#17140f;--ac:#c2a24e;--ink:#17140f}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--dark);color:#fff;font:300 16px/1.7 var(--bf),system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}button,select{font:inherit;color:inherit}
+h1,h2,h3,.d{font-family:var(--hf),serif;font-weight:var(--hw);line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(2.3rem,6vw,5rem);text-transform:uppercase}
+.eye{font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ac);font-weight:500}
+#ld{position:fixed;inset:0;z-index:99;background:var(--dark);display:grid;place-items:center;text-align:center;padding:20px;animation:ld .7s 1.1s cubic-bezier(.76,0,.24,1) forwards;pointer-events:none}
+#ld b{font:var(--hw) clamp(1.8rem,6vw,3.4rem)/1.1 var(--hf),serif;text-transform:uppercase;animation:up .8s both}
+#ld i{display:block;height:1px;background:var(--ac);margin-top:18px;animation:ln 1s both}
+@keyframes ld{to{transform:translateY(-101%);visibility:hidden}}@keyframes ln{from{transform:scaleX(0)}}@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.demo{position:relative;z-index:3;background:#000;font-size:11px;letter-spacing:.06em;text-align:center;padding:6px 12px;color:#ddd}
+.nav{position:fixed;z-index:20;top:40px;left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 24px));display:flex;align-items:center;gap:26px;padding:9px 9px 9px 24px;border-radius:99px;background:#0006;border:1px solid #ffffff24;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:top .4s}
+.nav.s{top:10px;background:#000b}.logo{margin-right:auto;text-decoration:none;font:var(--hw) 1.05rem var(--hf),serif;letter-spacing:.14em;text-transform:uppercase;line-height:1.15}
+.nav .l{text-decoration:none;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.pill{border:0;cursor:pointer;background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--ink);border-radius:99px;padding:13px 24px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .3s,box-shadow .3s}
+.pill:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0006}.pill.g{background:#ffffff14;color:#fff;border:1px solid #ffffff40}
+#n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:.65rem;letter-spacing:0}
+.hero{position:relative;min-height:100svh;margin-top:-32px;display:flex;align-items:flex-end;padding:150px 0 90px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,color-mix(in srgb,var(--dark) 72%,transparent) 45%,transparent),linear-gradient(0deg,var(--dark),transparent 55%)}
+.w{width:min(1180px,100% - 40px);margin-inline:auto;position:relative;z-index:2}
+h1{font-size:clamp(3rem,10vw,8.4rem);text-transform:uppercase;margin:18px 0 26px}
+h1 span{display:block;overflow:hidden;padding-bottom:.04em}h1 span i{display:block;font-style:normal;animation:ris 1.1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*.13s + 1.25s)}
+h1 span:last-child{color:var(--ac)}@keyframes ris{from{transform:translateY(110%)}}
+.lead{font:italic 400 clamp(1.15rem,2.2vw,1.7rem)/1.4 var(--hf),serif;max-width:560px;color:#fffc}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.dot{position:absolute;z-index:1;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:50%;animation:fl 9s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translate(14px,-34px)}}
+.mq{overflow:hidden;border-block:1px solid #ffffff1c;padding:20px 0;white-space:nowrap}.mq div{display:inline-flex;animation:mq 26s linear infinite}
+.mq span{font:italic var(--hw) 1.9rem var(--hf),serif;padding:0 28px}.mq span:after{content:"✦";color:var(--ac);font-size:.9rem;margin-left:56px;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0;scroll-margin-top:40px}.head{display:grid;gap:16px;margin-bottom:52px;max-width:800px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;aspect-ratio:3/4.1;border-radius:22px;overflow:hidden;background:var(--panel);transform-style:preserve-3d;transition:transform .35s ease-out}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1)}.card:hover img{transform:scale(1.08)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e,#0006 42%,transparent 68%)}
+.card div{position:absolute;z-index:1;inset:auto 24px 24px}.card h3{font-size:1.9rem;margin-bottom:8px}.card p{font-size:.9rem;opacity:.85;margin-bottom:16px}
+.card .pill{padding:11px 18px}.note{font-size:.8rem;opacity:.65;margin-top:18px}
+.story{height:320vh;padding:0;position:relative}.stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.stick>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 1.6s}
+.stick>img.on{opacity:1;transform:none}.stick:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000e,#000a 45%,#0002)}
+.step{position:absolute;top:0;opacity:0;transform:translateY(34px);transition:.6s;max-width:520px}.step.on{opacity:1;transform:none}
+.step b{font:var(--hw) 6rem/1 var(--hf),serif;color:var(--ac)}.step h3{font-size:clamp(2rem,4.5vw,3.6rem);text-transform:uppercase;margin:6px 0 14px}
+.steps{position:relative;height:330px;margin-top:30px}.bar{height:2px;background:#fff3;max-width:420px}.bar i{display:block;height:100%;background:var(--ac);width:0}
+.ivory{background:var(--light);color:var(--ink)}.ivory .eye{color:color-mix(in srgb,var(--ac) 45%,var(--ink))}
+.book{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
+.q{margin-bottom:30px}.q>p{font:var(--hw) 1.4rem var(--hf),serif;margin-bottom:12px}
+.chip{cursor:pointer;background:transparent;border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:99px;padding:10px 18px;margin:0 6px 8px 0;font-size:.9rem;transition:.25s}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tk{position:sticky;top:90px;background:var(--dark);color:#fff;border-radius:24px;padding:30px;box-shadow:0 30px 70px #0004}
+.tk h3{font-size:2rem;text-transform:uppercase;margin:10px 0 18px}.tk dl div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed #fff3;padding:10px 0;font-size:.9rem}.tk dd{text-align:right;color:var(--ac)}.tk .pill{width:100%;margin-top:22px}
+.split{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.split img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;filter:brightness(.42)}.split h2{max-width:900px}
+details{border-bottom:1px solid #ffffff26;padding:22px 0}summary{cursor:pointer;font:var(--hw) 1.35rem var(--hf),serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary:after{content:"+";color:var(--ac)}details[open] summary:after{content:"–"}details p{padding-top:10px;opacity:.8}
+.loc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}iframe{width:100%;height:380px;border:0;border-radius:24px;filter:grayscale(.6) contrast(1.05)}
+.end{text-align:center;background:radial-gradient(circle at 50% 120%,color-mix(in srgb,var(--ac) 40%,var(--dark)),var(--dark) 70%)}.end .acts{justify-content:center}
+footer{text-align:center;padding:44px 20px 110px;font-size:.8rem;opacity:.7;border-top:1px solid #ffffff1c}
+.wa{position:fixed;z-index:15;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px #0006;animation:wp 2.6s infinite}
+.wa svg{width:30px;fill:#fff}@keyframes wp{0%{box-shadow:0 0 0 0 #25d36699}70%,100%{box-shadow:0 0 0 18px #25d36600}}
+#cur{position:fixed;z-index:50;width:34px;height:34px;margin:-17px;border:1px solid var(--ac);border-radius:50%;pointer-events:none;opacity:0;transition:transform .18s ease-out,opacity .3s;top:0;left:0}
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1)}.js .rv.in{opacity:1;transform:none}
+@media(max-width:860px){.nav .l{display:none}.nav{padding-left:18px;gap:10px}.logo{font-size:.82rem;letter-spacing:.08em}.pill{letter-spacing:.1em}.cards,.book,.loc{grid-template-columns:1fr}.card{aspect-ratio:4/4.6}.tk{position:static}.hero>img{object-position:65% 50%!important}.hero:after{background:linear-gradient(0deg,var(--dark) 8%,color-mix(in srgb,var(--dark) 60%,transparent) 55%,#0003)}section{padding:80px 0}.story{padding:0}h1{font-size:clamp(2.2rem,10.4vw,5rem)}#cur{display:none}.nav{top:54px}.nav.s{top:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#ld,#cur{display:none}.js .rv{opacity:1;transform:none}.story{height:auto}.stick{position:static;height:auto;display:block;padding:80px 0}.step{position:static;opacity:1;transform:none;margin-bottom:30px}.steps{height:auto}}
+
+.hero .eye{color:var(--navy);opacity:.75}
+body{background:var(--paper);color:var(--navy);font-weight:400}
+#ld{background:var(--navy);color:#fff}
+.demo{background:var(--pop);color:var(--navy);font-weight:600}
+.nav,.nav.s{background:#fffffff0;border-color:color-mix(in srgb,var(--navy) 10%,transparent);box-shadow:0 10px 34px color-mix(in srgb,var(--navy) 12%,transparent);color:var(--navy)}
+.pill{background:linear-gradient(135deg,var(--main),var(--main2));color:var(--on);letter-spacing:.06em;text-transform:none;font-size:.9rem}
+.pill.g{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.nav .l{text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:500}#n{background:var(--navy)}
+.eye{color:color-mix(in srgb,var(--main) 55%,var(--navy));letter-spacing:.2em;font-weight:700}
+h1,h2,h3{letter-spacing:-.02em}h2{text-transform:none;font-size:clamp(2.1rem,4.8vw,3.8rem)}
+.hero{min-height:0;margin-top:0;display:block;padding:130px 0 70px;background:radial-gradient(80% 70% at 100% 0,color-mix(in srgb,var(--pop) 60%,transparent),transparent 70%)}
+.hero:after{display:none}.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}.chips span{background:#fff;border:1px solid color-mix(in srgb,var(--navy) 10%,transparent);border-radius:99px;padding:6px 14px;font-size:.74rem;font-weight:700;box-shadow:0 4px 14px color-mix(in srgb,var(--navy) 7%,transparent)}
+.chips span:before{content:"●";color:var(--main);margin-right:8px}
+h1{font-size:clamp(2.7rem,6vw,5.2rem);text-transform:none;margin:14px 0 22px;line-height:1.02}h1 span:last-child{color:color-mix(in srgb,var(--main) 80%,var(--navy))}
+.lead{font:400 1.12rem/1.6 var(--bf),sans-serif;color:color-mix(in srgb,var(--navy) 72%,#fff)}
+.pic{position:relative;animation:up 1s 1.3s both}.pic:before{content:"";position:absolute;inset:34px -22px -22px 40px;background:var(--pop);border-radius:var(--shape)}
+.pic img{position:relative;width:100%;aspect-ratio:4/4.7;object-fit:cover;border-radius:var(--shape)}
+.float{position:absolute;left:-24px;bottom:34px;background:#fff;border-radius:18px;padding:16px 22px;box-shadow:0 18px 44px color-mix(in srgb,var(--navy) 22%,transparent);animation:fl 5s ease-in-out infinite alternate}.float b{display:block}.float small{opacity:.7}
+.mq{background:var(--navy);color:#fff;border:0;padding:16px 0}.mq span{font-size:1.4rem}.mq span:after{color:var(--pop)}
+#servicios{background:#fff}.card{box-shadow:0 18px 40px color-mix(in srgb,var(--navy) 16%,transparent);color:#fff}
+.story{color:#fff}.story .eye,.step b{color:var(--pop)}.bar i{background:var(--pop)}
+.stick:after{background:linear-gradient(90deg,color-mix(in srgb,var(--navy) 94%,transparent),color-mix(in srgb,var(--navy) 72%,transparent) 45%,transparent)}
+.ivory{background:var(--tint);color:var(--navy)}.ivory .eye{color:color-mix(in srgb,var(--main) 55%,var(--navy))}
+.chip{background:#fff}.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy)}
+.tk{background:var(--navy)}.tk .eye,.tk dd{color:var(--pop)}
+.split{color:#fff}.split img{filter:brightness(.45)}
+details{border-color:color-mix(in srgb,var(--navy) 16%,transparent)}summary:after{color:var(--main)}
+iframe{filter:none;box-shadow:0 18px 40px color-mix(in srgb,var(--navy) 14%,transparent)}
+.end{background:var(--navy);color:#fff}.end .eye{color:var(--pop)}
+footer{border:0;color:var(--navy)}#cur{border-color:var(--navy)}
+@media(max-width:860px){.hg{grid-template-columns:1fr;gap:44px}.hero{padding:118px 0 60px}.hero:after{display:none}h1{font-size:clamp(2.3rem,10.4vw,4rem)}.pic{margin:0 14px 0 0}.float{left:-8px;bottom:18px}.stick:after{background:color-mix(in srgb,var(--navy) 80%,transparent)}}
+
+.wave{display:block;width:100%;height:56px;margin-bottom:-1px}.wave path{fill:var(--navy)}
+.needs{padding:80px 0 0;background:#fff}.needs h2{margin-bottom:26px;font-size:clamp(1.8rem,3.6vw,2.8rem)}
+.need{cursor:pointer;background:#fff;border:1.5px solid color-mix(in srgb,var(--navy) 14%,transparent);border-radius:99px;padding:14px 24px;margin:0 10px 12px 0;font-weight:600;color:var(--navy);box-shadow:0 8px 22px color-mix(in srgb,var(--navy) 8%,transparent);transition:.25s}
+.need:hover{border-color:var(--navy);transform:translateY(-3px)}
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}.vis img{margin-top:30px;border-radius:24px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.tl{list-style:none}.tl li{display:flex;gap:20px;position:relative;padding-bottom:30px}.tl li:not(:last-child):before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--pop)}
+.tl b{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--main);color:var(--on)}.tl h3{font-size:1.45rem;margin:6px 0 4px}.tl p{opacity:.75}
+.book{grid-template-columns:.8fr 1.2fr}.sub{margin:16px 0 26px;opacity:.8}.tels{list-style:none}.tels li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--navy) 14%,transparent)}.tels a,.tels b{font-weight:700;text-align:right;text-decoration:none}
+.wz{background:#fff;border-radius:24px;padding:30px;box-shadow:0 24px 60px color-mix(in srgb,var(--navy) 12%,transparent)}
+.sample{background:color-mix(in srgb,var(--pop) 45%,#fff);border-radius:10px;padding:10px 14px;font-size:.83rem}.prog{font-size:.85rem;opacity:.7;margin:14px 0 8px}
+.pb{height:4px;background:var(--tint);margin-bottom:20px}.pb i{display:block;height:100%;width:25%;background:var(--navy);transition:width .4s}
+fieldset{display:none;border:0;min-width:0}fieldset.on{display:block;animation:up .45s both}legend{font:var(--hw) 1.45rem var(--hf),serif;margin-bottom:14px}
+.ch{display:flex;gap:12px;align-items:center;border:2px solid color-mix(in srgb,var(--navy) 13%,transparent);border-radius:14px;padding:15px 16px;margin-bottom:10px;cursor:pointer;font-weight:600}.ch input{accent-color:var(--navy);width:18px;height:18px}.ch:has(:checked){border-color:var(--navy);background:var(--tint)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.nm{display:block;font-weight:600;font-size:.9rem;margin-bottom:12px}.nm input{display:block;width:100%;margin-top:6px;padding:13px 14px;border:2px solid color-mix(in srgb,var(--navy) 13%,transparent);border-radius:12px;font:inherit;color:inherit}
+dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed #0003}dd{font-weight:700;text-align:right}
+.nx{display:flex;justify-content:flex-end;gap:12px;margin-top:16px}.back{cursor:pointer;background:none;border:0;text-decoration:underline;margin-right:auto}[hidden]{display:none!important}.next:disabled{opacity:.4;cursor:default;transform:none}
+.grp{font-size:1.3rem;margin:30px 0 0;color:color-mix(in srgb,var(--main) 55%,var(--navy))}
+@media(max-width:860px){.vis,.book{grid-template-columns:1fr}.wz{padding:22px}.need{width:100%}}
+.nav .pill{white-space:nowrap}</style></head><body>
+<div id="ld" aria-hidden="true"><div><b>Barbería De Reyes</b><i></i></div></div><div id="cur"></div>
+<div class="demo">Demo de propuesta por LYM Villeda · No es el sitio oficial de Barbería De Reyes · Fotos ilustrativas</div>
+<nav class="nav"><a class="logo" href="#inicio">Barbería De Reyes</a><a class="l" href="#servicios">Servicios</a><a class="l" href="#visita">Tu visita</a><a class="l" href="#faq">Preguntas</a><a class="l" href="#ubicacion">Ubicación</a><a class="pill" href="#cita">Mi cita <span id="n">0</span></a></nav>
+<main><header class="hero" id="inicio"><div class="w hg"><div><div class="chips"><span>Cita por WhatsApp</span><span>Tepic, Nayarit</span></div><p class="eye">Barbería · Tepic</p><h1><span><i style="--i:0">Sal de</i></span> <span><i style="--i:1">la silla</i></span> <span><i style="--i:2">como rey.</i></span> </h1><p class="lead">Corte y barba en Tepic. Aparta tu lugar por WhatsApp y no hagas fila.</p><div class="acts"><a class="pill" href="#cita">Armar mi cita →</a><a class="pill g" href="tel:+523114561888">Llamar 311 456 1888</a></div></div>
+<div class="pic"><img src="img/bar-hero.jpg" style="object-position:40% 30%" alt="Foto de portada (imagen ilustrativa)" fetchpriority="high"><div class="float"><b>Aparta tu lugar</b><small>Cita por WhatsApp</small></div></div></div></header>
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C240 80 480 0 720 24s480 62 720 8v38H0z"/></svg>
+<div class="mq" aria-hidden="true"><div><span>Corte de cabello</span><span>Arreglo de barba</span><span>Corte y barba</span><span>Corte de cabello</span><span>Arreglo de barba</span><span>Corte y barba</span><span>Corte de cabello</span><span>Arreglo de barba</span><span>Corte y barba</span><span>Corte de cabello</span><span>Arreglo de barba</span><span>Corte y barba</span><span>Corte de cabello</span><span>Arreglo de barba</span><span>Corte y barba</span><span>Corte de cabello</span><span>Arreglo de barba</span><span>Corte y barba</span></div></div>
+<section class="needs"><div class="w rv"><h2>¿Cómo podemos ayudarte hoy?</h2><div><button class="need" data-add="Corte de cabello">Corte de cabello</button><button class="need" data-add="Arreglo de barba">Arreglo de barba</button><button class="need" data-add="Corte y barba">Corte y barba</button><button class="need" data-add="No estoy seguro">Hablar con un barbero</button></div></div></section>
+<section id="servicios"><div class="w"><div class="head rv"><p class="eye">Lo que hacemos</p><h2>Servicios</h2></div><div class="cards"><article class="card rv"><img src="img/bar-a.jpg" alt="Corte de cabello (imagen ilustrativa)" loading="lazy"><div><h3>Corte de cabello</h3><p>El estilo que pides, bien terminado.</p><button class="pill" data-add="Corte de cabello">Agregar a mi cita</button></div></article><article class="card rv"><img src="img/bar-c.jpg" alt="Arreglo de barba (imagen ilustrativa)" loading="lazy"><div><h3>Arreglo de barba</h3><p>Perfilado y forma.</p><button class="pill" data-add="Arreglo de barba">Agregar a mi cita</button></div></article><article class="card rv"><img src="img/bar-b.jpg" alt="Corte y barba (imagen ilustrativa)" loading="lazy"><div><h3>Corte y barba</h3><p>Todo en la misma visita.</p><button class="pill" data-add="Corte y barba">Agregar a mi cita</button></div></article></div><p class="note">Servicios de ejemplo: la barbería debe confirmarlos.</p></div></section>
+<section id="visita"><div class="w vis"><div class="rv"><h2>Tu primera visita,<br>sin complicaciones</h2><img src="img/bar-a.jpg" alt="Atención al cliente (imagen ilustrativa)" loading="lazy"></div><ol class="tl"><li class="rv"><b>1</b><div><h3>Pide tu cita</h3><p>Completa 4 pasos o llama por teléfono.</p></div></li><li class="rv"><b>2</b><div><h3>Confirmamos la hora</h3><p>La barbería te escribe para confirmar.</p></div></li><li class="rv"><b>3</b><div><h3>Tu estilo</h3><p>Platican el estilo que quieres.</p></div></li><li class="rv"><b>4</b><div><h3>Servicio y precio</h3><p>Confirmas qué se hará y cuánto cuesta.</p></div></li><li class="rv"><b>5</b><div><h3>Atención y seguimiento</h3><p>Acordamos tus siguientes visitas.</p></div></li></ol></div></section>
+<section class="ivory" id="cita"><div class="w book"><div class="rv"><h2>Solicita una cita</h2><p class="sub">Cuatro pasos cortos. La barbería confirma día y hora por WhatsApp.</p><ul class="tels"><li><span>Teléfono</span><a href="tel:+523114561888">311 456 1888</a></li><li><span>Zona</span><b>Tepic, Nayarit</b></li></ul></div>
+<form class="wz rv" onsubmit="return false"><p class="sample">Demo: aquí no se guarda nada. Al final se abre WhatsApp con tu mensaje.</p><p class="prog" aria-live="polite">Paso 1 de 4</p><div class="pb"><i></i></div>
+<fieldset class="on"><legend>¿En qué te ayudamos?</legend><label class="ch"><input type="radio" name="motivo" value="Corte de cabello"><span>Corte de cabello</span></label><label class="ch"><input type="radio" name="motivo" value="Arreglo de barba"><span>Arreglo de barba</span></label><label class="ch"><input type="radio" name="motivo" value="Corte y barba"><span>Corte y barba</span></label><label class="ch"><input type="radio" name="motivo" value="No estoy seguro"><span>No estoy seguro</span></label></fieldset>
+<fieldset><legend>¿Qué día prefieres?</legend><div class="pair"><label class="ch"><input type="radio" name="dia" value="Lunes"><span>Lunes</span></label><label class="ch"><input type="radio" name="dia" value="Martes"><span>Martes</span></label><label class="ch"><input type="radio" name="dia" value="Miércoles"><span>Miércoles</span></label><label class="ch"><input type="radio" name="dia" value="Jueves"><span>Jueves</span></label><label class="ch"><input type="radio" name="dia" value="Viernes"><span>Viernes</span></label><label class="ch"><input type="radio" name="dia" value="Sábado"><span>Sábado</span></label></div></fieldset>
+<fieldset><legend>¿En qué horario?</legend><label class="ch"><input type="radio" name="hora" value="Por la mañana"><span>Por la mañana</span></label><label class="ch"><input type="radio" name="hora" value="A mediodía"><span>A mediodía</span></label><label class="ch"><input type="radio" name="hora" value="Por la tarde"><span>Por la tarde</span></label><label class="ch"><input type="radio" name="hora" value="Cualquiera"><span>Cualquiera</span></label></fieldset>
+<fieldset><legend>Revisa y envía</legend><label class="nm">Tu nombre (opcional)<input id="nom" autocomplete="name" maxlength="60"></label><dl><div><dt>Motivo</dt><dd data-v="motivo"></dd></div><div><dt>Día</dt><dd data-v="dia"></dd></div><div><dt>Horario</dt><dd data-v="hora"></dd></div></dl></fieldset>
+<div class="nx"><button type="button" class="back" hidden>Atrás</button><button type="button" class="pill next">Continuar</button><a class="pill" id="send" href="https://wa.me/523114561888?text=Hola%20Barber%C3%ADa%20De%20Reyes%2C%20quiero%20agendar%20una%20cita." target="_blank" rel="noopener" hidden>Enviar por WhatsApp</a></div></form></div></section>
+<div class="split"><img src="img/bar-split.jpg" alt="" loading="lazy"><div class="w rv"><h2>Tu hora apartada. Tu corte sin prisas.</h2></div></div>
+<section id="faq"><div class="w" style="max-width:820px"><div class="head rv"><p class="eye">Antes de venir</p><h2>Preguntas.</h2></div>
+<h3 class="grp">Primera visita</h3><details class="rv"><summary>¿Cómo agendo una cita?</summary><p>Completa los 4 pasos y envía tu mensaje por WhatsApp, o llama al 311 456 1888.</p></details><details class="rv"><summary>¿Qué pasa si no sé qué servicio necesito?</summary><p>Elige "No estoy seguro" y la barbería te orienta.</p></details>
+<h3 class="grp">Costos</h3><details class="rv"><summary>¿Cuánto cuesta el servicio?</summary><p>Depende de cada caso. Pide informes al agendar tu cita.</p></details>
+<h3 class="grp">Ubicación y horario</h3><details class="rv"><summary>¿Dónde están?</summary><p>Dirección por confirmar.</p></details><details class="rv"><summary>¿Cuál es el horario?</summary><p>Por confirmar.</p></details></div></section>
+<section id="ubicacion"><div class="w"><div class="head rv"><p class="eye">Visítanos</p><h2>Ubicación</h2><p>Dirección: por confirmar. Horario: por confirmar.</p></div></div></section>
+<section class="end"><div class="w rv"><p class="eye">Barbería De Reyes</p><h2 style="margin:18px 0">Tu próximo corte<br>empieza aquí.</h2><div class="acts"><a class="pill" href="https://wa.me/523114561888?text=Hola%20Barber%C3%ADa%20De%20Reyes%2C%20quiero%20agendar%20una%20cita." target="_blank" rel="noopener">Escribir por WhatsApp</a></div></div></section></main>
+<footer>Barbería De Reyes · Demo sin validez oficial · Fotos ilustrativas de Unsplash<br>Sitio por <a href="https://instagram.com/lymvilleda" target="_blank" rel="noopener">LYM Villeda</a></footer>
+<a class="wa" href="https://wa.me/523114561888?text=Hola%20Barber%C3%ADa%20De%20Reyes%2C%20quiero%20agendar%20una%20cita." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5 14c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7a11 11 0 0 1-4.6-4c-.3-.5-1-1.500-1-2.700s.6-1.900.9-2.100c.2-.3.500-.3.7-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.100.1.300 0 .5l-.4.500-.3.400c-.100.100-.3.300-.100.600a8 8 0 0 0 3.700 3.200c.300.100.500.100.600-.1l.800-1c.200-.300.400-.200.6-.1l1.900.9c.300.100.500.200.500.300.100.100.100.700-.1 1.300Z"/></svg></a>
+<script>const NAME="Barber\u00eda De Reyes",TEL="3114561888";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+setTimeout(()=>$('#ld').remove(),2000);
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&(x.target.classList.add('in'),io.unobserve(x.target))),{threshold:.12});$$('.rv').forEach(x=>io.observe(x));
+const pa=$('.split img');function sc(){$('.nav').classList.toggle('s',scrollY>60);const q=$('.split').getBoundingClientRect();pa.style.transform=`translateY(${(q.top/innerHeight)*-8}%)`}
+addEventListener('scroll',sc,{passive:true});sc();
+const sel={},fs=$$('fieldset'),K=['motivo','dia','hora'];let step=0;
+function paint(){$$('[data-v]').forEach(d=>d.textContent=sel[d.dataset.v]||'Sin elegir');$('#n').textContent=Object.keys(sel).length;
+const nom=$('#nom').value.trim(),m=`Hola ${NAME}, `+(nom?`soy ${nom} y `:'')+'quiero agendar una cita.'+(sel.motivo?` Motivo: ${sel.motivo}.`:'')+(sel.dia?` Día: ${sel.dia}.`:'')+(sel.hora?` Horario: ${sel.hora}.`:'');$('#send').href=`https://wa.me/52${TEL}?text=`+encodeURIComponent(m);
+fs.forEach((f,i)=>f.classList.toggle('on',i==step));$('.prog').textContent=`Paso ${step+1} de 4`;$('.pb i').style.width=(step+1)*25+'%';
+$('.back').hidden=!step;$('.next').hidden=step==3;$('#send').hidden=step!=3;$('.next').disabled=step<3&&!sel[K[step]]}
+$$('.ch input').forEach(r=>r.onchange=()=>{sel[r.name]=r.value;paint()});$('#nom').oninput=paint;
+$('.next').onclick=()=>{step++;paint()};$('.back').onclick=()=>{step--;paint()};
+$$('[data-add]').forEach(b=>b.onclick=()=>{const v=b.dataset.add;$$('input[name=motivo]').find(r=>r.value==v).checked=true;sel.motivo=v;step=1;paint();$('#cita').scrollIntoView()});paint();
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){const c=$('#cur');addEventListener('mousemove',e=>{c.style.opacity=1;c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+$$('.card').forEach(k=>{k.onmousemove=e=>{const r=k.getBoundingClientRect();k.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${((e.clientY-r.top)/r.height-.5)*-7}deg)`};k.onmouseleave=()=>k.style.transform=''})}
+</script></body></html>
