@@ -80,14 +80,12 @@ const form = (campos, headers = {}) => {
   const fd = new FormData(); Object.entries(campos).forEach(([k, v]) => fd.append(k, v));
   return new Request('https://villeda.com/api/contacto', { method: 'POST', body: fd, headers: { Accept: 'application/json', Origin: 'https://villeda.com', 'CF-Connecting-IP': '1.2.3.4', ...headers } });
 };
-const valido = { nombre: 'Ana López', email: 'ana@ejemplo.mx', telefono: '+52 33 1111 2222', servicio: 'sitios-web', mensaje: 'Quiero un sitio web', consentimiento: 'si' };
+const valido = { nombre: 'Ana López', email: 'ana@ejemplo.mx', telefono: '+52 33 1111 2222', servicio: 'sitios-web', mensaje: 'Quiero un sitio web' };
 let K = kv(), E = { CONTACTOS: K };
 res = await recibirContacto(form(valido), E, { ahora: AHORA * 1000, uuid: () => 'u1' });
 const guardado = JSON.parse(K.m.get(`contacto:${new Date(AHORA * 1000).toISOString()}:u1`) || 'null');
-ok(res.status === 200 && guardado?.email === 'ana@ejemplo.mx' && guardado.consentimiento.aviso_privacidad === true && guardado.comercial === false, 'contacto válido: se guarda con evidencia de consentimiento');
+ok(res.status === 200 && guardado?.email === 'ana@ejemplo.mx' && guardado.comercial === false, 'contacto válido: se guarda');
 ok(!JSON.stringify(guardado).includes('1.2.3.4'), 'contacto: no guarda la IP en el registro');
-res = await recibirContacto(form({ ...valido, consentimiento: '' }), E);
-ok(res.status === 400 && (await res.json()).campos.includes('consentimiento'), 'sin consentimiento: 400');
 res = await recibirContacto(form({ ...valido, email: 'no-es-correo' }), E);
 ok(res.status === 400, 'correo inválido: 400');
 K = kv(); E = { CONTACTOS: K };

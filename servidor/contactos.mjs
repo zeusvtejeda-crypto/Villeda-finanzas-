@@ -15,7 +15,6 @@ export function validarContacto(f) {
   if (datos.telefono && !/^[0-9+()\-\s]{7,30}$/.test(datos.telefono)) errores.push('telefono');
   if (datos.servicio && !/^[a-z0-9-]{1,60}$/.test(datos.servicio)) errores.push('servicio');
   if (datos.mensaje.length < 5 || datos.mensaje.length > 3000) errores.push('mensaje');
-  if (v('consentimiento') !== 'si') errores.push('consentimiento');
   return { datos, errores, esBot: v('sitio_web') !== '' };
 }
 
@@ -34,7 +33,7 @@ export async function recibirContacto(request, env, { ahora = Date.now(), uuid =
   try { form = await request.formData(); } catch { return responder(request, 400, { error: 'Solicitud inválida.' }, '/contacto?error=1'); }
   const { datos, errores, esBot } = validarContacto(form);
   if (esBot) return responder(request, 200, { ok: true }, '/contacto/gracias'); // no se guarda
-  if (errores.length) return responder(request, 400, { error: errores.includes('consentimiento') ? 'Debes aceptar el aviso de privacidad.' : 'Revisa: ' + errores.join(', ') + '.', campos: errores }, '/contacto?error=1');
+  if (errores.length) return responder(request, 400, { error: 'Revisa: ' + errores.join(', ') + '.', campos: errores }, '/contacto?error=1');
 
   const ip = request.headers.get('CF-Connecting-IP') || 'desconocida';
   const claveRl = `rl:${ip}:${Math.floor(ahora / 3600000)}`;
@@ -44,7 +43,7 @@ export async function recibirContacto(request, env, { ahora = Date.now(), uuid =
 
   const fecha = new Date(ahora).toISOString();
   const dias = Number(env.CONTACTOS_DIAS) || 730; // conservación (ajustar con asesoría legal)
-  const registro = { ...datos, fecha, consentimiento: { aviso_privacidad: true, fecha } };
+  const registro = { ...datos, fecha };
   await env.CONTACTOS.put(`contacto:${fecha}:${uuid()}`, JSON.stringify(registro), { expirationTtl: dias * 86400 });
   return responder(request, 200, { ok: true }, '/contacto/gracias');
 }

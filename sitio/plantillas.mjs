@@ -110,7 +110,7 @@ ${cuerpo}
       ${contactoLista(s)}
     </div>
     <nav aria-label="Secciones"><p class="pie-titulo">Sitio</p><a href="/nosotros">Nosotros</a><a href="/servicios">Servicios</a><a href="/portafolio">Proyectos</a><a href="/lab">Lab</a><a href="/clientes">Clientes</a><a href="/resultados">Resultados</a><a href="/contacto">Contacto</a></nav>
-    <nav aria-label="Legal"><p class="pie-titulo">Legal</p><a href="/aviso-de-privacidad">Aviso de privacidad</a><a href="/terminos">Términos y condiciones</a><a href="/cookies">Política de cookies</a><a href="/aviso-de-privacidad#derechos-arco">Derechos ARCO</a></nav>
+    <nav aria-label="Legal"><p class="pie-titulo">Legal</p><a href="/terminos">Términos y condiciones</a><a href="/cookies">Política de cookies</a></nav>
   </div>
   <div class="contenedor pie-legal"><small>© ${ctx.anio} ${esc(s.nombre)}. Marcas y logotipos de clientes se muestran con su autorización.</small></div>
 </footer>
@@ -212,7 +212,6 @@ const diagnosticoHtml = (ctx) => {
   <div class="campo"><label for="d-obj">¿Qué quieres lograr?</label><textarea id="d-obj" name="objetivo" rows="4" required maxlength="1500"></textarea></div>
   <input type="hidden" name="mensaje" value="">
   <div class="campo trampa" aria-hidden="true"><label for="d-web">No llenar</label><input id="d-web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
-  <label class="check"><input type="checkbox" name="consentimiento" value="si" required> <span>He leído el <a href="/aviso-de-privacidad" target="_blank">aviso de privacidad</a> y acepto que mis datos se usen para atender esta solicitud.</span></label>
   <label class="check"><input type="checkbox" name="comercial" value="si"> <span>Acepto recibir información comercial de ${esc(ctx.sitio.nombre)} (opcional).</span></label>
   <button class="btn btn-grande" type="submit">Quiero mi diagnóstico</button>
   <p class="form-estado" role="status" aria-live="polite" data-form-estado></p>
@@ -340,7 +339,7 @@ ${cierre(ctx)}` }) });
   // Contacto + gracias
   add({ ruta: '/contacto', indexable: true, html: layout(ctx, { ruta: '/contacto', titulo: `Contacto — ${s.nombre}`, descripcion: `Cotiza tu proyecto con ${s.nombre}. Te respondemos con una propuesta clara.`, migas: [['Contacto', '/contacto']],
     ld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: `Contacto — ${s.nombre}`, url: s.url + '/contacto', about: { '@id': s.url + '/#organizacion' } }],
-    cuerpo: `${encabezado('Contacto', 'Cuéntanos qué necesitas. Respondemos a la brevedad.', 'Hablemos')}<section class="seccion"><div class="contenedor dos-col">${formularioContacto(ctx)}<aside class="caja revelar"><h2>Contacto directo</h2>${contactoLista(s) || '<p class="nota">Usa el formulario y te contactamos.</p>'}<p class="nota">Tus datos se usan sólo para responder tu solicitud. Consulta el <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p></aside></div></section>` }) });
+    cuerpo: `${encabezado('Contacto', 'Cuéntanos qué necesitas. Respondemos a la brevedad.', 'Hablemos')}<section class="seccion"><div class="contenedor dos-col">${formularioContacto(ctx)}<aside class="caja revelar"><h2>Contacto directo</h2>${contactoLista(s) || '<p class="nota">Usa el formulario y te contactamos.</p>'}<p class="nota">Tus datos se usan sólo para responder tu solicitud.</p></aside></div></section>` }) });
   add({ ruta: '/contacto/gracias', indexable: false, html: layout(ctx, { ruta: '/contacto/gracias', titulo: `Gracias — ${s.nombre}`, descripcion: 'Recibimos tu mensaje.', noindex: true,
     cuerpo: `${encabezado('¡Gracias!', 'Recibimos tu mensaje y te contactaremos pronto.')}<section class="seccion"><div class="contenedor"><a class="btn" href="/">Volver al inicio</a></div></section>` }) });
 
@@ -360,7 +359,6 @@ function formularioContacto(ctx) {
   ${opciones ? `<div class="campo"><label for="f-servicio">Servicio de interés</label><select id="f-servicio" name="servicio"><option value="">Selecciona una opción</option>${opciones}<option value="otro">Otro</option></select></div>` : ''}
   <div class="campo"><label for="f-msg">¿En qué te ayudamos?</label><textarea id="f-msg" name="mensaje" rows="5" required maxlength="3000"></textarea></div>
   <div class="campo trampa" aria-hidden="true"><label for="f-web">No llenar</label><input id="f-web" name="sitio_web" tabindex="-1" autocomplete="off"></div>
-  <label class="check"><input type="checkbox" name="consentimiento" value="si" required> <span>He leído el <a href="/aviso-de-privacidad" target="_blank">aviso de privacidad</a> y acepto que mis datos se usen para atender esta solicitud.</span></label>
   <label class="check"><input type="checkbox" name="comercial" value="si"> <span>Acepto recibir información comercial de ${esc(ctx.sitio.nombre)} (opcional).</span></label>
   <button class="btn btn-grande" type="submit">Enviar mensaje</button>
   <p class="form-estado" role="status" aria-live="polite" data-form-estado></p>
@@ -370,7 +368,7 @@ function formularioContacto(ctx) {
 // ---------------------------------------------------------------- textos legales (base; requieren revisión jurídica)
 function legales(ctx) {
   const s = ctx.sitio, L = s.legal;
-  const resp = esc(L.responsable), dom = esc(L.domicilio), mail = esc(L.email_privacidad);
+  const mail = esc(L.email_privacidad);
   return [
     { ruta: '/aviso-sitios', titulo: 'Aviso legal de sitios desarrollados', descripcion: 'Aviso legal de los sitios, propuestas y demos desarrollados por VILLEDA para negocios.', html: `
 <h2>Quién hace qué</h2><p>VILLEDA desarrolla sitios, propuestas y demos para negocios. Cada negocio es responsable de sus productos, servicios, precios, publicidad y de los datos personales que reciba. Los nombres y marcas pertenecen a sus titulares.</p>
@@ -383,15 +381,6 @@ function legales(ctx) {
 <h2>Datos personales</h2><p>No envíes datos personales ni de salud a través de una demo. Los enlaces de llamada, WhatsApp o citas te llevan a servicios de terceros con sus propios avisos. Mapas, tipografías y fotos pueden cargarse desde terceros (como Google y Unsplash), que reciben datos técnicos como tu dirección IP y pueden usar cookies.</p>
 <h2>Retirar una demo</h2><p>Si representas a un negocio y quieres que se corrija o retire, escribe a <a href="mailto:lmvdmex@gmail.com">lmvdmex@gmail.com</a>.</p>
 <div lang="en"><h2>English: demo, not an official website</h2><p>These design concepts by VILLEDA are not official pages of the businesses shown until each business approves them. Trademarks belong to their owners. Content is illustrative, is not medical, dental or legal advice, creates no doctor-patient relationship and guarantees no results. To the extent permitted by law, VILLEDA is not liable for decisions based on a demo.</p><p>Do not send personal or health information through a demo. Call, WhatsApp and booking links open third-party services with their own policies. Maps, fonts and photos may load from third parties that receive technical data such as your IP address and may use cookies. Business owners can request changes or removal at the email above.</p></div>` },
-    { ruta: '/aviso-de-privacidad', titulo: 'Aviso de privacidad', descripcion: `Aviso de privacidad integral de ${s.nombre}: qué datos personales tratamos, para qué y cómo ejercer tus derechos ARCO.`, html: `
-<h2>1. Responsable</h2><p>${resp}${L.rfc ? ` (RFC ${esc(L.rfc)})` : ''}, con domicilio en ${dom}, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y su normativa aplicable.</p>
-<h2>2. Datos personales que tratamos</h2><p>Datos de identificación y contacto que nos proporcionas en el formulario o por otros medios: nombre, correo electrónico, teléfono (opcional) y el contenido de tu mensaje. <strong>No solicitamos datos personales sensibles</strong> ni datos financieros a través de este sitio.</p>
-<h2>3. Finalidades</h2><p><strong>Necesarias:</strong> atender tu solicitud, elaborar cotizaciones, dar seguimiento a la relación comercial y cumplir obligaciones legales.</p><p><strong>Adicionales (opcionales):</strong> enviarte información comercial y promociones. Puedes negarte desde el formulario (casilla no marcada) o en cualquier momento escribiendo a ${mail}; negarte no afecta las finalidades necesarias.</p>
-<h2>4. Transferencias y encargados</h2><p>No vendemos ni cedemos tus datos. Pueden ser tratados por proveedores que nos prestan servicios de alojamiento y comunicaciones, en calidad de encargados y bajo obligaciones de confidencialidad, así como comunicarse a autoridades cuando una ley lo exija.</p>
-<h2 id="derechos-arco">5. Derechos ARCO y revocación del consentimiento</h2><p>Puedes solicitar el <strong>acceso, rectificación, cancelación u oposición</strong> al tratamiento de tus datos, así como revocar tu consentimiento o limitar su uso, enviando un correo a <strong>${mail}</strong> con: tu nombre, un medio para responderte, el documento que acredite tu identidad (o la de tu representante), la descripción clara del derecho que deseas ejercer y cualquier elemento que facilite localizar tus datos. Responderemos en los plazos que establece la ley.</p>
-<h2>6. Conservación</h2><p>Conservamos tus datos sólo el tiempo necesario para las finalidades descritas y las obligaciones legales aplicables; después se eliminan o bloquean.</p>
-<h2>7. Cookies y tecnologías similares</h2><p>Este sitio no usa cookies de publicidad ni de rastreo. Consulta la <a href="/cookies">política de cookies</a>.</p>
-<h2>8. Cambios a este aviso</h2><p>Cualquier cambio se publicará en esta misma página, indicando la fecha de actualización.</p>` },
     { ruta: '/terminos', titulo: 'Términos y condiciones', descripcion: `Términos y condiciones de uso del sitio de ${s.nombre}.`, html: `
 <h2>1. Uso del sitio</h2><p>Al usar este sitio aceptas estos términos. El contenido es informativo y puede cambiar sin previo aviso.</p>
 <h2>2. Propiedad intelectual</h2><p>Los textos, diseños y código de este sitio pertenecen a ${esc(s.nombre)} o a sus titulares. Las marcas, logotipos, fotografías y testimonios de clientes se muestran con su autorización y pertenecen a sus respectivos titulares.</p>

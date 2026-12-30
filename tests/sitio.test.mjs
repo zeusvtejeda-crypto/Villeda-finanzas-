@@ -30,7 +30,7 @@ const archivos = listar(prod);
 const publicas = archivos.filter((f) => f.endsWith('.html') && !f.startsWith('app') && !f.startsWith('admin') && !f.startsWith('demos/'));
 
 // Rutas públicas obligatorias (anexo §4)
-for (const r of ['index', 'nosotros', 'servicios', 'portafolio', 'clientes', 'demo', 'resultados', 'contacto', 'aviso-de-privacidad', 'terminos', 'cookies', '404'])
+for (const r of ['index', 'nosotros', 'servicios', 'portafolio', 'clientes', 'demo', 'resultados', 'contacto', 'terminos', 'cookies', '404'])
   ok(fs.existsSync(path.join(prod, r + '.html')), `existe /${r}`);
 
 // SEO por página
@@ -49,7 +49,6 @@ for (const f of publicas) {
     let v = null; try { v = JSON.parse(m[1]); } catch {}
     ok(v && v['@context'] === 'https://schema.org', `${f}: JSON-LD válido`);
   }
-  ok(/aviso-de-privacidad/.test(h), `${f}: enlace al aviso de privacidad en el pie`);
 }
 const inicio = html(prod, 'index.html');
 ok(/"@type":"Organization"/.test(inicio) && /"@type":"WebSite"/.test(inicio), 'inicio: JSON-LD Organization + WebSite');
@@ -89,12 +88,10 @@ const admin = html(prod, 'admin/index.html');
 ok(/decap-cms@3\.19\.0\/dist\/decap-cms\.js" integrity="sha384-/.test(admin), 'admin: Decap con versión exacta e integridad SRI');
 ok(/repo: zeusvtejeda-crypto\/Villeda-finanzas-/.test(html(prod, 'admin/config.yml')), 'admin: config apunta al repo');
 
-// Formulario de contacto con consentimiento
+// Formulario de contacto
 const contacto = html(prod, 'contacto.html');
-ok(/name="consentimiento" value="si" required>/.test(contacto) && !/name="consentimiento"[^>]*checked/.test(contacto), 'contacto: consentimiento obligatorio y no premarcado');
 ok(/name="comercial" value="si">/.test(contacto), 'contacto: finalidad comercial opcional');
 ok(/name="sitio_web" tabindex="-1"/.test(contacto), 'contacto: trampa anti-bots');
-ok(/id="derechos-arco"/.test(html(prod, 'aviso-de-privacidad.html')), 'aviso: sección de derechos ARCO');
 
 // ---------------------------------------------------------------- PREVIEW
 const prev = construir(true);

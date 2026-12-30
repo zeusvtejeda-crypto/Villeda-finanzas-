@@ -65,7 +65,7 @@
       estado.className = 'form-estado';
       if (!form.checkValidity()) {
         var inval = form.querySelector(':invalid');
-        estado.textContent = inval && inval.name === 'consentimiento' ? 'Para enviar, acepta el aviso de privacidad.' : 'Revisa los campos marcados.';
+        estado.textContent = 'Revisa los campos marcados.';
         estado.classList.add('error'); if (inval) inval.focus(); return;
       }
       var boton = form.querySelector('[type=submit]'); boton.disabled = true;
